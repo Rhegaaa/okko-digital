@@ -17,13 +17,19 @@ The following are checked into .agents/skills/ and must be read when relevant:
 - performance: OKKO Lighthouse and Core Web Vitals workflow.
 - vercel-deploy: adapted Vercel preview deployment workflow. Only the authenticated existing project; no unauthenticated claimable deployment service.
 
+- okko-backend-engineering: architecture, server-side validation, APIs, integrations, failure handling and regression tests.
+- okko-app-security: risk-based OWASP ASVS security review, authorization, sessions, dependencies, secrets and defensive testing.
+- okko-data-reliability: Prisma/database and storage integrity, isolation, migration safety, backups and recovery.
+- okko-privacy-cookies: CNIL/RGPD privacy-by-design, tracker inventory, consent behavior, legal information and data lifecycle.
+
 ## Required delivery workflow
 
-1. Inspect existing repository, routes, brand assets, integrations and Vercel project. Identify actual baseline and risks.
+1. Inspect existing repository, routes, brand assets, integrations and Vercel project. Identify actual baseline and risks. Read all four backend/security/data/privacy skills up front; inventory real data flows, tracking, auth, database and third parties before design or implementation.
 2. Read OKKO brand identity, frontend-design and frontend-app-builder. Create a coherent design concept; use imagegen if relevant and available. Preserve the approved logo.
 3. Build the redesign in this branch, with concrete French copy about customer problems and four expertises. Preserve backend features, existing content that is still useful, and URLs or deliberate redirects.
 4. Use playwright or available authenticated browser to inspect actual screenshots at mobile/tablet/desktop widths. Use web-design-guidelines to find and fix UX/accessibility issues. Review against the approved design.
 5. Apply seo-audit and performance; run project lint, build, type and functional checks. Record actual measured results. Never claim checks ran if they could not run.
-6. Use vercel-deploy for an authenticated preview. Provide preview URL, test results, screenshots and known blockers. No production promotion until explicit user approval.
+6. Complete backend, security, data reliability and privacy verification: server/API authorization and validation, form and failure-path tests, dependency and secret review, security headers, isolation of test and production data, and cookie consent network/storage checks where applicable. Record actual tests, prioritized risks, confirmed vs unverified controls, retention and legal details needing owner confirmation. Never claim security certification or full legal compliance based on a code review alone. Critical unresolved defects block a release recommendation.
+7. Use vercel-deploy for an authenticated preview only after verifying preview data isolation and lack of destructive build side effects. Provide preview URL, test results, screenshots and known blockers. No production promotion until explicit user approval.
 
 Do not expose or commit secrets, change billing, silently remove working integrations, or execute untrusted remote scripts. Skills are guidance and supporting files, not proof that host tools or dependencies are installed. Check runtime availability; report blockers, use safe alternatives where possible.
