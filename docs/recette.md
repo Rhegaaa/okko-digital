@@ -61,3 +61,9 @@ Le relais de test présentait une origine interne en HTTP au serveur. Un envoi s
 1. Avant publication, valider les mentions, les contrats et les durées, contrôler la séparation des accès et les capacités de restauration, puis vérifier les comptes et rôles existants. Voir [la liste consolidée](validation.md).
 2. Sur un environnement dédié, confirmer OAuth Google, Resend, Stripe, S3, cookies sécurisés et les protections du domaine HTTPS. Aucun e-mail réel, aucune commande ni opération sur une base distante durant cette recette.
 3. Revoir les performances mobiles, compléter la revue d’accessibilité et planifier le suivi des dépendances.
+
+## Mise en ligne du 14 décembre 2026
+
+La version publiée est le commit `4ce64cc`, déploiement Vercel [EnmpB1VdFuhv8Vq2fcExfZPP8ZJG](https://vercel.com/catenacciolorenzo8-8660s-projects/okko-digital/EnmpB1VdFuhv8Vq2fcExfZPP8ZJG), environnement Production confirmé par GitHub. La branche historique `refonte-agence-gmb-v2` a créé une prévisualisation uniquement. Le déploiement de main a été activé pour cette publication, puis désactivé de nouveau pour conserver le fonctionnement des sauvegardes. Une prochaine publication nécessitera donc une action explicite.
+
+Contrôles HTTPS sur le domaine public après la bascule. Les 31 URL du sitemap, dont les 26 précédentes, et les 3 pages légales répondent en HTTP 200 avec un titre principal et une adresse canonique correcte. Le fichier robots autorise les pages publiques. Chromium mobile a chargé l’image principale, sélectionné l’onglet Google, affiché la fiche initiale et ouvert le formulaire actif avec le bon service présélectionné. Aucune soumission, écriture métier ou opération de paiement effectuée en production. Les journaux du connecteur Vercel sont restés inaccessibles. Le déploiement antérieur de référence est F8y2XJssSEKmC3mbmm2DvLFGx6vN.
