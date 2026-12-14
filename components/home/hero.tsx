@@ -1,6 +1,13 @@
 'use client';
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  MessageCircleMore,
+  Monitor,
+  PanelsTopLeft,
+} from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { WebExample } from '@/components/site/web-example';
@@ -9,9 +16,15 @@ const slides = [
   [
     'Le numérique,',
     'à votre mesure.',
-    'OKKO Digital est un studio indépendant en Haute‑Savoie. Nous créons des sites pour attirer de nouveaux clients et des logiciels pour gérer vos devis et vos plannings.',
+    <>
+      En Haute‑Savoie, notre studio crée votre <strong>site internet</strong> et gère votre{' '}
+      <strong>fiche Google</strong> pour attirer des clients. Nous développons vos{' '}
+      <strong>logiciels sur mesure</strong> et intégrons <strong>l’IA</strong> à vos outils pour automatiser
+      les tâches répétitives.
+    </>,
     'Parler de mon projet',
     '/contact',
+    MessageCircleMore,
   ],
   [
     'Du devis',
@@ -19,6 +32,7 @@ const slides = [
     'Un rendez-vous change ? Modifiez le planning une seule fois. Le technicien voit le nouvel horaire sur son téléphone et vous évitez les appels en chaîne.',
     'Tester la démo',
     '/realisations',
+    PanelsTopLeft,
   ],
   [
     'Votre travail,',
@@ -26,12 +40,13 @@ const slides = [
     'Un futur client découvre vos réalisations, vérifie que vous intervenez chez lui et vous demande un devis depuis son téléphone.',
     'Créer mon site',
     '/services/sites-web',
+    Monitor,
   ],
-];
+] as const;
 
 export function Hero() {
   const [index, show] = useState(0);
-  const [title, end, body, label, href] = slides[index];
+  const [title, end, body, label, href, Icon] = slides[index];
   return (
     <section className={'hero slide-' + index} aria-label="À la une">
       {index === 0 && (
@@ -57,12 +72,14 @@ export function Hero() {
           <p>{body}</p>
           <div className="actions">
             <Link prefetch={false} className="action sand" href={href}>
+              <span className="action-icon">
+                <Icon aria-hidden="true" />
+              </span>
               {label}
-              <ArrowUpRight />
             </Link>
-            <a className="under" href="#expertises">
+            <a className="explore" href="#expertises">
+              <LayoutGrid aria-hidden="true" />
               Nos expertises
-              <ArrowDown />
             </a>
           </div>
         </div>
@@ -89,7 +106,9 @@ export function Hero() {
         <div className="controls">
           <span aria-hidden>
             0{index + 1}
-            <i />
+            <i>
+              <b style={{ transform: `translateX(${index * 100}%)` }} />
+            </i>
             03
           </span>
           <button aria-label="Diapositive précédente" onClick={() => show((index + 2) % 3)}>

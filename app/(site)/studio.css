@@ -119,7 +119,7 @@
 .mast nav a:is(:hover, [aria-current]),
 .foot a:hover,
 .fine button:hover,
-.hero .under:hover {
+.hero .explore:hover {
   color: var(--sand);
 }
 .brand {
@@ -139,16 +139,39 @@
   transform: translate(-50%, -50%);
 }
 .contact-link {
-  border: 1px solid var(--sand);
-  border-radius: 100px;
-  gap: 14px;
-  min-height: 44px;
-  padding: 10px 22px;
+  position: relative;
+  min-height: 46px;
+  padding: 10px 24px;
+  font-weight: 580;
 }
-.contact-link:hover,
-.controls button:hover {
-  background: var(--paper);
-  color: var(--ink);
+.contact-link::before,
+.contact-link::after {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: solid var(--sand);
+  transition:
+    width 0.32s ease,
+    height 0.32s ease;
+}
+.contact-link::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.contact-link::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+.contact-link:is(:hover, :focus-visible) {
+  color: var(--sand);
+}
+.contact-link:is(:hover, :focus-visible)::before,
+.contact-link:is(:hover, :focus-visible)::after {
+  width: 34%;
+  height: 52%;
 }
 .menu-toggle {
   display: none;
@@ -179,7 +202,7 @@
 }
 .demo-caption {
   position: absolute;
-  right: 285px;
+  right: 260px;
   bottom: calc(3.3vw + 11px);
   color: var(--sand);
   font-size: 14px;
@@ -209,10 +232,16 @@
 }
 .pitch p {
   margin-block: clamp(24px, 2.2vw, 40px) clamp(30px, 2.6vw, 50px);
-  font-size: clamp(17px, 1.48vw, 25px);
+  font-size: clamp(17px, 1.42vw, 24px);
+  color: #dedad3;
   max-width: 24em;
   line-height: 1.42;
   letter-spacing: -0.02em;
+}
+.pitch strong {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--paper);
 }
 .actions {
   gap: clamp(24px, 2.6vw, 44px);
@@ -224,39 +253,120 @@
   font-weight: 550;
   line-height: 1.3;
 }
-.action {
-  min-height: 52px;
-  padding: 1em 1.5em;
+.studio .action {
+  --surface: var(--ink);
+  --text: var(--paper);
+  --disk: var(--sand);
+  --glyph: var(--ink);
+  min-height: 3.25em;
+  max-width: 100%;
+  padding: 0.36em 1.4em 0.36em 0.36em;
+  gap: 0.85em;
   border-radius: 99px;
-  background: var(--ink);
-  color: var(--paper);
-  gap: 1em;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  box-shadow:
+    inset 0 1px 0 #ffffff36,
+    0 5px 16px #19191912;
+  transition:
+    transform 0.24s ease,
+    background-color 0.24s,
+    box-shadow 0.24s;
 }
-.action.sand,
-.action:hover {
-  background: var(--sand);
-  color: var(--ink);
+.studio .action.sand {
+  --surface: var(--sand);
+  --text: var(--ink);
+  --disk: var(--ink);
+  --glyph: var(--paper);
+  box-shadow:
+    inset 0 1px 0 #ffffff91,
+    inset 0 -2px 2px #19191918,
+    0 6px 24px #0003;
 }
-.action.sand:hover {
-  background: white;
+.action-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  color: var(--glyph);
+  background: var(--disk);
+  transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.action-icon svg {
+  width: 1.25em;
+  height: 1.25em;
+  stroke-width: 1.65;
+}
+.studio .action.sand:is(:hover, :focus-visible) {
+  background: var(--paper);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .studio .action:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 25px #19191928,
+      inset 0 1px 0 #ffffff73;
+  }
+  .action:not(:disabled):hover .action-icon {
+    transform: scale(1.06) rotate(-8deg);
+  }
+  .studio .action:not(:disabled):active {
+    transform: translateY(0);
+  }
+}
+.explore {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-weight: 520;
+  position: relative;
+}
+.explore svg {
+  color: var(--sand);
+  width: 1.13em;
+  height: 1.13em;
+  stroke-width: 1.7;
+  transition: transform 0.35s;
+}
+.explore::after {
+  content: '';
+  position: absolute;
+  bottom: 0.2em;
+  right: 0;
+  width: calc(100% - 1.73em);
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.28s;
+}
+.explore:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explore:hover svg {
+    transform: rotate(90deg);
+  }
 }
 .under {
   gap: 0.42em;
   border-bottom: 1px solid currentColor;
   padding: 5px 0;
 }
-.action svg,
 .under svg {
   width: 1.19em;
   height: 1.19em;
   stroke-width: 1.8;
 }
-.action svg,
 .expert-row svg:last-child,
 .closing svg {
   transition: transform 0.28s;
 }
-.action:hover svg,
 .expert-row:hover svg:last-child,
 .closing:hover svg {
   transform: translate(3px, -3px);
@@ -277,15 +387,30 @@
 .controls i {
   width: 58px;
   height: 1px;
+  background: #d4c5b045;
+}
+.controls i b {
+  display: block;
+  width: calc(100% / 3);
+  height: 2px;
   background: var(--sand);
+  transition: transform 0.35s ease;
 }
 .controls button {
   justify-content: center;
   height: 44px;
   width: 44px;
-  border: 1px solid #f7f4edb0;
-  background: #19191944;
-  border-radius: 50%;
+  background: #f7f4ed10;
+  border-radius: 50% 0 0 50%;
+}
+.controls button + button {
+  margin-left: -9px;
+  border-radius: 0 50% 50% 0;
+}
+.controls button:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--sand);
+  outline-color: var(--paper);
 }
 .controls svg {
   width: 20px;
@@ -735,7 +860,6 @@
   }
   .contact-link {
     padding: 8px 17px;
-    gap: 8px;
   }
   .split,
   .story {
@@ -765,7 +889,7 @@
     margin-left: auto;
     font-size: 14px;
     padding: 8px 15px;
-    min-height: 39px;
+    min-height: 44px;
   }
   .menu-toggle {
     display: grid;
@@ -812,20 +936,19 @@
     max-width: 25em;
   }
   .actions {
-    gap: 18px;
+    gap: clamp(12px, calc(100vw - 365px), 18px);
     font-size: 14px;
   }
-  .action {
+  .studio .action {
     min-height: 48px;
-    gap: 0.45em;
-    padding: 0.95em 1.22em;
+    gap: 0.64em;
+    padding-right: 1.1em;
   }
   .under {
     gap: 0.25em;
   }
   .controls {
     bottom: 24px;
-    gap: 8px;
   }
   .controls span {
     font-size: 13px;
@@ -912,6 +1035,16 @@
   }
 }
 @media (max-width: 370px) {
+  .hero .action {
+    padding-right: 0.8em;
+    gap: 0.5em;
+  }
+  .explore svg {
+    display: none;
+  }
+  .explore::after {
+    width: 100%;
+  }
   .actions {
     gap: 10px;
     font-size: 13px;
@@ -927,7 +1060,7 @@
 
 @media (min-width: 701px) {
   .pitch p {
-    max-width: min(39vw, 25em);
+    max-width: min(40vw, 27em);
   }
   .pitch .actions {
     font-size: clamp(16px, 1.3vw, 21px);

@@ -1,7 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, LoaderCircle } from 'lucide-react';
+import { Send, LoaderCircle } from 'lucide-react';
 import { SERVICE_OPTIONS } from '@/lib/constants';
 
 export function ContactForm({ initial, preview }: { initial?: string; preview: boolean }) {
@@ -97,8 +97,10 @@ export function ContactForm({ initial, preview }: { initial?: string; preview: b
       {error && <p role="alert">{error}</p>}
       {!success && (
         <button className="action" disabled={pending}>
+          <span className="action-icon" aria-hidden="true">
+            {pending ? <LoaderCircle className="animate-spin" /> : <Send />}
+          </span>
           {pending ? 'Envoi en cours…' : preview ? 'Simuler l’envoi' : 'Envoyer ma demande'}
-          {pending ? <LoaderCircle className="animate-spin" /> : <ArrowUpRight />}
         </button>
       )}
     </form>

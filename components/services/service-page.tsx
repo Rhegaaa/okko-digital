@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ServiceExample } from './service-example';
-import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, MessageCircleMore } from 'lucide-react';
 import type { ServiceData } from '@/lib/services-data';
 export function ServicePage({ service: s, others }: { service: ServiceData; others: ServiceData[] }) {
   return (
@@ -13,8 +13,10 @@ export function ServicePage({ service: s, others }: { service: ServiceData; othe
           <h1>{s.name}</h1>
           <p className="intro">{s.lead}</p>
           <Link className="action" href={'/contact?projet=' + s.serviceType}>
+            <span className="action-icon">
+              <MessageCircleMore aria-hidden="true" />
+            </span>
             {s.cta}
-            <ArrowUpRight />
           </Link>
         </div>
         <ServiceExample slug={s.slug} />

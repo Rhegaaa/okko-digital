@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, PanelsTopLeft, Workflow } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { isolated } from '@/lib/environment';
 import { Dashboard, Reminder } from './demo';
@@ -22,8 +22,10 @@ export function Examples({ full = false }: { full?: boolean }) {
               href={full ? '/services/solutions-metier' : '/realisations'}
               className="action"
             >
+              <span className="action-icon">
+                <PanelsTopLeft aria-hidden="true" />
+              </span>
               {full ? 'Les logiciels sur mesure' : 'Voir les démonstrations'}
-              <ArrowUpRight />
             </Link>
           </div>
           <Dashboard />
@@ -39,8 +41,10 @@ export function Examples({ full = false }: { full?: boolean }) {
               éviter de solliciter à nouveau votre client. Aucun e-mail ne part.
             </p>
             <Link prefetch={false} href="/services/automatisation" className="action">
+              <span className="action-icon">
+                <Workflow aria-hidden="true" />
+              </span>
               Automatiser une tâche
-              <ArrowUpRight />
             </Link>
           </div>
           <Reminder />

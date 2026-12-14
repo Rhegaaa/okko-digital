@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { pageMeta } from '@/lib/seo';
 export const metadata = pageMeta({
   path: '/a-propos',
@@ -24,8 +24,10 @@ export default function Studio() {
             Genevois, autour de Saint-Julien-en-Genevois, d’Annemasse et d’Annecy, ainsi qu’à distance.
           </p>
           <Link className="action" href="/contact">
+            <span className="action-icon">
+              <Mail aria-hidden="true" />
+            </span>
             Écrire à Lorenzo
-            <ArrowUpRight />
           </Link>
         </div>
         <picture>

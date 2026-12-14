@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
 
@@ -35,7 +35,7 @@ export function SiteHeader() {
           />
         </Link>
         <Link prefetch={false} href="/contact" className="contact-link" onClick={close}>
-          Contact <ArrowUpRight size={18} />
+          Contact
         </Link>
         <button
           ref={toggle}
