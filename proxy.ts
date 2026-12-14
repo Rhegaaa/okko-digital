@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { isolated, live } from './lib/environment';
+import { SITE } from './lib/constants';
 
 export function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -9,8 +10,14 @@ export function proxy(request: NextRequest) {
   if (path.startsWith('/api/')) {
     if (!['GET', 'HEAD'].includes(request.method) && !path.startsWith('/api/webhooks/')) {
       const origin = request.headers.get('origin');
+      // A TLS terminator can leave Next with an internal HTTP origin. Bind
+      // any HTTPS exception to the external Host and the deployment mode.
+      const httpsHost = 'https://' + request.headers.get('host');
+      const proxiedOrigin =
+        origin === httpsHost &&
+        ((live && origin === SITE.url) || (isolated && path === '/api/contact'));
       if (
-        (origin && origin !== request.nextUrl.origin) ||
+        (origin && origin !== request.nextUrl.origin && !proxiedOrigin) ||
         request.headers.get('sec-fetch-site') === 'cross-site' ||
         (!origin && path.startsWith('/api/admin/'))
       ) {

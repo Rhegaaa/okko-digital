@@ -14,8 +14,8 @@ export function Examples({ full = false }: { full?: boolean }) {
             <p>Démonstration conceptuelle</p>
             <h2>Une journée sur le terrain.</h2>
             <p>
-              Un technicien termine son dépannage. Validez l’intervention et observez le planning de l’équipe
-              se mettre à jour. Toutes les données sont fictives.
+              Terminez une intervention dans le planning. Le bureau voit aussitôt ce qu’il reste à faire, sans
+              avoir à rappeler le technicien. Les données sont fictives.
             </p>
             <Link
               prefetch={false}
@@ -35,8 +35,8 @@ export function Examples({ full = false }: { full?: boolean }) {
             <p>Démonstration conceptuelle</p>
             <h2>Le bon moment pour relancer.</h2>
             <p>
-              Choisissez le délai après l’envoi d’un devis. Seules les demandes en attente génèrent un
-              brouillon. Aucun e-mail ne part.
+              Choisissez un délai et préparez les relances en un clic. Le devis déjà accepté est écarté pour
+              éviter de solliciter à nouveau votre client. Aucun e-mail ne part.
             </p>
             <Link prefetch={false} href="/services/automatisation" className="action">
               Automatiser une tâche

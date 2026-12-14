@@ -13,29 +13,32 @@ export default function Studio() {
     <article className="wrap">
       <div className="split">
         <div>
-          <h1>Le studio.</h1>
+          <h1>Le studio en Haute‑Savoie.</h1>
           <p className="intro">
-            Je suis Lorenzo Catenaccio, fondateur d’OKKO Digital. À Savigny, en Haute-Savoie, j’accompagne les
-            artisans, les commerces et les PME qui veulent travailler plus simplement.
+            Je suis Lorenzo Catenaccio, fondateur d’OKKO Digital à Savigny. Je conçois des sites et des
+            logiciels pour les artisans, les commerces et les PME.
           </p>
           <p>
-            Du premier échange à la mise en service, vous parlez directement avec la personne qui réalise
-            votre projet. Je travaille dans le Genevois, autour de Saint-Julien-en-Genevois, d’Annemasse et
-            d’Annecy, ainsi qu’à distance.
+            Vous échangez directement avec moi, du premier croquis à la mise en service. Vous pouvez essayer
+            une maquette et corriger le parcours avant que je développe l’ensemble. Je travaille dans le
+            Genevois, autour de Saint-Julien-en-Genevois, d’Annemasse et d’Annecy, ainsi qu’à distance.
           </p>
           <Link className="action" href="/contact">
             Écrire à Lorenzo
             <ArrowUpRight />
           </Link>
         </div>
-        <Image
-          className="photo"
-          unoptimized
-          src="/images/artisan_hands.webp"
-          alt="Geste d’artisan en atelier"
-          width={1150}
-          height={880}
-        />
+        <picture>
+          <source media="(max-width: 700px)" srcSet="/images/relief-small.webp" />
+          <Image
+            className="photo"
+            unoptimized
+            src="/images/relief.webp"
+            alt="Illustration du relief alpin prolongé par un maillage numérique"
+            width={1706}
+            height={922}
+          />
+        </picture>
       </div>
       <div className="story">
         <h2>Comment se passe un projet ?</h2>

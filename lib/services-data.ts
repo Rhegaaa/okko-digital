@@ -6,8 +6,8 @@ export const SERVICES = [
     metaTitle: 'Logiciels métier sur mesure en Haute-Savoie — OKKO Digital',
     metaDescription:
       'Gérez vos devis, vos interventions et vos factures au même endroit. OKKO Digital conçoit des logiciels sur mesure avec les équipes qui les utilisent.',
-    short: 'Suivez vos clients, vos devis et votre planning dans un outil adapté à votre équipe.',
-    lead: 'Un changement de planning devrait se faire une seule fois. La personne à l’accueil, le technicien et le responsable voient aussitôt la même information.',
+    short: 'Du devis à la facture, votre équipe retrouve le même dossier sans ressaisir les informations.',
+    lead: 'Nous réunissons vos clients, vos devis et votre planning dans un logiciel adapté à votre équipe. Quand un rendez-vous change, le bureau et le technicien voient le même horaire.',
     example: 'Du premier appel à la facture',
     steps: [
       [
@@ -25,7 +25,7 @@ export const SERVICES = [
     ],
     question: 'Que deviennent mes fichiers Excel ?',
     answer:
-      'Nous faisons l’inventaire des colonnes et des doublons avec vous. Un import sur un échantillon et une vérification des totaux précèdent la reprise complète. Nous prévoyons aussi un export de vos données.',
+      'Nous faisons l’inventaire des colonnes et des doublons avec vous. Nous testons le transfert sur quelques dossiers et vérifions les totaux avec vous avant de reprendre le reste. Nous prévoyons aussi un export de vos données.',
     cta: 'Étudier mon logiciel',
   },
   {
@@ -35,13 +35,14 @@ export const SERVICES = [
     metaTitle: 'Création et refonte de sites en Haute-Savoie — OKKO Digital',
     metaDescription:
       'Site vitrine, boutique en ligne ou plateforme de réservation. Construisons un site rapide et facile à utiliser, du premier clic à la demande de devis.',
-    short: 'Présentez vos réalisations, vendez en ligne ou recevez des demandes de devis.',
-    lead: 'Un visiteur découvre votre entreprise sur son téléphone. Peut-il voir un exemple de votre travail, vérifier votre zone d’intervention et vous demander un devis en quelques gestes ?',
-    example: 'Un site qui facilite la prise de contact',
+    short:
+      'Montrez votre travail et permettez à vos visiteurs de demander un devis ou de commander en ligne.',
+    lead: 'Nous créons ou repensons votre site pour que vos visiteurs puissent juger votre travail, connaître vos tarifs et vous demander un devis, même depuis leur téléphone.',
+    example: 'De la première visite à la demande de devis',
     steps: [
       [
         'Choisir le bon format',
-        'Une vitrine pour montrer vos chantiers, une boutique pour vendre votre collection ou une plateforme pour gérer des réservations. Nous dessinons le parcours à partir de la décision à prendre.',
+        'Pour un architecte, le visiteur passe d’un projet réalisé à une demande de rendez-vous. Pour un commerçant, il choisit un article, vérifie sa disponibilité et le commande.',
       ],
       [
         'Préparer les contenus',
@@ -49,7 +50,7 @@ export const SERVICES = [
       ],
       [
         'Vérifier avant ouverture',
-        'Nous testons navigation, formulaires et commandes en mode test. À la livraison, nous vous montrons comment actualiser vos informations et cadrons l’hébergement et la maintenance.',
+        'Nous testons navigation, formulaires et commandes en mode test. À la livraison, nous vous montrons comment actualiser vos informations et précisons qui assurera l’hébergement et la maintenance.',
       ],
     ],
     question: 'Puis-je conserver mon nom de domaine ?',
@@ -64,8 +65,8 @@ export const SERVICES = [
     metaTitle: 'Référencement local et fiche Google en Haute-Savoie — OKKO Digital',
     metaDescription:
       'SEO local, fiche Google Business Profile et contenu de votre site. Aidez vos clients à trouver votre activité et à vérifier vos services en Haute-Savoie.',
-    short: 'Aidez les clients proches de vous à vous trouver et à choisir votre entreprise.',
-    lead: 'Une personne cherche un artisan près de Saint-Julien-en-Genevois. Vos horaires sont-ils justes ? Intervenez-vous dans sa commune ? Peut-elle vous appeler directement ?',
+    short: 'Aidez les clients de votre secteur à trouver vos services, vos horaires et vos coordonnées.',
+    lead: 'Nous optimisons votre site et votre fiche Google pour les recherches dans votre secteur. Vos futurs clients voient ce que vous faites, où vous intervenez et comment vous joindre.',
     example: 'De la recherche au premier appel',
     steps: [
       [
@@ -78,7 +79,7 @@ export const SERVICES = [
       ],
       [
         'Suivre les demandes utiles',
-        'Nous suivons les requêtes et les prises de contact disponibles avec votre accord. Si vous accueillez du public, un QR code ou une plaque NFC facilite le dépôt d’un avis libre.',
+        'Avec votre accord, nous regardons quels mots amènent des visiteurs sur votre site et quelles pages les incitent à vous contacter. Si vous accueillez du public, un QR code ou une plaque NFC facilite le dépôt d’un avis libre.',
       ],
     ],
     question: 'Pouvez-vous garantir la première place ?',
@@ -93,9 +94,9 @@ export const SERVICES = [
     metaTitle: 'Automatisation et intelligence artificielle — OKKO Digital',
     metaDescription:
       'Automatisez vos relances et le traitement des demandes. OKKO Digital relie vos outils et vous aide à choisir quand garder une validation humaine.',
-    short: 'Réduisez les doubles saisies et préparez vos relances sans perdre le contrôle.',
-    lead: 'Chaque vendredi, vous cherchez les devis sans réponse et rédigez les mêmes e-mails. Votre logiciel peut préparer la liste et les brouillons pour vous.',
-    example: 'Une relance au bon moment',
+    short: 'Repérez les devis sans réponse et préparez vos relances sans éplucher vos e-mails.',
+    lead: 'Votre logiciel repère les devis sans réponse. Une IA peut préparer un message adapté à chaque dossier. Vous relisez les brouillons et décidez lesquels envoyer.',
+    example: 'Relancer sans faire de doublons',
     steps: [
       [
         'Définir la règle',
@@ -103,7 +104,7 @@ export const SERVICES = [
       ],
       [
         'Relier les outils',
-        'Nous vérifions les possibilités de votre logiciel de devis et de votre messagerie. Un brouillon reprend la référence du devis. Si le texte doit être adapté, une IA peut proposer une formulation à relire.',
+        'Nous relions votre outil de devis à votre messagerie. Le brouillon reprend la référence de l’offre et la date d’envoi. Vous retrouvez le dossier sans chercher le dernier échange.',
       ],
       [
         'Garder la main',

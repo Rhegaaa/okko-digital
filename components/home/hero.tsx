@@ -9,21 +9,21 @@ const slides = [
   [
     'Le numérique,',
     'à votre mesure.',
-    'Studio digital indépendant en Haute-Savoie, nous créons vos logiciels et sites internet, améliorons votre visibilité et automatisons vos tâches.',
+    'OKKO Digital est un studio indépendant en Haute‑Savoie. Nous créons des sites pour attirer de nouveaux clients et des logiciels pour gérer vos devis et vos plannings.',
     'Parler de mon projet',
     '/contact',
   ],
   [
     'Du devis',
     'au chantier.',
-    'Un planning partagé, des interventions à jour et les coordonnées de chaque client sous la main. Essayez notre exemple de logiciel métier.',
+    'Un rendez-vous change ? Modifiez le planning une seule fois. Le technicien voit le nouvel horaire sur son téléphone et vous évitez les appels en chaîne.',
     'Tester la démo',
     '/realisations',
   ],
   [
     'Votre travail,',
     'en images.',
-    'Votre site présente vos projets et invite vos futurs clients à vous contacter, depuis leur bureau ou leur téléphone.',
+    'Un futur client découvre vos réalisations, vérifie que vous intervenez chez lui et vous demande un devis depuis son téléphone.',
     'Créer mon site',
     '/services/sites-web',
   ],
@@ -36,14 +36,14 @@ export function Hero() {
     <section className={'hero slide-' + index} aria-label="À la une">
       {index === 0 && (
         <picture>
-          <source media="(max-width: 700px)" srcSet="/images/relief-small.webp" />
+          <source media="(max-width: 700px)" srcSet="/images/studio-small.webp" />
           <Image
             unoptimized
             fetchPriority="high"
-            src="/images/relief.webp"
-            width={1706}
-            height={922}
-            alt=""
+            src="/images/studio.webp"
+            width={1536}
+            height={1024}
+            alt="Maquettes fictives d’un site d’architecture sur ordinateur et d’un planning de tournée sur téléphone"
           />
         </picture>
       )}
@@ -85,6 +85,7 @@ export function Hero() {
             )}
           </div>
         )}
+        {index === 0 && <span className="demo-caption">Maquettes fictives</span>}
         <div className="controls">
           <span aria-hidden>
             0{index + 1}
