@@ -1,6 +1,5 @@
 'use client';
 import { useState } from 'react';
-import { CalendarDays, Check, Clock3, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 
 const days = [
   [
@@ -31,28 +30,27 @@ export function Dashboard() {
   const total = list.length;
   const running = Number(total > count);
   const metrics = [
-    ['Prévues', total, CalendarDays],
-    ['Terminées', count, Check],
-    ['En cours', running, Clock3],
+    ['Prévues', total],
+    ['Terminées', count],
+    ['En cours', running],
   ] as const;
   return (
     <section className="dashboard" aria-label="Planning fictif">
       <div className="dash-top">
-        <h3>Interventions</h3>
+        <strong className="demo-heading">Interventions</strong>
         <div>
           <button aria-label="Jour précédent" disabled={!day} onClick={() => setDay(day - 1)}>
-            <ChevronLeft />
+            Jour précédent
           </button>
           <strong aria-live="polite">{dates[day]}</strong>
           <button aria-label="Jour suivant" disabled={day === 2} onClick={() => setDay(day + 1)}>
-            <ChevronRight />
+            Jour suivant
           </button>
         </div>
       </div>
       <div className="stats" aria-live="polite">
-        {metrics.map(([label, value, Icon]) => (
+        {metrics.map(([label, value]) => (
           <div key={label}>
-            <Icon />
             <b>{value}</b>
             <span>{label}</span>
           </div>
@@ -92,7 +90,7 @@ export function Dashboard() {
       </table>
       <div className="dash-bottom">
         <button onClick={() => setCounts([3, 2, 0])} aria-label="Réinitialiser la tournée">
-          <RotateCcw />
+          Réinitialiser
         </button>
         {running ? (
           <button className="mini" onClick={() => setCounts(counts.map((v, i) => (i === day ? v + 1 : v)))}>

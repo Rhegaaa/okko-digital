@@ -10,13 +10,10 @@ export default function Page() {
   return (
     <>
       <div className="wrap page-title">
-        <h1>Démonstrations</h1>
-        <p className="intro">
-          Essayez les outils avec des données fictives. Vous pouvez tout modifier, puis recommencer en
-          rechargeant la page.
-        </p>
+        <h1>Démonstrations.</h1>
+        <p className="intro">Organisez une tournée et préparez vos relances avec des données fictives.</p>
       </div>
-      <Examples full />
+      <Examples />
       <Showcase />
     </>
   );

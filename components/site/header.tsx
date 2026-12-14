@@ -1,7 +1,6 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
 
@@ -12,7 +11,7 @@ export function SiteHeader() {
   const close = () => setOpen(false);
   return (
     <header
-      className={'mast' + (path === '/' ? ' overlay' : '') + (open ? ' expanded' : '')}
+      className={open ? 'mast expanded' : 'mast'}
       onKeyDown={(e) => {
         if (e.key === 'Escape' && open) {
           close();
@@ -45,7 +44,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
         >
-          {open ? <X /> : <Menu />}
+          {open ? 'Fermer' : 'Menu'}
         </button>
         <nav id="main-nav" aria-label="Navigation principale">
           {[

@@ -1,6 +1,7 @@
 import { Hero } from '@/components/home/hero';
 import { ServicesIndex } from '@/components/services/services-index';
-import { Examples, Showcase } from '@/components/site/showcase';
+import { StudioLandscape } from '@/components/site/studio-landscape';
+import { Showcase } from '@/components/site/showcase';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
@@ -14,8 +15,8 @@ export default function Home() {
     <>
       <Hero />
       <ServicesIndex />
-      <Examples />
       <Showcase limit={2} />
+      <StudioLandscape />
     </>
   );
 }

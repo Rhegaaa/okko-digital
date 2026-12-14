@@ -1,119 +1,123 @@
 export const SERVICES = [
   {
+    tab: 'Logiciels',
     slug: 'solutions-metier',
     serviceType: 'SOLUTION_METIER',
     name: 'Logiciels sur mesure',
     metaTitle: 'Logiciels métier sur mesure en Haute-Savoie — OKKO Digital',
     metaDescription:
       'Gérez vos devis, vos interventions et vos factures au même endroit. OKKO Digital conçoit des logiciels sur mesure avec les équipes qui les utilisent.',
-    short: 'Du devis à la facture, votre équipe retrouve le même dossier sans ressaisir les informations.',
-    lead: 'Nous réunissons vos clients, vos devis et votre planning dans un logiciel adapté à votre équipe. Quand un rendez-vous change, le bureau et le technicien voient le même horaire.',
+    short: 'Votre équipe suit chaque dossier du devis à la facture, sans ressaisie.',
+    lead: 'Clients, devis et planning sont réunis dans un même logiciel. Un rendez-vous change ? Le bureau et le technicien voient aussitôt le nouvel horaire.',
     example: 'Du premier appel à la facture',
     steps: [
       [
         'Retrouver le dossier',
-        'À chaque appel, retrouvez les interventions précédentes, les devis en attente et les coordonnées du client sans fouiller dans vos e-mails.',
+        'Dès le premier appel, vous avez sous les yeux les coordonnées du client, ses devis et les interventions passées.',
       ],
       [
         'Organiser la tournée',
-        'Une fois le devis accepté, attribuez un créneau et un technicien. Sur place, il peut consulter les consignes et compléter son compte rendu.',
+        'Une fois le devis accepté, vous réservez un créneau. Le technicien consulte les consignes et complète son compte rendu sur place.',
       ],
       [
         'Préparer la facturation',
-        'Le temps passé et les pièces utilisées alimentent un brouillon à vérifier. Le tableau de bord distingue les interventions à facturer des paiements reçus.',
+        'Le temps passé et les pièces utilisées figurent déjà sur la facture à vérifier. Le tableau de bord vous indique les paiements reçus.',
       ],
     ],
     question: 'Que deviennent mes fichiers Excel ?',
     answer:
-      'Nous faisons l’inventaire des colonnes et des doublons avec vous. Nous testons le transfert sur quelques dossiers et vérifions les totaux avec vous avant de reprendre le reste. Nous prévoyons aussi un export de vos données.',
+      'Nous repérons les doublons et testons le transfert sur quelques dossiers. Vous vérifiez les totaux avant la reprise complète. Vous pouvez ensuite exporter vos données.',
     cta: 'Étudier mon logiciel',
   },
   {
+    tab: 'Sites web',
     slug: 'sites-web',
     serviceType: 'SITE_WEB',
     name: 'Création de sites internet',
     metaTitle: 'Création et refonte de sites en Haute-Savoie — OKKO Digital',
     metaDescription:
       'Site vitrine, boutique en ligne ou plateforme de réservation. Construisons un site rapide et facile à utiliser, du premier clic à la demande de devis.',
-    short:
-      'Montrez votre travail et permettez à vos visiteurs de demander un devis ou de commander en ligne.',
-    lead: 'Nous créons ou repensons votre site pour que vos visiteurs puissent juger votre travail, connaître vos tarifs et vous demander un devis, même depuis leur téléphone.',
+    short: 'Vos visiteurs découvrent votre travail, demandent un devis ou passent commande en ligne.',
+    lead: 'Nous créons ou repensons votre site pour que vos visiteurs puissent découvrir vos réalisations et demander un devis depuis leur téléphone.',
     example: 'De la première visite à la demande de devis',
     steps: [
       [
         'Choisir le bon format',
-        'Pour un architecte, le visiteur passe d’un projet réalisé à une demande de rendez-vous. Pour un commerçant, il choisit un article, vérifie sa disponibilité et le commande.',
+        'Sur un site vitrine, un projet peut mener à une prise de rendez-vous. Dans une boutique, le client vérifie le stock et passe commande.',
       ],
       [
         'Préparer les contenus',
-        'Nous organisons vos photos, vos tarifs et les réponses que vous donnez souvent au téléphone. Vous essayez la maquette sur votre propre mobile.',
+        'Nous organisons vos photos, vos tarifs et les réponses aux questions courantes. Vous essayez la maquette sur votre téléphone.',
       ],
       [
         'Vérifier avant ouverture',
-        'Nous testons navigation, formulaires et commandes en mode test. À la livraison, nous vous montrons comment actualiser vos informations et précisons qui assurera l’hébergement et la maintenance.',
+        'Nous testons les formulaires et les commandes, puis nous vous montrons comment actualiser le site. Nous convenons ensemble de l’hébergement et de la maintenance.',
       ],
     ],
     question: 'Puis-je conserver mon nom de domaine ?',
     answer:
-      'Oui, si vous en gardez la maîtrise. Lors d’une refonte, nous relevons les anciennes adresses, préparons les redirections et vérifions les réglages de messagerie avant le changement.',
+      'Oui, si vous en gardez le contrôle. Avant la refonte, nous préparons les redirections des anciennes pages et vérifions les réglages de votre messagerie.',
     cta: 'Parler de mon site',
   },
   {
+    tab: 'Google',
     slug: 'presence-locale',
     serviceType: 'PRESENCE_LOCALE',
     name: 'Visibilité sur Google',
     metaTitle: 'Référencement local et fiche Google en Haute-Savoie — OKKO Digital',
     metaDescription:
       'SEO local, fiche Google Business Profile et contenu de votre site. Aidez vos clients à trouver votre activité et à vérifier vos services en Haute-Savoie.',
-    short: 'Aidez les clients de votre secteur à trouver vos services, vos horaires et vos coordonnées.',
-    lead: 'Nous optimisons votre site et votre fiche Google pour les recherches dans votre secteur. Vos futurs clients voient ce que vous faites, où vous intervenez et comment vous joindre.',
+    short: 'Vos clients trouvent vos services, vos horaires et votre numéro dès leur recherche sur Google.',
+    lead: 'Nous gérons votre fiche Google et travaillons le référencement local de votre site pour que les clients de votre secteur vous trouvent et vous appellent.',
     example: 'De la recherche au premier appel',
     steps: [
       [
         'Vérifier votre présence locale',
-        'Nous comparons votre fiche Google Business Profile, votre site et les résultats de recherche. Nous corrigeons catégories, services, photos, horaires exceptionnels et coordonnées.',
+        'Nous vérifions votre fiche Google Business Profile et votre site. Nous harmonisons vos coordonnées, vos horaires et la liste de vos services.',
       ],
       [
         'Répondre aux bonnes questions',
-        'Nous travaillons le référencement naturel (SEO), les liens et les informations structurées. Des réponses précises sur vos prestations et votre territoire sont aussi plus faciles à interpréter pour les assistants IA.',
+        'Nous travaillons le référencement naturel (SEO) de vos pages. Des réponses précises sur vos services et votre secteur aident aussi les assistants IA à comprendre votre activité.',
       ],
       [
         'Suivre les demandes utiles',
-        'Avec votre accord, nous regardons quels mots amènent des visiteurs sur votre site et quelles pages les incitent à vous contacter. Si vous accueillez du public, un QR code ou une plaque NFC facilite le dépôt d’un avis libre.',
+        'Avec votre accord, nous suivons les recherches qui mènent à une prise de contact. En boutique, un QR code ou une plaque NFC facilite le dépôt d’un avis.',
       ],
     ],
     question: 'Pouvez-vous garantir la première place ?',
     answer:
-      'Les résultats dépendent notamment du lieu, de la concurrence et de la recherche. Nous pouvons documenter les corrections et suivre leur effet, sans garantir de position ni de citation dans une réponse générée par IA.',
+      'Non. Les résultats varient selon le lieu, la recherche et la concurrence. Nous suivons les effets des corrections sans promettre de classement ni de citation par une IA.',
     cta: 'Demander un audit',
   },
   {
+    tab: 'IA et automatisation',
     slug: 'automatisation',
     serviceType: 'AUTOMATISATION',
     name: 'Automatisation et IA',
     metaTitle: 'Automatisation et intelligence artificielle — OKKO Digital',
     metaDescription:
       'Automatisez vos relances et le traitement des demandes. OKKO Digital relie vos outils et vous aide à choisir quand garder une validation humaine.',
-    short: 'Repérez les devis sans réponse et préparez vos relances sans éplucher vos e-mails.',
-    lead: 'Votre logiciel repère les devis sans réponse. Une IA peut préparer un message adapté à chaque dossier. Vous relisez les brouillons et décidez lesquels envoyer.',
+    short:
+      'Votre logiciel repère les devis sans réponse. L’IA prépare les relances, vous décidez de l’envoi.',
+    lead: 'Nous relions vos logiciels pour automatiser les tâches répétitives. Pour vos relances, l’IA peut rédiger un message par dossier, à valider avant envoi.',
     example: 'Relancer sans faire de doublons',
     steps: [
       [
         'Définir la règle',
-        'Vous choisissez le délai et les exceptions. Un devis refusé, déjà accepté ou en discussion doit sortir de la liste.',
+        'Vous choisissez le délai. Les devis refusés, acceptés ou en discussion sont exclus.',
       ],
       [
         'Relier les outils',
-        'Nous relions votre outil de devis à votre messagerie. Le brouillon reprend la référence de l’offre et la date d’envoi. Vous retrouvez le dossier sans chercher le dernier échange.',
+        'Votre outil de devis prépare un brouillon dans votre messagerie avec la référence de l’offre et la date d’envoi.',
       ],
       [
         'Garder la main',
-        'Vous validez le message avant envoi. Si un outil ne répond plus, la tâche reste visible et peut être reprise sans envoyer deux fois la même relance.',
+        'Vous validez chaque message. Si un outil ne répond plus, la relance reste en attente pour éviter les doublons.',
       ],
     ],
     question: 'Faut-il envoyer mes données à un service d’IA ?',
     answer:
-      'Une règle de date suffit souvent. Si l’IA apporte un bénéfice, nous déterminons avec vous les informations à exclure, les accès et les conditions du fournisseur avant tout essai sur données réelles.',
+      'Pas forcément. Une règle de date suffit souvent. Avant tout essai avec l’IA, nous vérifions les accès, les données à exclure et les conditions du fournisseur.',
     cta: 'Étudier une automatisation',
   },
 ];

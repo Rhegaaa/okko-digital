@@ -1,55 +1,39 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, PanelsTopLeft, Workflow } from 'lucide-react';
 import { prisma } from '@/lib/db';
 import { isolated } from '@/lib/environment';
 import { Dashboard, Reminder } from './demo';
 
-export function Examples({ full = false }: { full?: boolean }) {
+export function Examples() {
   return (
     <>
-      <div className="examples">
-        <div className="wrap demo-grid">
+      <section className="examples">
+        <div className="wrap presentation">
           <div>
-            <p>Démonstration conceptuelle</p>
-            <h2>Une journée sur le terrain.</h2>
+            <h2>Une tournée, un seul planning.</h2>
             <p>
-              Terminez une intervention dans le planning. Le bureau voit aussitôt ce qu’il reste à faire, sans
-              avoir à rappeler le technicien. Les données sont fictives.
+              Terminez une intervention. Le bureau voit aussitôt ce qu’il reste à faire, sans rappeler le
+              technicien.
             </p>
-            <Link
-              prefetch={false}
-              href={full ? '/services/solutions-metier' : '/realisations'}
-              className="action"
-            >
-              <span className="action-icon">
-                <PanelsTopLeft aria-hidden="true" />
-              </span>
-              {full ? 'Les logiciels sur mesure' : 'Voir les démonstrations'}
+            <Link prefetch={false} href="/services/solutions-metier" className="under">
+              Logiciels sur mesure
             </Link>
           </div>
           <Dashboard />
         </div>
-      </div>
-      {full && (
-        <div className="wrap demo-grid" id="relances">
-          <div>
-            <p>Démonstration conceptuelle</p>
-            <h2>Le bon moment pour relancer.</h2>
-            <p>
-              Choisissez un délai et préparez les relances en un clic. Le devis déjà accepté est écarté pour
-              éviter de solliciter à nouveau votre client. Aucun e-mail ne part.
-            </p>
-            <Link prefetch={false} href="/services/automatisation" className="action">
-              <span className="action-icon">
-                <Workflow aria-hidden="true" />
-              </span>
-              Automatiser une tâche
-            </Link>
-          </div>
-          <Reminder />
+      </section>
+      <section className="wrap presentation reverse" id="relances">
+        <div>
+          <h2>Relancer au bon moment.</h2>
+          <p>
+            Choisissez un délai. Seuls les devis en attente donnent lieu à un brouillon. Aucun e-mail ne part.
+          </p>
+          <Link prefetch={false} href="/services/automatisation" className="under">
+            Automatisation et IA
+          </Link>
         </div>
-      )}
+        <Reminder />
+      </section>
     </>
   );
 }
@@ -68,7 +52,7 @@ export async function Showcase({ limit }: { limit?: number }) {
     });
   if (!rows.length) return null;
   return (
-    <section className="wrap expertise">
+    <section className="wrap portfolio">
       <h2>Réalisations</h2>
       {rows.map((item) => (
         <article key={item.id} id={item.id} className="story">
@@ -85,7 +69,6 @@ export async function Showcase({ limit }: { limit?: number }) {
             {item.url && /^https?:\/\//.test(item.url) && (
               <a className="under" href={item.url} rel="noreferrer">
                 Voir le projet
-                <ArrowUpRight />
               </a>
             )}
           </div>
@@ -93,7 +76,7 @@ export async function Showcase({ limit }: { limit?: number }) {
       ))}
       {limit && (
         <Link prefetch={false} className="under" href="/realisations">
-          Toutes les réalisations <ArrowUpRight />
+          Toutes les réalisations
         </Link>
       )}
     </section>
