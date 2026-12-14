@@ -1,3 +1,4 @@
+import { canMeasure, recordMetric } from '@/lib/growthpilot/metrics';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { isolated, live } from '@/lib/environment';
@@ -82,6 +83,8 @@ export async function POST(request: Request) {
       return { id: submission.id, duplicate: false };
     });
     if (live && !result.duplicate) {
+      if (canMeasure(request))
+        await recordMetric('LEAD', '/contact').catch(() => console.warn('contact.metric.unavailable'));
       const delivery = await sendContactEmails(data).catch(() => null);
       if (!delivery?.admin || !delivery.visitor) console.warn('contact.mail.incomplete', result.id);
     }

@@ -4,7 +4,13 @@
 
 Essais sur le build Next local avec Node 24.22.3 et npm 11.19.1. PostgreSQL de recette accessible uniquement en boucle locale, données fictives, aucune clé de production requise. Les 15 guides du dépôt ont été examinés. Contrôles effectués avec Git, GitHub, Prisma, le générateur d’images intégré, Playwright et Chromium local, axe-core, Lighthouse et les commandes npm. Les limites du connecteur Vercel sur les anciens journaux sont consignées dans [le dossier de validation](validation.md).
 
-## Dernière révision des pages publiques
+## Vérification de la version à publier
+
+La comparaison avec le domaine public et le commit de production 47608fb a révélé des fonctionnalités absentes de main. Le sitemap public contenait 26 adresses, dont cinq pages commerciales Google, trois guides statiques et treize guides en base. Ces adresses sont conservées. Les articles publiés alimentent le sitemap dynamique. Les fichiers Prisma, migrations comprises, sont identiques à ceux de 47608fb. Aucune migration à appliquer au déploiement.
+
+Sur le build local avec PostgreSQL de test, vérification de 19 adresses du sitemap dont une publication fictive, trois pages juridiques, un guide absent, les protections des API et 11 pages privées. Une session perd ses droits une fois le rôle retiré. Captures Chromium et contrôle axe des guides sur téléphone. Six tests npm réussis et aucun avis de vulnérabilité remonté par npm audit sur les dépendances d’exécution. Les chiffres Lighthouse ci-dessous précèdent la réintégration des guides. Les tests de la version publique restent en lecture seule.
+
+## Révision des pages publiques avant réintégration des guides
 
 L’accueil présente les quatre offres en deux phrases et conserve une seule image d’ouverture. Le choix de l’expertise donne accès aux démonstrations sans défilement automatique. Le planning apparaît en premier pour éviter de répéter le site d’architecture. Le panorama illustre l’implantation du studio à Savigny. Les boutons publics utilisent uniquement du texte.
 

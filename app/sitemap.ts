@@ -1,9 +1,16 @@
 import { SITE } from '@/lib/constants';
 import { SERVICES } from '@/lib/services-data';
-export default function sitemap() {
+import { SEO_PAGES } from '@/lib/seo-pages-data';
+import { publishedGrowth } from '@/lib/growthpilot/public';
+export const dynamic = 'force-dynamic';
+export default async function sitemap() {
+  const articles = await publishedGrowth();
   return [
     '/',
     '/services',
+    '/guides',
+    ...SEO_PAGES.map((page) => page.path),
+    ...articles.map((row) => '/guides/' + row.slug),
     '/realisations',
     '/a-propos',
     '/contact',

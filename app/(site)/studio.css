@@ -1152,3 +1152,41 @@ body:has(.studio) {
     animation: arrive 0.55s ease-out;
   }
 }
+
+.reading h1 {
+  margin: 0.55em 0;
+  font-size: clamp(34px, 4.4vw, 64px);
+}
+.reading h2 a {
+  text-decoration: none;
+}
+.reading h2 a:hover {
+  text-decoration: underline;
+}
+.reading section {
+  border-top: 1px solid var(--line);
+  padding-top: 2em;
+  margin-top: 2em;
+}
+.reading section > h2 {
+  margin-top: 0;
+}
+.reading ul {
+  list-style: disc;
+  padding-left: 1.2em;
+  margin-top: 1em;
+}
+.reading li + li {
+  margin-top: 0.7em;
+}
+.reading summary {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 1em 0;
+}
+.reading details {
+  border-bottom: 1px solid var(--line);
+}
+.reading details[open] {
+  padding-bottom: 1em;
+}

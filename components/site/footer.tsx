@@ -39,6 +39,9 @@ export function SiteFooter({ ga }: { ga?: string }) {
               <Link prefetch={false} href="/a-propos">
                 Le studio
               </Link>
+              <Link prefetch={false} href="/guides">
+                Guides Google
+              </Link>
               <Link prefetch={false} href="/contact">
                 Contact
               </Link>
@@ -58,9 +61,9 @@ export function SiteFooter({ ga }: { ga?: string }) {
               Cookies
             </Link>
             {live && (
-              <a rel="nofollow" href="/control">
+              <Link prefetch={false} rel="nofollow" href="/control">
                 Espace admin
-              </a>
+              </Link>
             )}
             {ga && <Consent id={ga} />}
           </div>

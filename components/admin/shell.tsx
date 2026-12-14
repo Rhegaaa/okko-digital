@@ -11,6 +11,8 @@ import { cn } from '@/lib/utils';
 
 const NAV = [
   { label: 'Vue d’ensemble', href: '/control', icon: LayoutDashboard },
+  { label: 'Fiches Google', href: '/control/fiches', icon: CheckSquare },
+  { label: 'GrowthPilot', href: '/control/growthpilot', icon: FolderKanban },
   { label: 'À faire', href: '/control/taches', icon: CheckSquare },
   { label: 'Clients', href: '/control/clients', icon: Users },
   { label: 'Prospects', href: '/control/prospects', icon: UserPlus },

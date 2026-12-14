@@ -23,7 +23,7 @@ export function proxy(request: NextRequest) {
       ) {
         return NextResponse.json({ error: 'Origine refusée.' }, { status: 403 });
       }
-      if (Number(request.headers.get('content-length')) > 65536)
+      if (Number(request.headers.get('content-length')) > (path === '/api/growthpilot/worker' ? 100000 : 65536))
         return new NextResponse(null, { status: 413 });
     }
     return NextResponse.next();

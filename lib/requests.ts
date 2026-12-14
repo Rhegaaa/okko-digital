@@ -23,12 +23,12 @@ export async function boundedJson(request: Request, limit = 24576): Promise<unkn
 
 // Short-lived, one-use budget tokens. No raw email or IP written to the table.
 // The reserved namespace cannot collide with an Auth.js email identifier.
-export async function allowAttempt(request: Request, route: 'login' | 'contact', email: string) {
+export async function allowAttempt(request: Request, route: 'login' | 'contact' | 'metric', email: string) {
   const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
   if (!secret) throw new Error('Missing auth secret');
   const ip = live ? request.headers.get('x-vercel-forwarded-for')?.split(',')[0].trim() : 'local';
-  const limits = route === 'login' ? [10, 30] : [4, 12];
-  const keys = [email, ip || 'unknown'].map(
+  const limits = route === 'login' ? [10, 30] : route === 'metric' ? [15, 15] : [4, 12];
+  const keys = (route === 'metric' ? [ip || 'unknown'] : [email, ip || 'unknown']).map(
     (value, i) =>
       'okko:budget:' +
       createHmac('sha256', secret)

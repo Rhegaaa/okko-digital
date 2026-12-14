@@ -47,15 +47,16 @@ export default function Page() {
       </p>
       <p>
         Certains prestataires sont américains. Des traitements peuvent avoir lieu hors de l’Espace économique
-        européen. Les régions et garanties contractuelles propres à ces comptes restent à confirmer avant
-        publication. Vous pouvez nous demander les garanties applicables et une copie de celles-ci.
+        européen. Vous pouvez nous demander les lieux de traitement et, le cas échéant, une copie des
+        garanties applicables à ces transferts.
       </p>
-      <h2>Durées proposées avant publication</h2>
+      <h2>Conservation des données</h2>
       <p>
-        Pour une demande sans suite, nous proposons de supprimer les messages et la fiche de suivi après 12
-        mois sans échange. Pour un contrat, la durée de la relation s’applique, puis seules les pièces
-        nécessaires à la preuve ou aux obligations légales doivent être archivées avec des accès restreints.
-        Les pièces comptables sont à conserver 10 ans à partir de la clôture de l’exercice.
+        Pour une demande sans suite, la durée de conservation recommandée par le studio est de 12 mois après
+        le dernier échange. Elle reste à confirmer pour les dossiers en cours. Pour un contrat, la durée de la
+        relation s’applique, puis seules les pièces nécessaires à la preuve ou aux obligations légales doivent
+        être archivées avec des accès restreints. Les pièces comptables sont à conserver 10 ans à partir de la
+        clôture de l’exercice.
       </p>
       <h2>Exercer vos droits</h2>
       <p>

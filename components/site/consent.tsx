@@ -47,8 +47,26 @@ export function Consent({ id }: { id: string }) {
       }
     }
     refresh();
+    function measure(event: MouseEvent) {
+      if (
+        choice() !== 'yes' ||
+        !(event.target instanceof Element) ||
+        !event.target.closest('a[data-growth-cta]')
+      )
+        return;
+      void fetch('/api/growthpilot/event', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'CTA', path: location.pathname }),
+      }).catch(() => {});
+    }
     window.addEventListener('focus', refresh);
-    return () => window.removeEventListener('focus', refresh);
+    document.addEventListener('click', measure);
+    return () => {
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('click', measure);
+    };
   }, [id]);
   function decide(accepted: boolean) {
     const value = accepted ? 'yes' : 'no';
@@ -77,8 +95,8 @@ export function Consent({ id }: { id: string }) {
     <>
       <h2>Mesure d’audience</h2>
       <p>
-        Avec votre accord, Google Analytics mesure les visites et les parcours pour améliorer le site. Votre
-        choix est conservé 180 jours. <Link href="/cookies">En savoir plus</Link>
+        Avec votre accord, Google Analytics mesure les visites et OKKO compte les clics vers le diagnostic et
+        les demandes reçues. Votre choix est conservé 180 jours. <Link href="/cookies">En savoir plus</Link>
       </p>
       <div>
         <button onClick={() => decide(false)}>Refuser</button>

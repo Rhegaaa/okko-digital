@@ -1,6 +1,6 @@
 # OKKO Digital — dossier avant publication
 
-Revue du 14 décembre 2026. Décision proposée **maintenir la production actuelle**. Le contrôle porte sur le code et sur des essais en environnement isolé. Il ne vaut ni audit de conformité juridique ni certification de sécurité.
+Revue du 14 décembre 2026. Mise en ligne autorisée par le propriétaire après validation de la prévisualisation. Les points administratifs et contractuels ci-dessous restent ouverts. Le contrôle porte sur le code et sur des essais en environnement isolé. Il ne vaut ni audit de conformité juridique ni certification de sécurité.
 
 ## Décisions à valider avec Lorenzo Catenaccio
 
@@ -55,11 +55,11 @@ Les sources contractuelles publiques ont été examinées. La présence d’un S
 - AWS — [confidentialité](https://aws.amazon.com/privacy/) et [cadre RGPD et DPA](https://aws.amazon.com/compliance/gdpr-center/). Le cadre décrit l’intégration des CCT aux conditions AWS. Région, chiffrement et éventuel fournisseur compatible S3 à contrôler.
 - Stripe — [confidentialité](https://stripe.com/privacy) et [DPA](https://stripe.com/legal/dpa). Rôles variables selon la prestation, CCT prévues selon les flux. Vérifier l’entité de compte et les traitements propres à Stripe.
 - Google — [confidentialité](https://policies.google.com/privacy?hl=fr), [conditions Analytics](https://support.google.com/analytics/answer/3379636?hl=fr) et [conditions de traitement](https://business.safety.google/adsprocessorterms/). Les CCT et solutions alternatives dépendent du cadre applicable. OAuth privé doit être examiné séparément. Les deux polices sont locales.
-- PostgreSQL — fournisseur, accord, région, TLS, droits et sauvegardes non établis. Le fichier Prisma ne précise pas le prestataire. GrowthPilot est un traitement éditorial GitHub distinct, non exécuté dans le cadre de la refonte.
+- PostgreSQL — fournisseur, accord, région, TLS, droits et sauvegardes non établis. Le fichier Prisma ne précise pas le prestataire. GrowthPilot conserve sa tâche GitHub et ses routes protégées. Son cycle externe et les appels à Gemini n’ont pas été lancés pendant cette intervention. L’état réel de la programmation et du quota du fournisseur reste à vérifier. Les compteurs internes de clics et de demandes ne sont actifs qu’après accord de mesure d’audience.
 
 ## Sauvegarde et retour arrière
 
-Aucun historique de migrations versionné. Le schéma métier n’a pas changé. Ne pas lancer db push sur une base existante. Avant publication, désigner un responsable, vérifier l’export chiffré de PostgreSQL, l’inventaire et les versions S3 et les droits de restauration. Proposition initiale à valider — perte maximale 24 h, reprise visée 4 h, sauvegarde quotidienne et exercice trimestriel. Fréquence réelle et restauration du fournisseur non vérifiées.
+La branche main ne contenait plus les migrations du dernier déploiement réussi. Le schéma et les migrations ont été récupérés à l’identique depuis 47608fb. Le build se limite à la génération du client Prisma et à la compilation Next.js. Ne pas lancer db push sur une base existante. Avant publication, désigner un responsable, vérifier l’export chiffré de PostgreSQL, l’inventaire et les versions S3 et les droits de restauration. Proposition initiale à valider — perte maximale 24 h, reprise visée 4 h, sauvegarde quotidienne et exercice trimestriel. Fréquence réelle et restauration du fournisseur non vérifiées.
 
 Restaurer dans un réseau et une base vierges sans messagerie, webhooks ni identifiants actifs. Comparer nombres d’enregistrements, relations, unicité des factures et empreintes des documents. Réappliquer les effacements, tester les parcours privés et consigner temps et anomalies. Une restauration réelle demande une autorisation distincte.
 
