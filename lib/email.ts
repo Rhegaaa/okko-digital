@@ -36,7 +36,9 @@ export type ContactPayload = {
   message: string;
 };
 
-export async function sendContactEmails(payload: ContactPayload): Promise<{ admin: boolean; visitor: boolean }> {
+export async function sendContactEmails(
+  payload: ContactPayload,
+): Promise<{ admin: boolean; visitor: boolean }> {
   const resend = getResend();
   if (!resend) {
     console.warn('RESEND_API_KEY manquante : emails non envoyés.');
@@ -46,12 +48,13 @@ export async function sendContactEmails(payload: ContactPayload): Promise<{ admi
   const result = { admin: false, visitor: false };
 
   try {
-    await resend.emails.send({
-      from: FROM,
-      to: [ADMIN_TO],
-      replyTo: payload.email,
-      subject: `Nouvelle demande — ${service} — ${payload.name}`,
-      html: shell(`
+    const { error } = await resend.emails.send(
+      {
+        from: FROM,
+        to: [ADMIN_TO],
+        replyTo: payload.email,
+        subject: `Nouvelle demande — ${service} — ${payload.name}`,
+        html: shell(`
         <h1 style="font-size:22px;margin:0 0 8px;font-weight:600">Nouvelle demande de contact</h1>
         <p style="color:#666666;margin:0 0 24px">Reçue depuis le site okko-digital.fr</p>
         <table style="width:100%;border-collapse:collapse;font-size:14px">
@@ -63,29 +66,36 @@ export async function sendContactEmails(payload: ContactPayload): Promise<{ admi
         </table>
         <div style="margin-top:24px;padding-top:24px;border-top:1px solid #E7E7E4;white-space:pre-wrap;line-height:1.6;font-size:15px">${escapeHtml(payload.message)}</div>
       `),
-    });
+      },
+      { signal: AbortSignal.timeout(4500) },
+    );
+    if (error) throw new Error();
     result.admin = true;
-  } catch (error) {
-    console.error('Resend admin email error', error);
+  } catch {
+    console.error('Resend admin email error');
   }
 
   try {
-    await resend.emails.send({
-      from: FROM,
-      to: [payload.email],
-      replyTo: SITE.email,
-      subject: 'Nous avons bien reçu votre message',
-      html: shell(`
-        <h1 style="font-size:22px;margin:0 0 16px;font-weight:600">Merci, ${escapeHtml(payload.name)}.</h1>
-        <p style="line-height:1.7;font-size:15px;margin:0 0 16px">Votre message concernant <strong>${escapeHtml(service)}</strong> nous est bien parvenu. Nous le lisons avec attention et revenons vers vous rapidement, généralement sous un jour ouvré.</p>
+    const { error } = await resend.emails.send(
+      {
+        from: FROM,
+        to: [payload.email],
+        replyTo: SITE.email,
+        subject: 'Nous avons bien reçu votre message',
+        html: shell(`
+        <h1 style="font-size:22px;margin:0 0 16px;font-weight:600">Merci pour votre demande.</h1>
+        <p style="line-height:1.7;font-size:15px;margin:0 0 16px">Votre message concernant <strong>${escapeHtml(service)}</strong> nous est bien parvenu. Nous le lisons avec attention et revenons vers vous rapidement.</p>
         <p style="line-height:1.7;font-size:15px;margin:0 0 24px">Si vous souhaitez ajouter un élément, répondez simplement à cet email.</p>
-        <div style="padding:16px;background:#F7F7F5;border-left:2px solid #111;white-space:pre-wrap;color:#666666;font-size:14px;line-height:1.6">${escapeHtml(payload.message)}</div>
+
         <p style="margin:32px 0 0;font-size:15px">À très vite,<br/><strong>Lorenzo — OKKO Digital</strong></p>
       `),
-    });
+      },
+      { signal: AbortSignal.timeout(4500) },
+    );
+    if (error) throw new Error();
     result.visitor = true;
-  } catch (error) {
-    console.error('Resend visitor email error', error);
+  } catch {
+    console.error('Resend visitor email error');
   }
   return result;
 }

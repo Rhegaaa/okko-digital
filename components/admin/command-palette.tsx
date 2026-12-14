@@ -27,24 +27,14 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!open) {
-      setQ('');
-      setResults([]);
-    }
-  }, [open]);
-
-  useEffect(() => {
-    if (q.trim().length < 2) {
-      setResults([]);
-      return;
-    }
+    if (q.trim().length < 2) return;
     const ctrl = new AbortController();
     const t = setTimeout(async () => {
       setLoading(true);
       try {
         const res = await fetch(`/api/admin/search?q=${encodeURIComponent(q.trim())}`, { signal: ctrl.signal });
         const data = await res.json().catch(() => []);
-        setResults(Array.isArray(data) ? data : []);
+        if (!ctrl.signal.aborted) setResults(Array.isArray(data) ? data : []);
       } catch {
         /* ignore */
       } finally {
@@ -64,7 +54,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
 
   return (
     <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="Rechercher un client, un prospect, un projet…" value={q} onValueChange={setQ} />
+      <CommandInput placeholder="Rechercher un client, un prospect, un projet…" value={q} onValueChange={value => { setQ(value); setResults([]); }} />
       <CommandList>
         <CommandEmpty>{loading ? 'Recherche…' : q.trim().length < 2 ? 'Tapez au moins deux caractères.' : 'Aucun résultat.'}</CommandEmpty>
         {results.length > 0 ? (

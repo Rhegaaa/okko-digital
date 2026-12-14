@@ -1,23 +1,99 @@
-import { NextResponse } from 'next/server';
+import { canMeasure, recordMetric } from '@/lib/growthpilot/metrics';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { cleanPath,limitPublic,sameOrigin } from '@/lib/growthpilot/metrics';
-import { frenchDay } from '@/lib/growthpilot/content';
-const schema=z.object({name:z.string().trim().min(2).max(120),company:z.string().trim().min(1).max(160),email:z.string().trim().email().max(200),profile:z.string().trim().min(5).max(1500),message:z.string().trim().max(3000).default(''),submissionKey:z.string().uuid(),sourcePath:z.string().max(200),startedAt:z.number()});
-export async function POST(req:Request){
-  if(!sameOrigin(req))return NextResponse.json({error:'Origine non autorisée.'},{status:403});
-  if(Number(req.headers.get('content-length')||0)>12000)return NextResponse.json({error:'Demande trop volumineuse.'},{status:413});
-  const body=await req.json().catch(()=>null);if(body?.website_check)return NextResponse.json({ok:true});const input=schema.safeParse(body);
-  if(!input.success)return NextResponse.json({error:'Vérifiez votre nom, votre établissement, votre email et le lien de votre fiche.'},{status:400});
-  const v=input.data;
-  if(!(await limitPublic(req,'contact',5)))return NextResponse.json({error:'Trop de demandes. Réessayez plus tard ou contactez-nous par email.'},{status:429});
-  const key='lead:'+v.submissionKey;const previous=await prisma.growthSnapshot.findUnique({where:{id:key}});if(previous)return NextResponse.json({ok:true});
-  try{await prisma.$transaction(async tx=>{
-    await tx.growthSnapshot.create({data:{id:key,source:'FORM_RECEIPT',payload:{receivedAt:new Date().toISOString()}}});
-    const message=`Fiche Google : ${v.profile}\nPage d’origine : ${cleanPath(v.sourcePath)}\n\n${v.message}`;
-    const prospect=await tx.prospect.create({data:{company:v.company,contactName:v.name,email:v.email,source:'Formulaire site',service:'PRESENCE_LOCALE',notes:message,status:'NOUVEAU'}});
-    await tx.contactSubmission.create({data:{projectType:'PRESENCE_LOCALE',name:v.name,company:v.company,email:v.email,message,prospectId:prospect.id}});
-    await tx.notification.create({data:{type:'contact',title:'Nouvelle demande de devis',message:v.company,link:`/control/prospects?focus=${prospect.id}`}});
-    const day=frenchDay(),path=cleanPath(v.sourcePath),event='LEAD';await tx.growthMetric.upsert({where:{day_path_event:{day,path,event}},update:{count:{increment:1}},create:{day,path,event,count:1}});
-  });return NextResponse.json({ok:true});}catch(e){if((e as {code?:string}).code==='P2002')return NextResponse.json({ok:true});console.error('Contact storage failed');return NextResponse.json({error:'Votre demande n’a pas pu être enregistrée. Réessayez ou écrivez à contact@okko-digital.fr.'},{status:500});}
+import { isolated, live } from '@/lib/environment';
+import { allowAttempt, boundedJson } from '@/lib/requests';
+import { sendContactEmails } from '@/lib/email';
+import { SERVICE_LABELS } from '@/lib/constants';
+
+const line = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .regex(/^[^\r\n\p{Cc}]*$/u);
+const form = z
+  .object({
+    name: line(120).min(2),
+    email: z.string().trim().max(200).toLowerCase().pipe(z.email()),
+    company: line(160).nullish(),
+    phone: line(40)
+      .regex(/^[+\d ().-]*$/)
+      .nullish(),
+    message: z
+      .string()
+      .trim()
+      .min(10)
+      .max(5000)
+      .refine((s) => !s.includes('\0')),
+    projectType: z
+      .enum(['PRESENCE_LOCALE', 'SITE_WEB', 'AUTOMATISATION', 'SOLUTION_METIER', 'AUTRE'])
+      .default('AUTRE'),
+    website: z.literal('').optional(),
+  })
+  .strict();
+
+export async function POST(request: Request) {
+  const parsed = form.safeParse(await boundedJson(request).catch(() => null));
+  if (!parsed.success)
+    return Response.json(
+      { error: 'Vérifiez votre nom, votre e-mail et le message (10 caractères minimum).' },
+      { status: 400 },
+    );
+  if (isolated) return Response.json({ simulation: true });
+  const { name, email, projectType, message } = parsed.data;
+  const company = parsed.data.company || null;
+  const phone = parsed.data.phone || null;
+  const data = { name, email, projectType, message, company, phone };
+  try {
+    if (!(await allowAttempt(request, 'contact', email))) {
+      return Response.json(
+        { error: 'Trop de demandes. Réessayez dans 15 minutes.' },
+        { status: 429, headers: { 'Retry-After': '900' } },
+      );
+    }
+    const result = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${email}))`;
+      const duplicate = await tx.contactSubmission.findFirst({
+        where: { ...data, createdAt: { gte: new Date(Date.now() - 120000) } },
+        select: { id: true },
+      });
+      if (duplicate) return { id: duplicate.id, duplicate: true };
+      const prospect = await tx.prospect.create({
+        data: {
+          company: company ?? name,
+          contactName: name,
+          email,
+          phone,
+          source: 'Formulaire site',
+          service: projectType,
+          notes: message,
+          status: 'NOUVEAU',
+        },
+      });
+      const submission = await tx.contactSubmission.create({ data: { ...data, prospectId: prospect.id } });
+      await tx.notification.create({
+        data: {
+          type: 'contact',
+          title: 'Nouvelle demande de contact',
+          message: name + ' — ' + SERVICE_LABELS[projectType],
+          link: '/control/prospects?focus=' + prospect.id,
+        },
+      });
+      return { id: submission.id, duplicate: false };
+    });
+    if (live && !result.duplicate) {
+      if (canMeasure(request))
+        await recordMetric('LEAD', '/contact').catch(() => console.warn('contact.metric.unavailable'));
+      const delivery = await sendContactEmails(data).catch(() => null);
+      if (!delivery?.admin || !delivery.visitor) console.warn('contact.mail.incomplete', result.id);
+    }
+    return Response.json({ ok: true, id: result.id });
+  } catch {
+    console.error('contact.persistence.failed');
+    return Response.json(
+      { error: 'Enregistrement impossible. Réessayez ou écrivez-nous directement.' },
+      { status: 503 },
+    );
+  }
 }

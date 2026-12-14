@@ -1,133 +1,127 @@
-import { IMAGES } from '@/lib/constants';
-
-export type ServiceSlug = 'presence-locale' | 'sites-web' | 'automatisation' | 'solutions-metier';
-
-export type ServiceData = {
-  slug: ServiceSlug;
-  number: string;
-  serviceType: 'PRESENCE_LOCALE' | 'SITE_WEB' | 'AUTOMATISATION' | 'SOLUTION_METIER';
-  name: string;
-  title: [string, string];
-  metaTitle: string;
-  metaDescription: string;
-  intro: string;
-  image: string;
-  imageAlt: string;
-  problem: { title: string; text: string };
-  offers: { title: string; text: string }[];
-  forWho: string[];
-  deliverables: string[];
-  cta: string;
-  dark: boolean;
-};
-
-export const SERVICES: ServiceData[] = [
+export const SERVICES = [
   {
-    slug: 'presence-locale',
-    number: '01',
-    serviceType: 'PRESENCE_LOCALE',
-    name: 'Présence locale',
-    title: ['Être trouvé,', 'avant d’être choisi.'],
-    metaTitle: 'Fiche Google & présence locale en Haute-Savoie — OKKO Digital',
-    metaDescription: 'Fiche Google optimisée, avis clients, plaques NFC et QR code : soyez visible et rassurant pour les clients qui vous cherchent près de chez vous.',
-    intro: 'Aujourd’hui, la première visite se fait sur un téléphone. Votre fiche Google, vos avis, vos horaires : c’est votre vitrine avant la vitrine. Nous la rendons complète, vivante et rassurante.',
-    image: IMAGES.storefront,
-    imageAlt: 'Devanture d’un commerce indépendant en centre-ville',
-    problem: {
-      title: 'Une fiche incomplète fait fuir sans bruit.',
-      text: 'Horaires faux, photos anciennes, avis sans réponse : chaque détail compte quand un client hésite entre vous et le voisin. La plupart des établissements ne s’en rendent même pas compte.',
-    },
-    offers: [
-      { title: 'Fiche Google complète et optimisée', text: 'Catégories, description, horaires, services, photos professionnelles, publications régulières. Tout ce qui fait qu’on vous choisit.' },
-      { title: 'Gestion des avis', text: 'Collecte simplifiée auprès de vos clients satisfaits, réponses soignées à chaque avis, suivi dans le temps.' },
-      { title: 'Plaques NFC et QR code', text: 'Un support élégant sur votre comptoir ou votre porte. Un geste, et votre client laisse un avis ou vous retrouve en ligne.' },
-      { title: 'Suivi mensuel', text: 'Un point régulier, en langage clair, sur ce qui progresse et ce que nous ajustons.' },
-    ],
-    forWho: ['Restaurants et cafés', 'Commerces de proximité', 'Artisans et professions libérales', 'Salons, instituts, garages'],
-    deliverables: ['Audit initial de votre visibilité locale', 'Fiche Google mise à jour et enrichie', 'Supports NFC / QR livrés et installés', 'Rapport mensuel simple'],
-    cta: 'Demander un audit',
-    dark: false,
-  },
-  {
-    slug: 'sites-web',
-    number: '02',
-    serviceType: 'SITE_WEB',
-    name: 'Sites web',
-    title: ['Un site qui', 'inspire confiance.'],
-    metaTitle: 'Création de site internet en Haute-Savoie — OKKO Digital',
-    metaDescription: 'Sites vitrines et e-commerce sur mesure, rapides, lisibles et pensés pour convertir. Conçus et hébergés avec soin, maintenus dans la durée.',
-    intro: 'Votre site n’a pas besoin d’être spectaculaire. Il doit être clair, rapide et donner envie de vous contacter. Nous concevons des sites sobres et efficaces, que vos clients comprennent en trois secondes.',
-    image: IMAGES.cafeOwner,
-    imageAlt: 'Propriétaire d’un café consultant son site sur une tablette',
-    problem: {
-      title: 'Un site date vite. Un mauvais site coûte cher.',
-      text: 'Trop lent, illisible sur mobile, sans message clair : un site mal conçu renvoie une image que vous ne méritez pas. Et il ne ramène aucun client.',
-    },
-    offers: [
-      { title: 'Site vitrine sur mesure', text: 'Une structure pensée pour votre activité, des textes travaillés avec vous, une mise en page qui respire.' },
-      { title: 'Boutique en ligne', text: 'Vendre vos produits ou réserver vos prestations, avec un parcours simple et un paiement sécurisé.' },
-      { title: 'Performance et référencement', text: 'Un site rapide, accessible, structuré pour être compris par Google et par vos visiteurs.' },
-      { title: 'Hébergement et maintenance', text: 'Nous nous occupons de la technique, des mises à jour et de la sécurité. Vous n’y pensez plus.' },
-    ],
-    forWho: ['Indépendants et TPE', 'Restaurants et hébergements', 'Artisans et créateurs', 'Associations et professions libérales'],
-    deliverables: ['Maquette validée avant développement', 'Site responsive livré et mis en ligne', 'Formation courte à la prise en main', 'Suivi et évolutions dans le temps'],
-    cta: 'Parler de mon site',
-    dark: false,
-  },
-  {
-    slug: 'automatisation',
-    number: '03',
-    serviceType: 'AUTOMATISATION',
-    name: 'Automatisation & IA',
-    title: ['Moins de tâches,', 'plus de métier.'],
-    metaTitle: 'Automatisation & IA pour TPE et PME — OKKO Digital',
-    metaDescription: 'Relances, emails, synchronisation d’outils, réponses assistées par IA : nous automatisons ce qui vous fait perdre du temps, sans rien vous imposer.',
-    intro: 'Ressaisir, relancer, transférer, vérifier : ces petites tâches grignotent vos journées. Nous les rendons automatiques, une par une, avec des outils simples et une IA utilisée là où elle est utile.',
-    image: IMAGES.officeDesk,
-    imageAlt: 'Bureau d’un indépendant avec ordinateur et carnet',
-    problem: {
-      title: 'Ce n’est pas votre travail de faire du copier-coller.',
-      text: 'Chaque demande qui arrive par email, formulaire ou téléphone déclenche la même chaîne manuelle. Une partie se perd. Le reste vous vole vos soirées.',
-    },
-    offers: [
-      { title: 'Traitement des demandes', text: 'Chaque demande est enregistrée, qualifiée et suivie automatiquement. Accusé de réception immédiat, rien ne se perd.' },
-      { title: 'Relances et rappels', text: 'Devis sans réponse, rendez-vous à confirmer, factures à encaisser : les relances partent au bon moment, sans vous.' },
-      { title: 'Synchronisation de vos outils', text: 'Agenda, facturation, messagerie, tableur : vos outils se parlent enfin, sans double saisie.' },
-      { title: 'Assistance par IA', text: 'Réponses pré-rédigées, tri des messages, résumés : une aide discrète, toujours sous votre contrôle.' },
-    ],
-    forWho: ['Artisans qui gèrent seuls leurs devis', 'Commerces avec des demandes récurrentes', 'Cabinets et professions libérales', 'Toute équipe qui ressaisit trop'],
-    deliverables: ['Cartographie de vos tâches répétitives', 'Automatisations mises en place et testées', 'Documentation claire pour votre équipe', 'Ajustements au fil de l’usage'],
-    cta: 'Étudier mon automatisation',
-    dark: true,
-  },
-  {
+    tab: 'Logiciels',
     slug: 'solutions-metier',
-    number: '04',
     serviceType: 'SOLUTION_METIER',
-    name: 'Solutions métier',
-    title: ['Un logiciel fait', 'pour votre métier.'],
-    metaTitle: 'Logiciel métier sur mesure pour TPE — OKKO Digital',
-    metaDescription: 'Applications de gestion sur mesure pour TPE et indépendants : clients, planning, devis, suivi d’activité. Un outil qui s’adapte à vous, pas l’inverse.',
-    intro: 'Les logiciels du marché sont faits pour tout le monde, donc pour personne. Quand votre activité a ses propres règles, nous construisons un outil qui les respecte : ni plus, ni moins.',
-    image: IMAGES.workshop,
-    imageAlt: 'Atelier d’artisan avec outils et plans de travail',
-    problem: {
-      title: 'Vous vous adaptez à l’outil. Ça devrait être l’inverse.',
-      text: 'Tableurs qui débordent, logiciels trop complexes, abonnements empilés : vous passez plus de temps à contourner vos outils qu’à les utiliser.',
-    },
-    offers: [
-      { title: 'Gestion clients et suivi', text: 'Une fiche par client, l’historique complet, les prochaines actions. Simple et à jour.' },
-      { title: 'Planning et interventions', text: 'Organisez vos rendez-vous, chantiers ou prestations, avec une vue claire pour toute l’équipe.' },
-      { title: 'Devis, factures, encaissements', text: 'Générez vos documents en quelques clics, suivez ce qui est signé, payé ou à relancer.' },
-      { title: 'Tableaux de bord', text: 'Les chiffres qui comptent pour vous, lisibles d’un coup d’œil, sans passer par un tableur.' },
+    name: 'Logiciels sur mesure',
+    metaTitle: 'Logiciels métier sur mesure en Haute-Savoie — OKKO Digital',
+    metaDescription:
+      'Gérez vos devis, vos interventions et vos factures au même endroit. OKKO Digital conçoit des logiciels sur mesure avec les équipes qui les utilisent.',
+    short: 'Votre équipe suit chaque dossier du devis à la facture, sans ressaisie.',
+    lead: 'Clients, devis et planning sont réunis dans un même logiciel. Un rendez-vous change ? Le bureau et le technicien voient aussitôt le nouvel horaire.',
+    example: 'Du premier appel à la facture',
+    steps: [
+      [
+        'Retrouver le dossier',
+        'Dès le premier appel, vous avez sous les yeux les coordonnées du client, ses devis et les interventions passées.',
+      ],
+      [
+        'Organiser la tournée',
+        'Une fois le devis accepté, vous réservez un créneau. Le technicien consulte les consignes et complète son compte rendu sur place.',
+      ],
+      [
+        'Préparer la facturation',
+        'Le temps passé et les pièces utilisées figurent déjà sur la facture à vérifier. Le tableau de bord vous indique les paiements reçus.',
+      ],
     ],
-    forWho: ['Artisans et entreprises du bâtiment', 'Prestataires de services', 'Commerces multi-sites', 'Structures avec des processus spécifiques'],
-    deliverables: ['Cahier des besoins rédigé avec vous', 'Prototype validé avant développement', 'Application livrée, hébergée et sécurisée', 'Accompagnement et évolutions'],
-    cta: 'Parler de mon besoin',
-    dark: false,
+    question: 'Que deviennent mes fichiers Excel ?',
+    answer:
+      'Nous repérons les doublons et testons le transfert sur quelques dossiers. Vous vérifiez les totaux avant la reprise complète. Vous pouvez ensuite exporter vos données.',
+    cta: 'Étudier mon logiciel',
+  },
+  {
+    tab: 'Sites web',
+    slug: 'sites-web',
+    serviceType: 'SITE_WEB',
+    name: 'Création de sites internet',
+    metaTitle: 'Création et refonte de sites en Haute-Savoie — OKKO Digital',
+    metaDescription:
+      'Site vitrine, boutique en ligne ou plateforme de réservation. Construisons un site rapide et facile à utiliser, du premier clic à la demande de devis.',
+    short: 'Vos visiteurs découvrent votre travail, demandent un devis ou passent commande en ligne.',
+    lead: 'Nous créons ou repensons votre site pour que vos visiteurs puissent découvrir vos réalisations et demander un devis depuis leur téléphone.',
+    example: 'De la première visite à la demande de devis',
+    steps: [
+      [
+        'Choisir le bon format',
+        'Sur un site vitrine, un projet peut mener à une prise de rendez-vous. Dans une boutique, le client vérifie le stock et passe commande.',
+      ],
+      [
+        'Préparer les contenus',
+        'Nous organisons vos photos, vos tarifs et les réponses aux questions courantes. Vous essayez la maquette sur votre téléphone.',
+      ],
+      [
+        'Vérifier avant ouverture',
+        'Nous testons les formulaires et les commandes, puis nous vous montrons comment actualiser le site. Nous convenons ensemble de l’hébergement et de la maintenance.',
+      ],
+    ],
+    question: 'Puis-je conserver mon nom de domaine ?',
+    answer:
+      'Oui, si vous en gardez le contrôle. Avant la refonte, nous préparons les redirections des anciennes pages et vérifions les réglages de votre messagerie.',
+    cta: 'Parler de mon site',
+  },
+  {
+    tab: 'Google',
+    slug: 'presence-locale',
+    serviceType: 'PRESENCE_LOCALE',
+    name: 'Visibilité sur Google',
+    metaTitle: 'Référencement local et fiche Google en Haute-Savoie — OKKO Digital',
+    metaDescription:
+      'SEO local, fiche Google Business Profile et contenu de votre site. Aidez vos clients à trouver votre activité et à vérifier vos services en Haute-Savoie.',
+    short: 'Vos clients trouvent vos services, vos horaires et votre numéro dès leur recherche sur Google.',
+    lead: 'Nous gérons votre fiche Google et travaillons le référencement local de votre site pour que les clients de votre secteur vous trouvent et vous appellent.',
+    example: 'De la recherche au premier appel',
+    steps: [
+      [
+        'Vérifier votre présence locale',
+        'Nous vérifions votre fiche Google Business Profile et votre site. Nous harmonisons vos coordonnées, vos horaires et la liste de vos services.',
+      ],
+      [
+        'Répondre aux bonnes questions',
+        'Nous travaillons le référencement naturel (SEO) de vos pages. Des réponses précises sur vos services et votre secteur aident aussi les assistants IA à comprendre votre activité.',
+      ],
+      [
+        'Suivre les demandes utiles',
+        'Avec votre accord, nous suivons les recherches qui mènent à une prise de contact. En boutique, un QR code ou une plaque NFC facilite le dépôt d’un avis.',
+      ],
+    ],
+    question: 'Pouvez-vous garantir la première place ?',
+    answer:
+      'Non. Les résultats varient selon le lieu, la recherche et la concurrence. Nous suivons les effets des corrections sans promettre de classement ni de citation par une IA.',
+    cta: 'Demander un audit',
+  },
+  {
+    tab: 'IA et automatisation',
+    slug: 'automatisation',
+    serviceType: 'AUTOMATISATION',
+    name: 'Automatisation et IA',
+    metaTitle: 'Automatisation et intelligence artificielle — OKKO Digital',
+    metaDescription:
+      'Automatisez vos relances et le traitement des demandes. OKKO Digital relie vos outils et vous aide à choisir quand garder une validation humaine.',
+    short:
+      'Votre logiciel repère les devis sans réponse. L’IA prépare les relances, vous décidez de l’envoi.',
+    lead: 'Nous relions vos logiciels pour automatiser les tâches répétitives. Pour vos relances, l’IA peut rédiger un message par dossier, à valider avant envoi.',
+    example: 'Relancer sans faire de doublons',
+    steps: [
+      [
+        'Définir la règle',
+        'Vous choisissez le délai. Les devis refusés, acceptés ou en discussion sont exclus.',
+      ],
+      [
+        'Relier les outils',
+        'Votre outil de devis prépare un brouillon dans votre messagerie avec la référence de l’offre et la date d’envoi.',
+      ],
+      [
+        'Garder la main',
+        'Vous validez chaque message. Si un outil ne répond plus, la relance reste en attente pour éviter les doublons.',
+      ],
+    ],
+    question: 'Faut-il envoyer mes données à un service d’IA ?',
+    answer:
+      'Pas forcément. Une règle de date suffit souvent. Avant tout essai avec l’IA, nous vérifions les accès, les données à exclure et les conditions du fournisseur.',
+    cta: 'Étudier une automatisation',
   },
 ];
-
-export function getService(slug?: string): ServiceData | undefined {
-  return SERVICES.find((s) => s?.slug === slug);
+export type ServiceData = (typeof SERVICES)[number];
+export function getService(slug: string) {
+  return SERVICES.find((s) => s.slug === slug);
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, type ReactNode, type FormEvent } from 'react';
+import { useState, type ReactNode, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Loader2, Trash2 } from 'lucide-react';
@@ -56,19 +56,15 @@ function initialValues(fields: FieldDef[], initial?: Record<string, any> | null)
   return out;
 }
 
-export function EntityDialog({ open, onOpenChange, title, description, fields, initial, endpoint, method, onSaved, onDeleted, deletable, extraFooter }: Props) {
+export function EntityDialog(props: Props) {
+  return props.open ? <OpenDialog key={props.initial?.id ?? props.endpoint} {...props} /> : null;
+}
+
+function OpenDialog({ open, onOpenChange, title, description, fields, initial, endpoint, method, onSaved, onDeleted, deletable, extraFooter }: Props) {
   const router = useRouter();
   const [values, setValues] = useState<Record<string, any>>(() => initialValues(fields, initial));
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
-
-  useEffect(() => {
-    if (open) {
-      setValues(initialValues(fields, initial));
-      setConfirmDelete(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, initial]);
 
   const visibleFields = (fields ?? []).filter((f) => f.type !== 'hidden');
   const set = (name: string, v: any) => setValues((s) => ({ ...(s ?? {}), [name]: v }));

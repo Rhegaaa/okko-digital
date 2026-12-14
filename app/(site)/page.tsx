@@ -1,13 +1,22 @@
-import { GmbContact } from '@/components/site/gmb-contact';
-import { gmbMarkup } from '@/lib/gmb-markup';
+import { Hero } from '@/components/home/hero';
+import { ServicesIndex } from '@/components/services/services-index';
+import { StudioLandscape } from '@/components/site/studio-landscape';
+import { Showcase } from '@/components/site/showcase';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
   path: '/',
-  title: 'Agence Google My Business : fiches Google & avis | OKKO',
-  description: 'Agence spécialisée Google Business Profile : audit, optimisation et gestion de fiche Google, réponses aux avis et supports NFC. Découvrez l’accompagnement OKKO.',
+  title: 'OKKO Digital — Studio digital indépendant en Haute-Savoie',
+  description:
+    'Logiciels sur mesure, sites internet, visibilité Google et automatisation pour artisans, commerces et PME du Genevois, d’Annemasse à Annecy.',
 });
-
-export default function HomePage() {
-  return <><div dangerouslySetInnerHTML={{ __html: gmbMarkup }} /><GmbContact /></>;
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <ServicesIndex />
+      <Showcase limit={2} />
+      <StudioLandscape />
+    </>
+  );
 }

@@ -8,5 +8,5 @@ export function getBucketConfig() {
 }
 
 export function createS3Client() {
-  return new S3Client({});
+  return new S3Client({requestChecksumCalculation:'WHEN_REQUIRED'});
 }

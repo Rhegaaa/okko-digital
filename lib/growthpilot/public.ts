@@ -1,3 +1,20 @@
+import { cache } from 'react';
 import { prisma } from '@/lib/db';
-export async function publishedGrowth(){return prisma.growthArticle.findMany({where:{status:{in:['PUBLISHED','VERIFYING']},publishedAt:{not:null}},select:{slug:true,title:true,description:true,publishedAt:true,updatedAt:true},orderBy:{publishedAt:'desc'},take:200});}
-export async function growthBySlug(slug:string){return prisma.growthArticle.findFirst({where:{slug,status:{in:['PUBLISHED','VERIFYING']},publishedAt:{not:null}},include:{opportunity:{select:{commercialPath:true}}}});}
+import { isolated } from '@/lib/environment';
+
+const published = { status: { in: ['PUBLISHED', 'VERIFYING'] }, publishedAt: { not: null } };
+export async function publishedGrowth() {
+  if (isolated) return [];
+  return prisma.growthArticle.findMany({
+    where: published,
+    select: { slug: true, title: true, description: true, publishedAt: true, updatedAt: true },
+    orderBy: { publishedAt: 'desc' },
+  });
+}
+export const growthBySlug = cache(async (slug: string) => {
+  if (isolated || !/^[a-z0-9-]{1,100}$/.test(slug)) return null;
+  return prisma.growthArticle.findFirst({
+    where: { slug, ...published },
+    include: { opportunity: { select: { commercialPath: true } } },
+  });
+});

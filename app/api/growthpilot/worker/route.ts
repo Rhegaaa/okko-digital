@@ -1,4 +1,6 @@
 import { NextResponse } from 'next/server';
+import { live } from '@/lib/environment';
+import { boundedJson } from '@/lib/requests';
 import { z } from 'zod';
 import { GROWTH_RELEASE } from '@/lib/growthpilot/content';
 import { workerIdentity } from '@/lib/growthpilot/auth';
@@ -8,9 +10,10 @@ import { inferGemini } from '@/lib/growthpilot/gemini';
 export const maxDuration=120;
 const body=z.object({release:z.string().max(100).optional(),op:z.enum(['start','infer','content','verify','backlink','finish','backup']),id:z.string().max(100).optional(),phase:z.enum(['writer','review','repair','reviewRepair']).optional(),system:z.string().min(10).max(20000).optional(),user:z.string().min(10).max(50000).optional(),opportunityId:z.string().max(100).optional(),content:z.unknown().optional(),critic:z.unknown().optional(),usage:z.object({input:z.number().int().min(0).max(100000),output:z.number().int().min(0).max(30000)}).optional(),error:z.string().max(1000).optional()});
 export async function POST(req:Request){
+  if (!live) return new NextResponse(null, {status:403});
   let owner:string;try{owner=await workerIdentity(req);}catch{return NextResponse.json({error:'Non autorisé'},{status:401});}
   if(Number(req.headers.get('content-length')||0)>100000)return NextResponse.json({error:'Requête trop volumineuse'},{status:413});
-  const parsed=body.safeParse(await req.json().catch(()=>null));if(!parsed.success)return NextResponse.json({error:'Requête invalide'},{status:400});
+  const parsed=body.safeParse(await boundedJson(req,100000).catch(()=>null));if(!parsed.success)return NextResponse.json({error:'Requête invalide'},{status:400});
   const v=parsed.data;try{
     if(v.op==='backup')return NextResponse.json(await encryptedBackup());
     if(v.op==='start'){if(v.release!==GROWTH_RELEASE)throw Error('Version du moteur périmée ; lancement refusé.');return NextResponse.json(await startRun(owner));}await assertLease(owner);

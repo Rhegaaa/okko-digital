@@ -1,35 +1,108 @@
 import Link from 'next/link';
-import { PageShell } from './page-shell';
-import type { SeoPage } from '@/lib/seo-pages-data';
-import { getSeoPage } from '@/lib/seo-pages-data';
+import { headers } from 'next/headers';
 import { SITE } from '@/lib/constants';
+import { getSeoPage, type SeoPage } from '@/lib/seo-pages-data';
+import { articleSchema, SOURCES } from '@/lib/growthpilot/content';
+import type { growthBySlug } from '@/lib/growthpilot/public';
 
-export function SeoPageView({ page }: { page: SeoPage }) {
-  const isGuide = page.kind === 'guide';
-  const parent = isGuide ? { label: 'Guides', path: '/guides' } : { label: 'Prestations', path: '/services' };
-  const title = page.title.replace(/\s*[|—]\s*OKKO.*$/, '');
-  const schema = isGuide ? {
-    '@context': 'https://schema.org', '@type': 'Article', headline: title, description: page.description,
-    mainEntityOfPage: `${SITE.url}${page.path}`, image: `${SITE.url}${page.image}`,
-    datePublished: '2026-10-14', dateModified: '2026-10-14', inLanguage: 'fr-FR',
-    author: { '@type': 'Organization', name: SITE.name, url: SITE.url }, publisher: { '@id': `${SITE.url}/#organization` },
-  } : {
-    '@context': 'https://schema.org', '@type': 'Service', name: title, description: page.description,
-    url: `${SITE.url}${page.path}`, provider: { '@id': `${SITE.url}/#organization` },
+type Reading = Pick<SeoPage, 'heading' | 'intro' | 'sections' | 'faq' | 'related'>;
+export function SeoPageView({ page, children }: { page: Reading; children?: React.ReactNode }) {
+  return (
+    <article className="wrap legal reading">
+      <Link href="/guides">Les guides Google</Link>
+      <h1>{page.heading}</h1>
+      <p className="intro">{page.intro}</p>
+      {page.sections.map((s, i) => (
+        <section key={i}>
+          <h2>{s.heading}</h2>
+          {s.paragraphs.map((p, j) => (
+            <p key={j}>{p}</p>
+          ))}
+          {!!s.items?.length && (
+            <ul>
+              {s.items.map((item, k) => (
+                <li key={k}>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      {children}
+      {!!page.faq.length && (
+        <section>
+          <h2>Questions fréquentes</h2>
+          {page.faq.map((f) => (
+            <details key={f.question}>
+              <summary>{f.question}</summary>
+              <p>{f.answer}</p>
+            </details>
+          ))}
+        </section>
+      )}
+      <h2>Pour aller plus loin</h2>
+      {page.related.map((path) => {
+        const target = getSeoPage(path);
+        return target ? (
+          <p key={path}>
+            <Link href={target.path}>{target.title.split(' |')[0]}</Link>
+          </p>
+        ) : null;
+      })}
+      <p>
+        <Link href="/services/presence-locale">Notre accompagnement sur Google</Link>
+      </p>
+      <p>
+        <Link href="/contact?projet=PRESENCE_LOCALE" data-growth-cta>
+          Demander un diagnostic de ma fiche
+        </Link>
+      </p>
+    </article>
+  );
+}
+
+export async function GrowthArticleView({
+  row,
+}: {
+  row: NonNullable<Awaited<ReturnType<typeof growthBySlug>>>;
+}) {
+  const a = articleSchema.parse(row.body);
+  const sources = SOURCES.filter((s) => a.sections.some((section) => section.sourceIds.includes(s.id)));
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    mainEntityOfPage: SITE.url + '/guides/' + row.slug,
+    datePublished: row.publishedAt?.toISOString(),
+    dateModified: row.updatedAt.toISOString(),
+    inLanguage: 'fr-FR',
+    author: { '@id': SITE.url + '/#organization' },
+    publisher: { '@id': SITE.url + '/#organization' },
+    citation: sources.map((s) => s.url),
   };
-  return <PageShell crumbs={[parent, { label: title, path: page.path }]}>
-    <section className="shell detail-hero">
-      <div><p className="eyebrow">{page.kicker}</p><h1>{title}</h1><p className="detail-intro">{page.intro}</p><Link className="action-link" href="/contact">Parlons de votre fiche <span aria-hidden="true">↗</span></Link></div>
-      <figure className={`detail-photo${page.image.endsWith('plaque-google.jpg') ? ' product-photo' : ''}`}><img src={page.image} alt={page.image.endsWith('plaque-google.jpg') ? 'Support NFC et QR code pour accéder aux avis Google' : 'Photographie d’illustration d’un établissement et de son activité'} width={900} height={600} /><figcaption>Photographie d’illustration.</figcaption></figure>
-    </section>
-    <div className="shell detail-content">
-      <nav className="article-toc" aria-label="Sommaire"><p className="eyebrow">Sur cette page</p>{page.sections.map((section, i) => <a key={section.heading} href={`#partie-${i + 1}`}><span>{String(i + 1).padStart(2, '0')}</span>{section.heading}</a>)}</nav>
-      <div className="article-body">{page.sections.map((section, i) => <section key={section.heading} id={`partie-${i + 1}`}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph, j) => <p key={j}>{paragraph}</p>)}{section.items?.length ? <ul>{section.items.map(item => <li key={item}>{item}</li>)}</ul> : null}</section>)}
-        <section className="source-note"><h2>Pour aller plus loin avec Google</h2><p><a href="https://support.google.com/business/answer/7091?hl=fr">Les facteurs du classement local</a> et <a href="https://support.google.com/business/answer/3474122?hl=fr">les conseils pour demander des avis</a> expliquent les règles que nous suivons. OKKO est une agence indépendante, non affiliée à Google.</p></section>
-      </div>
-    </div>
-    {page.faq.length ? <section className="section detail-faq"><div className="shell faq-grid"><div><p className="eyebrow">Les questions utiles</p><h2>Avant de<br />commencer.</h2></div><div className="faq">{page.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></div></section> : null}
-    <section className="related-section section"><div className="shell"><p className="eyebrow">Les sujets qui se complètent</p><h2>La suite de<br />votre réflexion.</h2><div className="related-links">{page.related.map(path => { const related = getSeoPage(path); const label = related?.title.replace(/\s*[|—]\s*OKKO.*$/, '') ?? ({ '/contact': 'Faire le point avec OKKO', '/services': 'Toutes les prestations', '/guides': 'Tous les guides' } as Record<string, string>)[path] ?? path; return <Link key={path} href={path}>{label}<span aria-hidden="true">↗</span></Link>; })}</div></div></section>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
-  </PageShell>;
+  return (
+    <SeoPageView page={{ ...a, heading: a.title, related: [row.opportunity.commercialPath] }}>
+      <h2>Points à vérifier</h2>
+      <ul>
+        {a.checklist.map((line, i) => (
+          <li key={i}>{line}</li>
+        ))}
+      </ul>
+      <h2>Sources</h2>
+      {sources.map((s) => (
+        <p key={s.id}>
+          <a href={s.url}>{s.title}</a>
+        </p>
+      ))}
+      <p>
+        Mis à jour le{' '}
+        {row.updatedAt.toLocaleDateString('fr-FR', { dateStyle: 'long', timeZone: 'Europe/Paris' })}
+      </p>
+      <script
+        type="application/ld+json"
+        nonce={(await headers()).get('x-nonce') ?? undefined}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
+      />
+    </SeoPageView>
+  );
 }

@@ -1,6 +1,6 @@
 import { prisma } from '@/lib/db';
 import { Prisma } from '@prisma/client';
-import { articleSchema, quality, plain, SOURCES, frenchDay, publicationDay, weekStart, dayStart, GROWTH_RELEASE, type GrowthContent } from './content';
+import { articleSchema, quality, plain, SOURCES, frenchDay, publicationDay, weekStart, dayStart, GROWTH_RELEASE } from './content';
 import { SEEDS, LINK_SEEDS } from './seeds';
 import { fetchPublic, htmlText, backlinkIn } from './network';
 import { SEO_PAGES } from '@/lib/seo-pages-data';

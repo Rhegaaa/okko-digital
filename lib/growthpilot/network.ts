@@ -3,7 +3,7 @@ import { resolve4 } from 'node:dns/promises';
 import { BlockList, isIP } from 'node:net';
 const blocked=new BlockList();
 for(const [ip,prefix] of [['0.0.0.0',8],['10.0.0.0',8],['100.64.0.0',10],['127.0.0.0',8],['169.254.0.0',16],['172.16.0.0',12],['192.168.0.0',16],['192.0.0.0',24],['198.18.0.0',15],['224.0.0.0',4],['240.0.0.0',4]] as const)blocked.addSubnet(ip,prefix,'ipv4');
-export function publicUrl(value:string){const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||(u.port&&u.port!=='443')||isIP(u.hostname)||!u.hostname.includes('.')||u.hostname.endsWith('.local'))throw Error('URL publique HTTPS requise.');return u;}
+export function publicUrl(value:string){const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||(u.port&&u.port!=='443')||u.hostname.includes(':')||isIP(u.hostname)||!u.hostname.includes('.')||u.hostname.endsWith('.local'))throw Error('URL publique HTTPS requise.');return u;}
 export async function fetchPublic(value:string,redirects=0):Promise<{url:string;status:number;text:string}> {
   const u=publicUrl(value);const addresses=await resolve4(u.hostname);if(!addresses.length||addresses.some(ip=>blocked.check(ip,'ipv4')))throw Error('Adresse privée ou réservée interdite.');
   const sizeLimit=u.hostname==='support.google.com'?8_000_000:1_500_000;

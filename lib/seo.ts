@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import { SITE } from '@/lib/constants';
 
-const OG_IMAGE = { url: '/gmb-assets/og.png', width: 1200, height: 630, alt: 'OKKO Digital — agence de fiches Google' };
+const OG_IMAGE = { url: '/images/partage.webp', width: 1200, height: 630, alt: 'OKKO Digital — studio digital en Haute-Savoie' };
 
-export function pageMeta({ path, title, description, image, noindex, article }: { path: string; title: string; description: string; image?: string; noindex?: boolean; article?: boolean }): Metadata {
+export function pageMeta({ path, title, description, image, noindex }: { path: string; title: string; description: string; image?: string; noindex?: boolean }): Metadata {
   const url = `${SITE.url}${path}`;
   const images = image ? [{ url: image }] : [OG_IMAGE];
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { type: article ? 'article' : 'website', locale: 'fr_FR', siteName: 'OKKO Digital', url, title, description, images, ...(article ? { publishedTime: '2026-10-14', modifiedTime: '2026-10-14' } : {}) },
+    openGraph: { type: 'website', locale: 'fr_FR', siteName: 'OKKO Digital', url, title, description, images },
     twitter: { card: 'summary_large_image', title, description, images: images.map((i) => i.url) },
-    robots: { index: !noindex && process.env.VERCEL_ENV !== 'preview', follow: true },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMounted } from '@/components/client-only';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Plus, Check } from 'lucide-react';
@@ -24,8 +25,8 @@ export function TasksView({ tasks, clients, projects, embedded, presetClientId, 
   const router = useRouter();
   const [filter, setFilter] = useState<Filter>('toutes');
   const [editing, setEditing] = useState<any | 'new' | null>(null);
-  const [now, setNow] = useState<number>(0);
-  useEffect(() => setNow(Date.now()), []);
+  const [loadedAt] = useState(() => Date.now());
+  const now = useMounted() ? loadedAt : 0;
 
   const list = useMemo(() => {
     const start = new Date(now);

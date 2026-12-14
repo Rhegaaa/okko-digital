@@ -1,3 +1,48 @@
+import Link from 'next/link';
+import { SITE } from '@/lib/constants';
 import { pageMeta } from '@/lib/seo';
-export const metadata = pageMeta({path:'/mentions-legales',title:'Mentions légales — OKKO',description:'Mentions légales et confidentialité du site OKKO.',noindex:true});
-export default function Page(){ return <div dangerouslySetInnerHTML={{__html:"<div class=\"gmb-site\"><main class=\"shell legal-content\"><p class=\"eyebrow\">OKKO Digital</p><h1>Mentions légales<br>& confidentialité.</h1><h2>Éditeur</h2><dl><dt>Responsable</dt><dd>CATENACCIO LORENZO</dd><dt>Forme juridique</dt><dd>Entreprise individuelle (micro-entreprise)</dd><dt>SIREN / SIRET</dt><dd>105 374 490 / 105 374 490 00016</dd><dt>Adresse</dt><dd>74520 Savigny, France</dd><dt>Email</dt><dd><a href=\"mailto:contact@okko-digital.fr\">contact@okko-digital.fr</a></dd></dl><h2>Hébergement du site</h2><p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p><h2>Votre demande de contact</h2><p>Le formulaire enregistre votre nom, votre établissement, votre email, le lien de votre fiche et votre message dans l’espace privé d’OKKO, afin de traiter votre demande. Ces données ne sont pas publiées ni utilisées pour une campagne automatique. Elles sont conservées pendant le traitement de votre demande et, le cas échéant, le suivi de votre relation avec OKKO. Pour demander l’accès, la rectification ou la suppression de vos informations, écrivez à contact@okko-digital.fr.</p><h2>Cookies et statistiques</h2><p>Le site public ne charge aucun outil publicitaire et ne dépose aucun cookie de mesure. Des compteurs agrégés des clics vers le contact et des demandes reçues mesurent l’usage du formulaire, sans identifiant de navigation. Une empreinte technique temporaire protège le formulaire contre les abus et est supprimée au plus tard après deux jours. L’espace administrateur utilise des cookies nécessaires à sa connexion.</p><h2>Marques et contenus</h2><p>OKKO est une agence indépendante, non affiliée à Google. Google et Google Maps sont des marques de leurs propriétaires respectifs. Les illustrations de fiches sont des exemples et ne représentent pas des résultats obtenus pour un client.</p><p><a class=\"text-link\" href=\"/\">← Retour au site</a></p></main></div>"}} />; }
+export const metadata = pageMeta({
+  path: '/mentions-legales',
+  title: 'Mentions légales — OKKO Digital',
+  description:
+    'Éditeur du site OKKO Digital, direction de publication, hébergement et droits de propriété intellectuelle.',
+  noindex: true,
+});
+export default function Page() {
+  return (
+    <article className="wrap legal">
+      <h1>Mentions légales</h1>
+      <h2>Éditeur</h2>
+      <p>
+        Lorenzo Catenaccio, entrepreneur individuel (EI) sous le régime de la micro-entreprise, exerce sous le
+        nom commercial OKKO Digital.
+      </p>
+      <p>
+        {SITE.legal.address}
+        <br />
+        <a href={'mailto:' + SITE.email}>{SITE.email}</a>
+      </p>
+      <p>
+        SIREN {SITE.legal.siren}
+        <br />
+        SIRET {SITE.legal.siret}
+      </p>
+      <p>Lorenzo Catenaccio assure la direction de la publication.</p>
+      <h2>Hébergement</h2>
+      <p>
+        {SITE.legal.host}. <a href="https://vercel.com/contact">Contacter Vercel</a>.
+      </p>
+      <h2>Contenus et démonstrations</h2>
+      <p>
+        Les textes, images, interfaces et marques restent la propriété de leurs titulaires respectifs. Les
+        données des démonstrations sont fictives. Elles ne décrivent ni des entreprises clientes ni des
+        résultats obtenus.
+      </p>
+      <h2>Vie privée</h2>
+      <p>
+        Consultez notre <Link href="/confidentialite">politique de confidentialité</Link> et les informations
+        sur les <Link href="/cookies">cookies</Link>.
+      </p>
+    </article>
+  );
+}

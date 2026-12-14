@@ -5,7 +5,6 @@ export type SeoPage = {
   kicker: string;
   heading: string;
   intro: string;
-  image: string;
   sections: Array<{ heading: string; paragraphs: string[]; items?: string[] }>;
   faq: Array<{ question: string; answer: string }>;
   related: string[];
@@ -20,7 +19,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Comprendre avant d’agir',
     heading: 'Votre fiche Google mérite un vrai état des lieux.',
     intro: 'Une catégorie approximative, des horaires oubliés ou un lien qui mène au mauvais endroit : les détails comptent pour les personnes qui découvrent votre entreprise. L’audit de fiche Google permet de comprendre ce qui est déjà solide, ce qui manque et ce qui mérite une correction.',
-    image: '/gmb-assets/cafe-interieur.jpg',
     kind: 'service',
     sections: [
       { heading: 'Un regard précis sur votre présence actuelle', paragraphs: ['Nous examinons la fiche telle qu’un visiteur peut la découvrir sur Google et Google Maps. Le nom, l’activité principale, les coordonnées, les horaires et les liens doivent raconter la même entreprise. Nous vérifions également que les photos et les services présentés correspondent à votre activité réelle.', 'L’audit distingue une information incorrecte d’une information simplement incomplète. Une fiche peu renseignée ne prouve pas que vous perdez des clients. Elle indique des points à examiner, à confirmer avec vous puis à traiter dans un ordre raisonnable.'], items: ['Informations essentielles et cohérence avec votre site.', 'Catégorie principale, catégories complémentaires et services.', 'Photos, avis, réponses et parcours de prise de contact.', 'Accès à la fiche, propriété et éventuels doublons visibles.'] },
@@ -41,7 +39,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Mettre les bonnes informations au bon endroit',
     heading: 'Une fiche qui présente vraiment votre entreprise.',
     intro: 'L’optimisation de fiche Google consiste à rendre votre activité plus facile à comprendre et votre établissement plus simple à contacter. Nous travaillons sur vos informations réelles, avec des choix cohérents et un contenu utile aux visiteurs.',
-    image: '/gmb-assets/cafe-barista.jpg',
     kind: 'service',
     sections: [
       { heading: 'Clarifier ce que vous faites', paragraphs: ['Nous commençons par votre activité principale. La catégorie doit correspondre à ce que vous proposez réellement ; les catégories complémentaires servent à préciser votre offre, sans transformer la fiche en catalogue de métiers. Les services sont rédigés avec des intitulés compréhensibles et des descriptions concrètes.', 'Le nom de l’entreprise reste son nom réel. Nous n’ajoutons pas de mots-clés artificiels dans ce champ. La description explique votre travail, vos particularités et la façon de vous contacter, sans accumuler les expressions de recherche.'] },
@@ -62,7 +59,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Une présence qui suit votre activité',
     heading: 'Votre entreprise bouge. Votre fiche doit suivre.',
     intro: 'Une fiche Google n’est pas terminée le jour où elle est créée. Horaires exceptionnels, nouveaux services, photos récentes et avis clients : la gestion de fiche Google organise ces mises à jour sans vous demander d’y penser chaque jour.',
-    image: '/gmb-assets/comptoir.jpg',
     kind: 'service',
     sections: [
       { heading: 'Un suivi adapté à votre rythme', paragraphs: ['Nous définissons ensemble ce qui doit être suivi et la fréquence adaptée. Certaines entreprises changent souvent leurs horaires ou leurs services ; d’autres ont surtout besoin de surveiller les avis et de renouveler leurs photos. Le suivi part de votre fonctionnement, plutôt que d’un nombre de publications imposé.', 'Vous nous transmettez les changements réels : congés, fermeture exceptionnelle, nouvelle prestation ou coordonnées modifiées. Nous préparons leur mise à jour dans le cadre convenu. Une information que nous ne connaissons pas ne peut pas être publiée correctement : un interlocuteur identifié facilite ce travail.'] },
@@ -83,7 +79,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Prendre soin de la conversation',
     heading: 'Des avis authentiques. Des réponses qui vous ressemblent.',
     intro: 'Les avis Google racontent des expériences vécues avec votre entreprise. Nous vous aidons à demander des retours simplement, à répondre avec justesse et à repérer les sujets qui méritent votre attention.',
-    image: '/gmb-assets/cafe-barista.jpg',
     kind: 'service',
     sections: [
       { heading: 'Demander un retour sans orienter la note', paragraphs: ['Une demande d’avis peut s’intégrer naturellement après une prestation ou un achat. Nous préparons un message neutre et un accès direct à la bonne fiche. Le client reste libre de donner son opinion, de choisir sa note ou de ne pas répondre.', 'Nous ne vendons pas d’avis. Nous ne proposons ni récompense, ni réduction, ni tri préalable pour envoyer uniquement les clients satisfaits vers Google. La collecte doit concerner des expériences réelles et ne pas imposer une note positive. Un support NFC ou un QR code facilite simplement l’accès.'] },
@@ -104,7 +99,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Un geste simple après une vraie expérience',
     heading: 'Le chemin vers votre fiche, à portée de téléphone.',
     intro: 'Une carte NFC pour avis Google ouvre le lien de votre fiche sur un téléphone compatible. Un QR code offre un autre accès au même parcours. Le support facilite la demande ; il laisse toujours au client le choix de publier son avis.',
-    image: '/gmb-assets/plaque-google.jpg',
     kind: 'service',
     sections: [
       { heading: 'Réduire les étapes, pas influencer l’avis', paragraphs: ['Sans lien direct, un client doit rechercher votre entreprise et retrouver la bonne fiche avant de raconter son expérience. Le support NFC ou QR code raccourcit ce chemin. Il ne rédige pas de texte et ne sélectionne pas de note à sa place.', 'Le client doit disposer d’un compte Google pour publier. La lecture NFC dépend du téléphone et de ses réglages ; le QR code permet un accès alternatif. Nous vérifions le lien de destination et prévoyons un usage compréhensible pour votre équipe.'] },
@@ -125,7 +119,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Le guide OKKO',
     heading: 'Optimiser sa fiche Google, dans le bon ordre.',
     intro: 'Google Business Profile est le nom actuel de l’outil souvent appelé Google My Business ou GMB. La fiche est gratuite. Pour la rendre utile, commencez par les informations qui permettent de comprendre votre activité et de vous contacter, puis installez une routine simple.',
-    image: '/gmb-assets/cafe-interieur.jpg',
     kind: 'guide',
     sections: [
       { heading: '1. Vérifier la fiche et conserver ses accès', paragraphs: ['Recherchez votre entreprise sur Google et Google Maps avant de créer quoi que ce soit. Une fiche peut déjà exister, même si vous ne l’avez pas ouverte vous-même. Identifiez celle qui correspond réellement à votre établissement. Une nouvelle fiche créée inutilement peut provoquer un doublon et compliquer les futures mises à jour.', 'Assurez-vous de connaître le compte propriétaire et de pouvoir y accéder. Lorsque vous travaillez avec une agence, invitez-la avec un rôle de gestionnaire plutôt que de communiquer votre mot de passe. Votre entreprise doit conserver la propriété de sa fiche. Si une vérification est demandée, suivez la procédure proposée par Google avec des éléments véridiques.'] },
@@ -148,7 +141,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Le guide OKKO',
     heading: 'Répondre aux avis Google avec les bons mots.',
     intro: 'Une réponse ne sert pas seulement à remercier son auteur. Elle montre aussi aux futurs visiteurs comment vous écoutez vos clients. Le bon texte dépend de l’expérience racontée : quelques lignes adaptées valent mieux qu’un long message standard.',
-    image: '/gmb-assets/cafe-barista.jpg',
     kind: 'guide',
     sections: [
       { heading: 'Lire le commentaire avant de rédiger', paragraphs: ['Repérez ce que le client décrit réellement : un accueil apprécié, un service particulier, une attente ou une difficulté. Ne répondez pas seulement à la note. Un commentaire de quatre étoiles peut contenir une suggestion utile ; une note basse sans texte ne donne pas assez d’informations pour expliquer les faits.', 'Définissez votre ton habituel. Vous pouvez être chaleureux sans devenir familier et professionnel sans écrire comme un courrier administratif. Évitez les phrases identiques répétées sous chaque avis. Votre réponse doit montrer que ce retour précis a été lu, sans y ajouter des arguments publicitaires sans rapport.'] },
@@ -171,7 +163,6 @@ export const SEO_PAGES: SeoPage[] = [
     kicker: 'Le guide OKKO',
     heading: 'Demander un avis, simplement et sans pression.',
     intro: 'Votre client vient de vivre une expérience avec votre entreprise. Une invitation courte peut lui permettre de la raconter sur Google. Le principe est simple : faciliter l’accès, rester neutre et respecter son choix de répondre ou non.',
-    image: '/gmb-assets/plaque-google.jpg',
     kind: 'guide',
     sections: [
       { heading: 'Choisir un moment cohérent avec l’expérience', paragraphs: ['Une demande est plus compréhensible lorsque la prestation ou l’achat a réellement eu lieu. Évitez de solliciter une note avant que le client ait pu utiliser le service. Identifiez un moment naturel dans votre parcours : fin de rendez-vous, remise d’un produit ou échange de suivi déjà prévu.', 'Présentez la demande comme une possibilité, jamais comme une obligation. Le client peut ne pas avoir de compte Google, manquer de temps ou préférer ne pas publier. Cette liberté fait partie d’une démarche respectueuse. Votre équipe doit pouvoir proposer le lien sans insister et poursuivre normalement la relation si le client refuse.'] },

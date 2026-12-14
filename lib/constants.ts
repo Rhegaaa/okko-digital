@@ -1,40 +1,24 @@
 export const SITE = {
   name: 'OKKO Digital',
-  tagline: 'Votre fiche Google, entre de bonnes mains.',
+  tagline: 'Le numérique, à votre mesure.',
   url: 'https://okko-digital.fr',
   email: 'contact@okko-digital.fr',
   city: 'Savigny (74520), France',
   legal: {
-    owner: 'CATENACCIO LORENZO',
-    form: 'Entreprise individuelle (micro-entreprise)',
+    owner: 'Lorenzo Catenaccio',
+    form: 'Entrepreneur individuel (EI), micro-entreprise',
     siren: '105 374 490',
     siret: '105 374 490 00016',
     address: '74520 Savigny, France',
     host: 'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis',
-    vat: 'TVA non applicable, art. 293 B du CGI',
   },
 };
 
-export const IMAGES = {
-  heroRestaurant: '/images/hero_restaurant.jpg',
-  artisanHands: '/images/artisan_hands.jpg',
-  cafeOwner: '/images/cafe_owner.jpg',
-  boulangerie: '/images/boulangerie.jpg',
-  storefront: '/images/shop_storefront.jpg',
-  workshop: '/images/workshop.jpg',
-  florist: '/images/florist.jpg',
-  barber: '/images/barber.jpg',
-  phoneInHand: '/images/phone_in_hand.jpg',
-  officeDesk: '/images/office_desk.jpg',
-  teamMeeting: '/images/team_meeting.jpg',
-  mechanic: '/images/garage_mechanic.jpg',
-};
-
 export const SERVICE_LABELS: Record<string, string> = {
-  PRESENCE_LOCALE: 'Présence locale',
-  SITE_WEB: 'Site web',
+  PRESENCE_LOCALE: 'Visibilité sur Google',
+  SITE_WEB: 'Création de sites internet',
   AUTOMATISATION: 'Automatisation & IA',
-  SOLUTION_METIER: 'Solution métier',
+  SOLUTION_METIER: 'Logiciels sur mesure',
   AUTRE: 'Autre',
 };
 
