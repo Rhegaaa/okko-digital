@@ -1,64 +1,103 @@
 'use client';
+import { useState } from 'react';
+import { ArrowDown, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { WebExample } from '@/components/site/web-example';
 
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { OkkoButton } from '@/components/site/okko-button';
-import { TextReveal, EASE } from '@/components/site/motion';
-import { IMAGES } from '@/lib/constants';
+const slides = [
+  [
+    'Le numérique,',
+    'à votre mesure.',
+    'Studio digital indépendant en Haute-Savoie, nous créons vos logiciels et sites internet, améliorons votre visibilité et automatisons vos tâches.',
+    'Parler de mon projet',
+    '/contact',
+  ],
+  [
+    'Du devis',
+    'au chantier.',
+    'Un planning partagé, des interventions à jour et les coordonnées de chaque client sous la main. Essayez notre exemple de logiciel métier.',
+    'Tester la démo',
+    '/realisations',
+  ],
+  [
+    'Votre travail,',
+    'en images.',
+    'Votre site présente vos projets et invite vos futurs clients à vous contacter, depuis leur bureau ou leur téléphone.',
+    'Créer mon site',
+    '/services/sites-web',
+  ],
+];
 
 export function Hero() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const scale = useTransform(scrollYProgress, [0, 0.6], [0.94, 1]);
-  const radius = useTransform(scrollYProgress, [0, 0.6], [24, 0]);
-  const imgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
-  const textY = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
-
+  const [index, show] = useState(0);
+  const [title, end, body, label, href] = slides[index];
   return (
-    <section ref={ref} className="relative" aria-labelledby="hero-title">
-      <motion.div style={reduce ? undefined : { y: textY, opacity: textOpacity }} className="okko-container flex min-h-[92svh] flex-col justify-end pb-12 pt-36 md:min-h-screen md:pb-20 md:pt-44">
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1, delay: 0.2 }} className="eyebrow mb-10 text-muted-foreground md:mb-16">
-          Agence digitale indépendante — France
-        </motion.p>
-
-        <h1 id="hero-title" className="display-xl max-w-[16ch] text-balance">
-          <TextReveal as="span" text="Le digital au service de" className="block" delay={0.1} />
-          <TextReveal as="span" text="votre entreprise." className="serif-accent block font-normal" delay={0.45} />
-        </h1>
-
-        <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:items-end">
-          <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.9 }} className="lead max-w-md text-muted-foreground md:col-span-6">
-            Présence locale, site web, automatisation, outils sur mesure. Nous construisons des solutions simples et solides pour les entreprises qui n&apos;ont pas de temps à perdre.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease: EASE, delay: 1.05 }} className="flex flex-wrap items-center gap-6 md:col-span-6 md:justify-end">
-            <OkkoButton href="/contact" size="lg">
-              Parler de mon projet
-            </OkkoButton>
-            <OkkoButton href="/services" variant="link">
-              Découvrir nos services
-            </OkkoButton>
-          </motion.div>
-        </div>
-      </motion.div>
-
-      <div className="px-3 md:px-6">
-        <motion.div
-          style={reduce ? undefined : { scale, borderRadius: radius }}
-          className="relative mx-auto h-[70svh] w-full max-w-[1400px] origin-center overflow-hidden bg-muted md:h-[92svh]"
-          initial={reduce ? false : { clipPath: 'inset(8% 4% 8% 4% round 24px)' }}
-          animate={{ clipPath: 'inset(0% 0% 0% 0% round 0px)' }}
-          transition={{ duration: 1.8, ease: EASE, delay: 1.2 }}
-        >
-          <motion.div style={reduce ? undefined : { y: imgY }} className="absolute -inset-y-[8%] inset-x-0">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={IMAGES.heroRestaurant} alt="Salle lumineuse d'un restaurant indépendant, tables en bois et grandes fenêtres" className="h-full w-full object-cover" loading="eager" decoding="async" fetchPriority="high" />
-          </motion.div>
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white md:p-10">
-            <p className="eyebrow text-white/80">Pour les restaurants, artisans, commerces et indépendants</p>
+    <section className={'hero slide-' + index} aria-label="À la une">
+      {index === 0 && (
+        <picture>
+          <source media="(max-width: 700px)" srcSet="/images/relief-small.webp" />
+          <Image
+            unoptimized
+            fetchPriority="high"
+            src="/images/relief.webp"
+            width={1706}
+            height={922}
+            alt=""
+          />
+        </picture>
+      )}
+      <div className="wrap landscape">
+        <div className="pitch" aria-live="polite">
+          <h1>
+            {title}
+            <br />
+            <span>{end}</span>
+          </h1>
+          <p>{body}</p>
+          <div className="actions">
+            <Link prefetch={false} className="action sand" href={href}>
+              {label}
+              <ArrowUpRight />
+            </Link>
+            <a className="under" href="#expertises">
+              Nos expertises
+              <ArrowDown />
+            </a>
           </div>
-        </motion.div>
+        </div>
+        {index > 0 && (
+          <div className="featured-demo">
+            {index === 1 ? (
+              <figure>
+                <Image
+                  src="/images/interventions.webp"
+                  width={1154}
+                  height={867}
+                  alt="Aperçu du planning des interventions avec suivi des statuts"
+                  unoptimized
+                  loading="eager"
+                />
+                <figcaption>Démonstration conceptuelle · Données fictives</figcaption>
+              </figure>
+            ) : (
+              <WebExample />
+            )}
+          </div>
+        )}
+        <div className="controls">
+          <span aria-hidden>
+            0{index + 1}
+            <i />
+            03
+          </span>
+          <button aria-label="Diapositive précédente" onClick={() => show((index + 2) % 3)}>
+            <ChevronLeft />
+          </button>
+          <button aria-label="Diapositive suivante" onClick={() => show((index + 1) % 3)}>
+            <ChevronRight />
+          </button>
+        </div>
       </div>
     </section>
   );

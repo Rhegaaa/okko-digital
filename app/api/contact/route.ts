@@ -1,70 +1,96 @@
-import { NextResponse } from 'next/server';
+import { z } from 'zod';
 import { prisma } from '@/lib/db';
+import { isolated, live } from '@/lib/environment';
+import { allowAttempt, boundedJson } from '@/lib/requests';
 import { sendContactEmails } from '@/lib/email';
-import { createNotification } from '@/lib/notifications';
 import { SERVICE_LABELS } from '@/lib/constants';
 
-export const dynamic = 'force-dynamic';
-
-const VALID_TYPES = ['PRESENCE_LOCALE', 'SITE_WEB', 'AUTOMATISATION', 'SOLUTION_METIER', 'AUTRE'];
-
-function clean(v: unknown, max = 500): string {
-  return String(v ?? '').trim().slice(0, max);
-}
+const line = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .regex(/^[^\r\n\p{Cc}]*$/u);
+const form = z
+  .object({
+    name: line(120).min(2),
+    email: z.string().trim().max(200).toLowerCase().pipe(z.email()),
+    company: line(160).nullish(),
+    phone: line(40)
+      .regex(/^[+\d ().-]*$/)
+      .nullish(),
+    message: z
+      .string()
+      .trim()
+      .min(10)
+      .max(5000)
+      .refine((s) => !s.includes('\0')),
+    projectType: z
+      .enum(['PRESENCE_LOCALE', 'SITE_WEB', 'AUTOMATISATION', 'SOLUTION_METIER', 'AUTRE'])
+      .default('AUTRE'),
+    website: z.literal('').optional(),
+  })
+  .strict();
 
 export async function POST(request: Request) {
-  let body: any = {};
+  const parsed = form.safeParse(await boundedJson(request).catch(() => null));
+  if (!parsed.success)
+    return Response.json(
+      { error: 'Vérifiez votre nom, votre e-mail et le message (10 caractères minimum).' },
+      { status: 400 },
+    );
+  if (isolated) return Response.json({ simulation: true });
+  const { name, email, projectType, message } = parsed.data;
+  const company = parsed.data.company || null;
+  const phone = parsed.data.phone || null;
+  const data = { name, email, projectType, message, company, phone };
   try {
-    body = await request.json();
+    if (!(await allowAttempt(request, 'contact', email))) {
+      return Response.json(
+        { error: 'Trop de demandes. Réessayez dans 15 minutes.' },
+        { status: 429, headers: { 'Retry-After': '900' } },
+      );
+    }
+    const result = await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT 1 FROM pg_advisory_xact_lock(hashtext(${email}))`;
+      const duplicate = await tx.contactSubmission.findFirst({
+        where: { ...data, createdAt: { gte: new Date(Date.now() - 120000) } },
+        select: { id: true },
+      });
+      if (duplicate) return { id: duplicate.id, duplicate: true };
+      const prospect = await tx.prospect.create({
+        data: {
+          company: company ?? name,
+          contactName: name,
+          email,
+          phone,
+          source: 'Formulaire site',
+          service: projectType,
+          notes: message,
+          status: 'NOUVEAU',
+        },
+      });
+      const submission = await tx.contactSubmission.create({ data: { ...data, prospectId: prospect.id } });
+      await tx.notification.create({
+        data: {
+          type: 'contact',
+          title: 'Nouvelle demande de contact',
+          message: name + ' — ' + SERVICE_LABELS[projectType],
+          link: '/control/prospects?focus=' + prospect.id,
+        },
+      });
+      return { id: submission.id, duplicate: false };
+    });
+    if (live && !result.duplicate) {
+      const delivery = await sendContactEmails(data).catch(() => null);
+      if (!delivery?.admin || !delivery.visitor) console.warn('contact.mail.incomplete', result.id);
+    }
+    return Response.json({ ok: true, id: result.id });
   } catch {
-    return NextResponse.json({ error: 'Requête invalide.' }, { status: 400 });
-  }
-
-  const name = clean(body?.name, 120);
-  const email = clean(body?.email, 200).toLowerCase();
-  const company = clean(body?.company, 160) || null;
-  const phone = clean(body?.phone, 40) || null;
-  const message = clean(body?.message, 5000);
-  const projectType = VALID_TYPES.includes(String(body?.projectType ?? '')) ? String(body.projectType) : 'AUTRE';
-
-  if (!name || !email || !message) {
-    return NextResponse.json({ error: 'Nom, email et message sont obligatoires.' }, { status: 400 });
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return NextResponse.json({ error: 'Adresse email invalide.' }, { status: 400 });
-  }
-
-  try {
-    const prospect = await prisma.prospect.create({
-      data: {
-        company: company ?? name,
-        contactName: name,
-        email,
-        phone,
-        source: 'Formulaire site',
-        service: projectType as any,
-        notes: message,
-        status: 'NOUVEAU',
-      },
-    });
-
-    const submission = await prisma.contactSubmission.create({
-      data: { projectType: projectType as any, name, company, email, phone, message, prospectId: prospect?.id ?? null },
-    });
-
-    await createNotification({
-      type: 'contact',
-      title: 'Nouvelle demande de contact',
-      message: `${name}${company ? ` (${company})` : ''} — ${SERVICE_LABELS[projectType] ?? 'Autre'}`,
-      link: `/control/prospects?focus=${prospect?.id ?? ''}`,
-    });
-
-    // Emails : ne bloquent jamais la réponse.
-    sendContactEmails({ projectType, name, company, email, phone, message }).catch((e) => console.error('email error', e));
-
-    return NextResponse.json({ ok: true, id: submission?.id ?? null });
-  } catch (error) {
-    console.error('contact error', error);
-    return NextResponse.json({ error: 'Impossible d’enregistrer votre demande pour le moment.' }, { status: 500 });
+    console.error('contact.persistence.failed');
+    return Response.json(
+      { error: 'Enregistrement impossible. Réessayez ou écrivez-nous directement.' },
+      { status: 503 },
+    );
   }
 }

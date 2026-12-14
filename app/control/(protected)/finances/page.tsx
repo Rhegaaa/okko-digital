@@ -1,3 +1,4 @@
+import { adminPage } from '@/lib/admin-api';
 import { prisma } from '@/lib/db';
 import { PageTitle, Card, StatCard, EmptyState, Table, Th, Td } from '@/components/admin/ui';
 import { StatusBadge } from '@/components/admin/status-badge';
@@ -8,6 +9,7 @@ import Link from 'next/link';
 export const dynamic = 'force-dynamic';
 
 export default async function FinancesPage() {
+  await adminPage();
   const [subs, payments, quotesAccepted] = await Promise.all([
     prisma.subscription.findMany({ where: { status: { in: ['ACTIF', 'PAIEMENT_EN_RETARD'] } }, select: { amount: true, interval: true } }),
     prisma.payment.findMany({ include: { client: { select: { id: true, company: true } } }, orderBy: [{ paidAt: 'desc' }, { createdAt: 'desc' }], take: 200 }),

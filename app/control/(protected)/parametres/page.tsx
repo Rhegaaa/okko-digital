@@ -1,4 +1,4 @@
-import { auth } from '@/auth';
+import { adminPage } from '@/lib/admin-api';
 import { prisma } from '@/lib/db';
 import { toPlain } from '@/lib/serialize';
 import { SettingsView } from '@/components/admin/settings-view';
@@ -6,7 +6,7 @@ import { SettingsView } from '@/components/admin/settings-view';
 export const dynamic = 'force-dynamic';
 
 export default async function ParametresPage() {
-  const session = await auth();
+  const session = await adminPage();
   const [showcase, submissions] = await Promise.all([
     prisma.showcase.findMany({ orderBy: [{ position: 'asc' }, { createdAt: 'desc' }] }),
     prisma.contactSubmission.findMany({ orderBy: { createdAt: 'desc' }, take: 100 }),

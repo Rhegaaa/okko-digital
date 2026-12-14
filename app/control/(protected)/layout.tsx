@@ -1,12 +1,12 @@
+import { adminPage } from '@/lib/admin-api';
 import { redirect } from 'next/navigation';
-import { auth } from '@/auth';
 import { prisma } from '@/lib/db';
 import { AdminShell, type NotificationItem } from '@/components/admin/shell';
 
 export const dynamic = 'force-dynamic';
 
 export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
-  const session = await auth();
+  const session = await adminPage();
   if (!session?.user?.id) redirect('/control/connexion');
 
   let notifications: NotificationItem[] = [];

@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(_req: Request, { params }: { params: Promise<{ resource: string }> }) {
   if (!(await requireAdmin())) return unauthorized();
   const { resource } = await params;
-  const def = RESOURCES[resource ?? ''];
+  const def = Object.hasOwn(RESOURCES,resource) ? RESOURCES[resource] : undefined;
   if (!def) return badRequest('Ressource inconnue');
   try {
     const rows = await (prisma as any)[def.model].findMany({ include: def.include, orderBy: def.orderBy, take: 500 });
@@ -21,7 +21,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ resourc
 export async function POST(req: Request, { params }: { params: Promise<{ resource: string }> }) {
   if (!(await requireAdmin())) return unauthorized();
   const { resource } = await params;
-  const def = RESOURCES[resource ?? ''];
+  const def = Object.hasOwn(RESOURCES,resource) ? RESOURCES[resource] : undefined;
   if (!def) return badRequest('Ressource inconnue');
   const body = await readJson(req);
   const parsed = def.parse(body, true);

@@ -1,0 +1,40 @@
+# Recette de la refonte
+
+## Environnement et limites
+
+Essais sur le build Next local avec Node 24.22.3 et npm 11.19.1. PostgreSQL de recette accessible uniquement en boucle locale, données fictives, aucune clé de production requise. Les 15 guides du dépôt ont été examinés. Contrôles effectués avec Git, GitHub, Prisma, le générateur d’images intégré, Playwright et Chromium local, axe-core, Lighthouse et les commandes npm. Les limites du connecteur Vercel sur les anciens journaux sont consignées dans [le dossier de validation](validation.md).
+
+## Parcours vérifiés
+
+- Installation propre avec `npm ci`, génération Prisma, `npm run build`, `npm run typecheck` et `npm run lint` réussis. `npm audit` ne signale aucune vulnérabilité connue au moment du test.
+- Six tests automatisés réussis avec `npm test`. Validation de la demande, piège antispam, concurrence et doublons, quotas, cohérence des écritures, rétention, droits révoqués, restrictions de stockage, erreurs Resend simulées, vérification de signature Stripe, annulation et rejeu. Les journaux d’erreur lors des simulations sont attendus.
+- Connexion Playwright avec un administrateur fictif. Neuf pages privées ouvertes, puis rôle retiré. API refusée et redirection des pages à la connexion avec la même session. Cookies de session HttpOnly et SameSite Lax sur HTTP local. En configuration de prévisualisation, refus de l’espace privé et réponse simulée au formulaire.
+- Douze routes publiques en HTTP 200, dont les neuf du sitemap. Un h1, titres distincts, canonique de production, liens internes, JSON-LD lisible et indexabilité vérifiés en configuration locale. Les trois pages juridiques sont exclues de l’index. Les URL historiques des services sont conservées. Pas de pages locales dupliquées. Aucune conclusion sur l’indexation réelle ou les positions des moteurs.
+- Aucun débordement horizontal constaté sur les douze routes à 320, 390 et 768 px. Aucun échec automatisé axe-core sur les douze pages à 1 440 px pour les règles WCAG A et AA sélectionnées. Compléter par une revue humaine avec lecteur d’écran.
+- Carrousel manuel, menu mobile et Échap, tableau des tournées, validation des interventions, changement de jour, simulation de relances, passage de l’expertise à la demande préqualifiée, champs invalides, échec 503 simulé puis réessai avec écriture PostgreSQL testés au navigateur.
+- Sans mesure d’audience, aucune requête tierce ni stockage local, de session ou cookie observé sur le parcours public. Avec un identifiant fictif à 390 et 1 440 px, script Google intercepté localement. Aucune requête avant choix ou après refus, chargement après accord, conservation au rafraîchissement puis retrait et suppression du cookie de test. Vérifier le trafic réel de la propriété Google si activée.
+
+## Mesures intermédiaires Lighthouse 13.8.0
+
+Mesures sur le build local uv9uD-VWAnMkWevFS3OVk à http://localhost:3123/ et /contact, avant les nouveaux visuels des services et du carrousel. Référence antérieure à http://localhost:3111/. Chromium 156 à cache froid, profil mobile par défaut 412 × 823, latence simulée 150 ms, débit 1,64 Mbit/s et processeur ralenti quatre fois. Profil ordinateur 1 350 × 940, 40 ms et 10,24 Mbit/s. Un passage sur la version antérieure remise en état de compiler, un sur Contact et trois sur le nouvel accueil avec médianes par indicateur. Les scores sont sur 100. Le poids transféré est en kilo-octets décimaux.
+
+| Page | Performance | Accessibilité | Bonnes pratiques | SEO | LCP | CLS | TBT | Transfert |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ancien accueil mobile | 51 | 85 | 100 | 100 | 8,89 s | 0 | 1 143 ms | 1 876 ko |
+| Nouvel accueil mobile | 83 | 100 | 100 | 100 | 2,22 s | 0 | 607 ms | 315 ko |
+| Ancien accueil ordinateur | 91 | 84 | 100 | 100 | 2,01 s | < 0,001 | 49 ms | 2 766 ko |
+| Nouvel accueil ordinateur | 100 | 100 | 100 | 100 | 0,62 s | 0 | 12 ms | 491 ko |
+| Contact mobile | 94 | 100 | 100 | 100 | 0,95 s | 0 | 287 ms | 254 ko |
+| Contact ordinateur | 100 | 100 | 100 | 100 | 0,28 s | 0 | 53 ms | 256 ko |
+
+Accueil mobile entre 83 et 90, ordinateur entre 99 et 100. Le temps de blocage mobile reste à améliorer. Le profil de charge montre principalement l’évaluation de JavaScript sur le fil principal. Examiner l’hydratation des composants interactifs sur un téléphone peu puissant et vérifier la navigation arrière de Contact. Les scores de laboratoire ne prédisent ni l’INP réel ni la latence du déploiement. Mesurer les données de terrain après autorisation de mise en service.
+
+## Vérification après révision des visuels
+
+Les quatre expertises montrent chacune le résultat proposé. Un site fictif d’architecture est présenté sur deux formats. La fiche de recherche permet de comparer les informations avant et après intervention. Le planning et les relances se manipulent avec des données fictives. Les deux vues secondaires de l’accueil illustrent désormais le logiciel et le site. Contrôle visuel Playwright de ces six vues aux largeurs 320, 390, 768, 1 024 et 1 440 px. Correction du débordement à 320 px sur Automatisation et nouvelle exécution des parcours publics ci-dessus, sans erreur détectée.
+
+## Ordre de validation
+
+1. Avant publication, valider les mentions, les contrats et les durées, contrôler la séparation des accès et les capacités de restauration, puis vérifier les comptes et rôles existants. Voir [la liste consolidée](validation.md).
+2. Sur un environnement dédié, confirmer OAuth Google, Resend, Stripe, S3, cookies sécurisés et les protections du domaine HTTPS. Aucun e-mail réel, aucune commande ni opération sur une base distante durant cette recette.
+3. Revoir les performances mobiles, compléter la revue d’accessibilité et planifier le suivi des dépendances.

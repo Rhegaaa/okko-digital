@@ -1,11 +1,10 @@
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SERVICES, getService } from '@/lib/services-data';
 import { ServicePage } from '@/components/services/service-page';
 import { SITE } from '@/lib/constants';
 import { pageMeta } from '@/lib/seo';
-
-export const dynamic = 'force-static';
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -15,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const s = getService(slug);
   if (!s) return { title: 'Service introuvable — OKKO Digital' };
-  return pageMeta({ path: `/services/${s.slug}`, title: s.metaTitle, description: s.metaDescription, image: s.image });
+  return pageMeta({ path: `/services/${s.slug}`, title: s.metaTitle, description: s.metaDescription });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -34,7 +33,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         description: service.metaDescription,
         url,
         provider: { '@id': `${SITE.url}/#organization` },
-        areaServed: [{ '@type': 'AdministrativeArea', name: 'Haute-Savoie' }, { '@type': 'Country', name: 'France' }],
+        areaServed: [
+          { '@type': 'AdministrativeArea', name: 'Haute-Savoie' },
+          { '@type': 'Country', name: 'France' },
+        ],
       },
       {
         '@type': 'BreadcrumbList',
@@ -49,7 +51,11 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <ServicePage service={service} others={others} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        nonce={(await headers()).get('x-nonce') ?? undefined}
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
     </>
   );
 }

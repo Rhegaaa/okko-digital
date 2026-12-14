@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
-import { auth } from '@/auth';
+import { requireAdmin } from '@/lib/admin-api';
+import { live } from '@/lib/environment';
 import { LoginForm } from '@/components/admin/login-form';
 import { GoogleSignInButton } from '@/components/admin/google-button';
 
@@ -12,11 +13,11 @@ const ERROR_MESSAGES: Record<string, string> = {
 };
 
 export default async function ConnexionPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const session = await auth();
+  const session = await requireAdmin();
   if (session?.user?.id) redirect('/control');
   const { error } = await searchParams;
   const errorMessage = error ? ERROR_MESSAGES[error] ?? 'La connexion a échoué. Réessayez.' : null;
-  const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && !process.env.GOOGLE_CLIENT_ID.startsWith('PLACEHOLDER'));
+  const googleEnabled = live && Boolean(process.env.GOOGLE_CLIENT_ID && !process.env.GOOGLE_CLIENT_ID.startsWith('PLACEHOLDER'));
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F7F7F5] px-4">
       <div className="w-full max-w-sm">

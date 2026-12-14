@@ -1,3 +1,4 @@
+import {verifyUpload} from '@/lib/s3';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { requireAdmin, unauthorized, badRequest, serverError, readJson } from '@/lib/admin-api';
@@ -12,6 +13,7 @@ export async function POST(req: Request) {
   const name = String(body?.name ?? '').slice(0, 200);
   if (!clientId || !cloud_storage_path || !name) return badRequest('Données manquantes');
   try {
+    if (!await verifyUpload(cloud_storage_path,body.contentType,body.size)) return badRequest('Fichier invalide');
     const doc = await prisma.document.create({
       data: {
         clientId,

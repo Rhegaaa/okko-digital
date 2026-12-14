@@ -1,71 +1,48 @@
-import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SITE } from '@/lib/constants';
 import { pageMeta } from '@/lib/seo';
-
-export const metadata: Metadata = pageMeta({
+export const metadata = pageMeta({
   path: '/mentions-legales',
   title: 'Mentions légales — OKKO Digital',
-  description: 'Mentions légales du site okko-digital.fr.',
+  description:
+    'Éditeur du site OKKO Digital, direction de publication, hébergement et droits de propriété intellectuelle.',
   noindex: true,
 });
-
-const BLOCKS: { title: string; rows: [string, string][] }[] = [
-  {
-    title: 'Éditeur du site',
-    rows: [
-      ['Dénomination', SITE.name],
-      ['Responsable', SITE.legal.owner],
-      ['Forme juridique', SITE.legal.form],
-      ['SIREN', SITE.legal.siren],
-      ['SIRET', SITE.legal.siret],
-      ['Adresse', SITE.legal.address],
-      ['Email', SITE.email],
-      ['TVA', SITE.legal.vat],
-    ],
-  },
-  {
-    title: 'Hébergement',
-    rows: [['Hébergeur', SITE.legal.host]],
-  },
-];
-
-export default function MentionsPage() {
+export default function Page() {
   return (
-    <section className="bg-[#F7F7F5] pb-32 pt-40 md:pb-48 md:pt-52">
-      <div className="okko-container">
-        <p className="eyebrow text-muted-foreground">Informations légales</p>
-        <h1 className="display-lg mt-10">
-          Mentions légales<span className="serif-accent font-normal">.</span>
-        </h1>
-        <div className="mt-20 grid gap-16 md:grid-cols-12">
-          <div className="space-y-16 md:col-span-7">
-            {BLOCKS.map((b) => (
-              <div key={b.title}>
-                <h2 className="text-xl font-medium tracking-tight">{b.title}</h2>
-                <dl className="mt-6 divide-y divide-[#E7E7E4] border-y border-[#E7E7E4]">
-                  {b.rows.map(([k, v]) => (
-                    <div key={k} className="grid gap-2 py-4 sm:grid-cols-3">
-                      <dt className="text-sm text-muted-foreground">{k}</dt>
-                      <dd className="text-base sm:col-span-2" suppressHydrationWarning>
-                        {v}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-            <div>
-              <h2 className="text-xl font-medium tracking-tight">Propriété intellectuelle</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">L&apos;ensemble des contenus de ce site (textes, visuels, maquettes, code) est la propriété d&apos;OKKO Digital, sauf mention contraire. Toute reproduction sans autorisation préalable est interdite.</p>
-            </div>
-            <div>
-              <h2 className="text-xl font-medium tracking-tight">Données personnelles</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Les informations transmises via le formulaire de contact sont utilisées uniquement pour répondre à votre demande. Elles ne sont ni cédées ni vendues à des tiers. Vous pouvez demander leur consultation, modification ou suppression à tout moment en écrivant à {SITE.email}.</p>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Ce site n&apos;utilise pas de cookies publicitaires ni d&apos;outils de suivi tiers.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <article className="wrap legal">
+      <h1>Mentions légales</h1>
+      <h2>Éditeur</h2>
+      <p>
+        Lorenzo Catenaccio, entrepreneur individuel (EI) sous le régime de la micro-entreprise, exerce sous le
+        nom commercial OKKO Digital.
+      </p>
+      <p>
+        {SITE.legal.address}
+        <br />
+        <a href={'mailto:' + SITE.email}>{SITE.email}</a>
+      </p>
+      <p>
+        SIREN {SITE.legal.siren}
+        <br />
+        SIRET {SITE.legal.siret}
+      </p>
+      <p>Lorenzo Catenaccio assure la direction de la publication.</p>
+      <h2>Hébergement</h2>
+      <p>
+        {SITE.legal.host}. <a href="https://vercel.com/contact">Contacter Vercel</a>.
+      </p>
+      <h2>Contenus et démonstrations</h2>
+      <p>
+        Les textes, images, interfaces et marques restent la propriété de leurs titulaires respectifs. Les
+        données des démonstrations sont fictives. Elles ne décrivent ni des entreprises clientes ni des
+        résultats obtenus.
+      </p>
+      <h2>Vie privée</h2>
+      <p>
+        Consultez notre <Link href="/confidentialite">politique de confidentialité</Link> et les informations
+        sur les <Link href="/cookies">cookies</Link>.
+      </p>
+    </article>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMounted } from '@/components/client-only';
+import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import { PageTitle, Card, btn } from '@/components/admin/ui';
 import { EntityDialog } from '@/components/admin/entity-dialog';
@@ -12,15 +13,11 @@ const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet'
 const key = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 
 export function CalendarView({ events, tasks, clients, prospects }: { events: any[]; tasks: any[]; clients: Option[]; prospects: Option[] }) {
-  const [cursor, setCursor] = useState<Date>(() => new Date(2026, 0, 1));
-  const [todayKey, setTodayKey] = useState('');
-  useEffect(() => {
-    const d = new Date();
-    d.setDate(1);
-    d.setHours(0, 0, 0, 0);
-    setCursor(d);
-    setTodayKey(key(new Date()));
-  }, []);
+  const mounted = useMounted();
+  const [selected, setCursor] = useState<Date | null>(null);
+  const [now] = useState(() => new Date());
+  const cursor = useMemo(() => selected ?? (mounted ? new Date(now.getFullYear(), now.getMonth(), 1) : new Date(2026, 0, 1)), [selected,mounted,now]);
+  const todayKey = mounted ? key(now) : '';
   const [mode, setMode] = useState<'mois' | 'semaine'>('mois');
   const [editing, setEditing] = useState<any | 'new' | null>(null);
   const [newDate, setNewDate] = useState<string>('');

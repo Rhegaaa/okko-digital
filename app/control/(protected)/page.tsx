@@ -1,3 +1,4 @@
+import { adminPage } from '@/lib/admin-api';
 import { prisma } from '@/lib/db';
 import { toPlain, endOfDay, startOfDay } from '@/lib/serialize';
 import { DashboardView } from '@/components/admin/dashboard-view';
@@ -5,6 +6,7 @@ import { DashboardView } from '@/components/admin/dashboard-view';
 export const dynamic = 'force-dynamic';
 
 export default async function ControlHome() {
+  await adminPage();
   const today = endOfDay();
   const in7 = new Date(startOfDay().getTime() + 7 * 86400000);
 

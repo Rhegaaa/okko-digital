@@ -59,12 +59,12 @@ export function ClientDetail({ client, projectOptions }: { client: any; projectO
   async function uploadFile(file: File) {
     setUploading(true);
     try {
-      const pres = await fetch('/api/admin/documents/presigned', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: file.name, contentType: file.type || 'application/octet-stream' }) });
+      const pres = await fetch('/api/admin/documents/presigned', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: file.name, size:file.size, contentType: file.type || 'application/octet-stream' }) });
       const { uploadUrl, cloud_storage_path, error } = await pres.json();
       if (!pres.ok || !uploadUrl) throw new Error(error ?? 'Préparation impossible');
       const put = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file });
       if (!put.ok) throw new Error('Téléversement refusé');
-      const done = await fetch('/api/admin/documents/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clientId: client.id, cloud_storage_path, name: file.name, category: docCategory, contentType: file.type, size: file.size }) });
+      const done = await fetch('/api/admin/documents/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clientId: client.id, cloud_storage_path, name: file.name, category: docCategory, contentType: file.type || 'application/octet-stream', size: file.size }) });
       if (!done.ok) throw new Error('Enregistrement impossible');
       toast.success('Document ajouté');
       router.refresh();
@@ -96,7 +96,7 @@ export function ClientDetail({ client, projectOptions }: { client: any; projectO
   async function removeDoc(id: string) {
     if (!confirm('Supprimer ce document ?')) return;
     try {
-      await fetch(`/api/admin/documents/${id}`, { method: 'DELETE' });
+      if (!(await fetch(`/api/admin/documents/${id}`, { method: 'DELETE' })).ok) throw new Error();
       toast.success('Document supprimé');
       router.refresh();
     } catch {

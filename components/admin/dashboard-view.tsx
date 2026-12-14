@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useMounted } from '@/components/client-only';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Plus, CheckSquare, UserPlus, Users, FileText, AlertCircle, CalendarDays } from 'lucide-react';
@@ -32,8 +33,8 @@ export function DashboardView({ data, clients, projects }: { data: any; clients:
     }
   }
 
-  const [greeting, setGreeting] = useState('Bonjour');
-  useEffect(() => setGreeting(new Date().getHours() < 18 ? 'Bonjour' : 'Bonsoir'), []);
+  const [hour] = useState(() => new Date().getHours());
+  const greeting = useMounted() && hour >= 18 ? 'Bonsoir' : 'Bonjour';
 
   return (
     <div>

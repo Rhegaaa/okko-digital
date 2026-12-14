@@ -1,3 +1,4 @@
+import { adminPage } from '@/lib/admin-api';
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { toPlain } from '@/lib/serialize';
@@ -6,6 +7,7 @@ import { ClientDetail } from '@/components/admin/client-detail';
 export const dynamic = 'force-dynamic';
 
 export default async function ClientPage({ params }: { params: Promise<{ id: string }> }) {
+  await adminPage();
   const { id } = await params;
   const client = await prisma.client.findUnique({
     where: { id },

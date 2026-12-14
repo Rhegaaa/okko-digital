@@ -1,3 +1,5 @@
+import type { Prisma } from '@prisma/client';
+import { live } from './environment';
 import Stripe from 'stripe';
 import { prisma } from '@/lib/db';
 import { PLAN_LABELS } from '@/lib/constants';
@@ -5,9 +7,9 @@ import { PLAN_LABELS } from '@/lib/constants';
 let stripeClient: Stripe | null = null;
 
 export function getStripe(): Stripe | null {
-  const key = process.env.STRIPE_SECRET_KEY;
+  const key = live && process.env.STRIPE_SECRET_KEY;
   if (!key) return null;
-  if (!stripeClient) stripeClient = new Stripe(key);
+  if (!stripeClient) stripeClient = new Stripe(key,{timeout:6000,maxNetworkRetries:1});
   return stripeClient;
 }
 
@@ -51,9 +53,9 @@ function planFromSubscription(sub: Stripe.Subscription): { plan: string; planLab
 }
 
 /** Crée ou met à jour un abonnement local à partir d'un abonnement Stripe. */
-export async function upsertSubscriptionFromStripe(sub: Stripe.Subscription) {
+export async function upsertSubscriptionFromStripe(sub: Stripe.Subscription, db: Prisma.TransactionClient = prisma) {
   const customerId = typeof sub?.customer === 'string' ? sub.customer : sub?.customer?.id ?? '';
-  const client = customerId ? await prisma.client.findUnique({ where: { stripeCustomerId: customerId } }) : null;
+  const client = customerId ? await db.client.findUnique({ where: { stripeCustomerId: customerId } }) : null;
   const info = planFromSubscription(sub);
   const item = sub?.items?.data?.[0];
   const periodStart = (item as unknown as { current_period_start?: number })?.current_period_start ?? (sub as unknown as { current_period_start?: number })?.current_period_start ?? null;
@@ -77,21 +79,22 @@ export async function upsertSubscriptionFromStripe(sub: Stripe.Subscription) {
     startedAt: toDate(sub?.start_date ?? sub?.created),
   };
 
-  return prisma.subscription.upsert({
+  return db.subscription.upsert({
     where: { stripeSubscriptionId: sub.id },
     update: data,
     create: { ...data, stripeSubscriptionId: sub.id },
   });
 }
 
-export async function upsertPaymentFromInvoice(inv: Stripe.Invoice) {
+export async function upsertPaymentFromInvoice(inv: Stripe.Invoice, db: Prisma.TransactionClient = prisma) {
+  if (!inv.id) throw new Error("Missing invoice id");
   const customerId = typeof inv?.customer === 'string' ? inv.customer : inv?.customer?.id ?? null;
   const subField = (inv as unknown as { subscription?: string | { id: string } | null })?.subscription
     ?? (inv as unknown as { parent?: { subscription_details?: { subscription?: string | { id: string } } } })?.parent?.subscription_details?.subscription
     ?? null;
   const stripeSubId = typeof subField === 'string' ? subField : subField?.id ?? null;
-  const localSub = stripeSubId ? await prisma.subscription.findUnique({ where: { stripeSubscriptionId: stripeSubId } }) : null;
-  const client = customerId ? await prisma.client.findUnique({ where: { stripeCustomerId: customerId } }) : null;
+  const localSub = stripeSubId ? await db.subscription.findUnique({ where: { stripeSubscriptionId: stripeSubId } }) : null;
+  const client = customerId ? await db.client.findUnique({ where: { stripeCustomerId: customerId } }) : null;
 
   const paidAt = toDate((inv as unknown as { status_transitions?: { paid_at?: number } })?.status_transitions?.paid_at ?? null);
   const data = {
@@ -105,10 +108,10 @@ export async function upsertPaymentFromInvoice(inv: Stripe.Invoice) {
     invoiceUrl: inv?.hosted_invoice_url ?? null,
     createdAt: toDate(inv?.created) ?? new Date(),
   };
-  return prisma.payment.upsert({
-    where: { stripeInvoiceId: inv.id ?? '' },
+  return db.payment.upsert({
+    where: { stripeInvoiceId: inv.id },
     update: data,
-    create: { ...data, stripeInvoiceId: inv.id ?? '' },
+    create: { ...data, stripeInvoiceId: inv.id },
   });
 }
 
@@ -130,8 +133,8 @@ export async function syncFromStripe(): Promise<{ subscriptions: number; payment
       }
     }
     return { subscriptions: subs, payments: pays };
-  } catch (error) {
-    console.error('Stripe sync error', error);
-    return { subscriptions: subs, payments: pays, error: (error as Error)?.message ?? 'Erreur Stripe' };
+  } catch {
+    console.error('stripe.sync.failed');
+    return { subscriptions: subs, payments: pays, error: 'Erreur Stripe' };
   }
 }

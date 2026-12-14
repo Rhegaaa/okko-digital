@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Plus, ChevronLeft, ChevronRight, UserCheck, LayoutGrid, List } from 'lucide-react';
@@ -11,19 +11,14 @@ import { prospectFields } from '@/components/admin/field-defs';
 import { PROSPECT_STATUS_LABELS, PROSPECT_STATUS_ORDER, SERVICE_LABELS, formatDate, formatEuro } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
-export function ProspectsKanban({ prospects, focus }: { prospects: any[]; focus: string | null }) {
+export function ProspectsKanban(props: { prospects: any[]; focus: string | null }) {
+  return <Board key={props.focus} {...props} />;
+}
+function Board({ prospects, focus }: { prospects: any[]; focus: string | null }) {
   const router = useRouter();
-  const [editing, setEditing] = useState<any | 'new' | null>(null);
+  const [editing, setEditing] = useState<any | 'new' | null>(() => prospects.find(p => p.id === focus) ?? null);
   const [view, setView] = useState<'kanban' | 'liste'>('kanban');
   const [dragId, setDragId] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (focus) {
-      const p = (prospects ?? []).find((x: any) => x?.id === focus);
-      if (p) setEditing(p);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focus]);
 
   const byStatus = useMemo(() => {
     const m: Record<string, any[]> = {};

@@ -41,7 +41,11 @@ export function AdminShell({ children, userName, notifications, unread }: { chil
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   async function markAll() {
     try {
@@ -155,7 +159,7 @@ export function AdminShell({ children, userName, notifications, unread }: { chil
         </header>
         <main className="mx-auto w-full max-w-[1200px] px-4 py-8 sm:px-6">{children}</main>
       </div>
-      <CommandPalette open={cmd} onOpenChange={setCmd} />
+      {cmd && <CommandPalette open onOpenChange={setCmd} />}
     </div>
   );
 }
