@@ -20,9 +20,6 @@ export function Hero() {
           <a className="under" href={'tel:' + SITE.phone}>
             {SITE.phoneLabel}
           </a>
-          <Link className="under" href="/services#tarifs">
-            Voir les tarifs
-          </Link>
         </div>
         <div className="hero-extras">
           <Link className="under" href="/realisations#sites">

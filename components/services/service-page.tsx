@@ -33,6 +33,13 @@ export function ServicePage({ service: s, others }: { service: ServiceData; othe
               <summary>{s.question}</summary>
               <p>{s.answer}</p>
             </details>
+            <details>
+              <summary>{s.budget.question}</summary>
+              <p>{s.budget.answer}</p>
+              <Link className="under" href={'/contact?projet=' + s.serviceType}>
+                Demander un devis
+              </Link>
+            </details>
             <Link
               href={s.slug === 'automatisation' ? '/realisations#relances' : '/realisations'}
               className="under"
@@ -45,9 +52,6 @@ export function ServicePage({ service: s, others }: { service: ServiceData; othe
       <section className="wrap related">
         <h2>Selon votre activité</h2>
         <MarketLinks service={s.slug} />
-        <Link className="under" href="/services#tarifs">
-          Tarifs du studio
-        </Link>
       </section>
       <nav className="wrap others" aria-label="Autres expertises">
         {others.map((o) => (

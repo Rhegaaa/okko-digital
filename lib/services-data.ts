@@ -2,6 +2,11 @@ export const SERVICES = [
   {
     tab: 'Logiciels',
     slug: 'solutions-metier',
+    budget: {
+      question: 'Comment estimez-vous le coût du logiciel ?',
+      answer:
+        'Nous préparons un devis sur mesure à partir des tâches de votre équipe, des données à reprendre et des outils à connecter. Vous pouvez commencer par une première fonction, comme le planning, puis ajouter la facturation.',
+    },
     serviceType: 'SOLUTION_METIER',
     name: 'Logiciels sur mesure',
     metaTitle: 'Logiciels métier sur mesure en Haute-Savoie — OKKO Digital',
@@ -32,6 +37,11 @@ export const SERVICES = [
   {
     tab: 'Sites web',
     slug: 'sites-web',
+    budget: {
+      question: 'Quel budget pour un site professionnel ?',
+      answer:
+        'En France, comptez à partir de 1 190 € pour un site professionnel de cinq pages maximum, avec vos réalisations et un formulaire de contact. Les boutiques en ligne et les sites de réservation sont sur devis.',
+    },
     serviceType: 'SITE_WEB',
     name: 'Création de sites internet',
     metaTitle: 'Création et refonte de sites en Haute-Savoie — OKKO Digital',
@@ -62,6 +72,11 @@ export const SERVICES = [
   {
     tab: 'Google',
     slug: 'presence-locale',
+    budget: {
+      question: 'Quel budget pour ma fiche Google ?',
+      answer:
+        'En France, le diagnostic et les corrections convenues pour un établissement sont proposés à partir de 199 €. C’est une intervention ponctuelle. Le suivi régulier fait l’objet d’un devis séparé.',
+    },
     serviceType: 'PRESENCE_LOCALE',
     name: 'Visibilité sur Google',
     metaTitle: 'Référencement local et fiche Google en Haute-Savoie — OKKO Digital',
@@ -92,6 +107,11 @@ export const SERVICES = [
   {
     tab: 'IA et automatisation',
     slug: 'automatisation',
+    budget: {
+      question: 'Comment chiffrez-vous une automatisation ?',
+      answer:
+        'Nous étudions un exemple de tâche, les logiciels à relier et les cas qui demandent votre validation. Le devis distingue la mise en place des éventuels frais mensuels.',
+    },
     serviceType: 'AUTOMATISATION',
     name: 'Automatisation et IA',
     metaTitle: 'Automatisation et intelligence artificielle — OKKO Digital',

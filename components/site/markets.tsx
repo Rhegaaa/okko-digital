@@ -49,55 +49,6 @@ export function MarketLinks({ service, exclude }: { service: string; exclude?: s
     </ul>
   );
 }
-export function Rates() {
-  return (
-    <section className="wrap rates" id="tarifs">
-      <h2>Quel budget prévoir ?</h2>
-      <p>
-        Prix de départ indicatifs pour la France et la Suisse. Le devis précise le périmètre, les délais,
-        l’hébergement et les éventuels frais de licence avant tout engagement.
-      </p>
-      {[
-        [
-          'Site vitrine',
-          '690 €',
-          '990 CHF',
-          'Une page, vos textes et images, adaptation mobile et formulaire.',
-        ],
-        [
-          'Site professionnel',
-          '1 190 €',
-          '1 690 CHF',
-          'Jusqu’à cinq pages, présentation de vos réalisations et prise de contact.',
-        ],
-        ['Fiche Google', '199 €', '290 CHF', 'Diagnostic et corrections convenues pour un établissement.'],
-        [
-          'Automatisation',
-          '390 €',
-          '590 CHF',
-          'Une tâche répétitive avec une règle simple et un essai sur données fictives.',
-        ],
-        [
-          'Maintenance',
-          '39 €/mois',
-          '59 CHF/mois',
-          'Suivi technique facultatif, selon la technologie et les interventions prévues.',
-        ],
-      ].map(([label, eu, ch, info]) => (
-        <div className="rate" key={label}>
-          <div>
-            <h3>{label}</h3>
-            <p>{info}</p>
-          </div>
-          <strong>{eu}</strong>
-          <strong>{ch}</strong>
-        </div>
-      ))}
-      <p>Logiciels métier, intégrations, rédaction et commerce en ligne sur devis.</p>
-      <ContactLinks quote />
-    </section>
-  );
-}
 export function Directory() {
   return (
     <section className="wrap directory" id="projets">
@@ -182,8 +133,14 @@ export async function MarketPage({ page: p }: { page: Market }) {
               <summary>{p.question}</summary>
               <p>{p.answer}</p>
             </details>
-            <Link className="under" href="/services#tarifs">
-              Consulter les tarifs
+            {p.budget && (
+              <details>
+                <summary>{p.budget.question}</summary>
+                <p>{p.budget.answer}</p>
+              </details>
+            )}
+            <Link className="under" href={'/contact?projet=' + s.serviceType}>
+              Demander un devis
             </Link>
           </div>
         </div>

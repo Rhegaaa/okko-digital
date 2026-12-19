@@ -40,7 +40,6 @@ export function SiteFooter({ ga }: { ga?: string }) {
               <Link prefetch={false} href="/a-propos">
                 Le studio
               </Link>
-              <Link href="/services#tarifs">Tarifs</Link>
               <Link href="/services#projets">Métiers et secteurs</Link>
               <Link prefetch={false} href="/guides">
                 Guides Google

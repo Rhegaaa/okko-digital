@@ -1,4 +1,4 @@
-import { Directory, Rates } from '@/components/site/markets';
+import { Directory } from '@/components/site/markets';
 import { ServicesIndex } from '@/components/services/services-index';
 import { pageMeta } from '@/lib/seo';
 export const metadata = pageMeta({
@@ -11,7 +11,6 @@ export default function Services() {
   return (
     <>
       <ServicesIndex standalone />
-      <Rates />
       <Directory />
     </>
   );

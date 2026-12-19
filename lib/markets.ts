@@ -48,6 +48,11 @@ export const markets = [
   {
     service: 'sites-web',
     slug: 'creation-site-internet-geneve',
+    budget: {
+      question: 'Quel budget pour un site à Genève ?',
+      answer:
+        'Pour un site en français de cinq pages maximum avec une présentation de vos réalisations et un formulaire de contact, comptez à partir de 1 690 CHF. Le devis distingue la création du site, les traductions éventuelles et les frais récurrents.',
+    },
     label: 'Genève',
     title: 'Création de site internet à Genève',
     description:
@@ -178,9 +183,9 @@ export const markets = [
     example: 'Deux points de vente à Genève et Lancy',
     caseText:
       'Chaque établissement conserve ses horaires, ses photos et son lien de rendez-vous. Le bilan distingue les interactions de chaque lieu afin de repérer une anomalie sur une seule adresse.',
-    question: 'Peut-on commencer par une remise à jour ponctuelle ?',
+    question: 'Combien coûte une mise à jour ponctuelle ?',
     answer:
-      'Oui. Nous séparons dans le devis les corrections initiales et la gestion ultérieure. Le montant du suivi dépend du nombre de lieux et du rythme de validation.',
+      'Pour un établissement, le diagnostic et les corrections convenues commencent à 290 CHF. La gestion régulière se fait sur devis, selon le nombre de lieux et la fréquence des mises à jour.',
     area: 'Genève',
   },
   {
