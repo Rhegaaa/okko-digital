@@ -3,7 +3,15 @@ import { useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { SERVICE_OPTIONS } from '@/lib/constants';
 
-export function ContactForm({ initial, preview }: { initial?: string; preview: boolean }) {
+export function ContactForm({
+  initial,
+  preview,
+  callback = false,
+}: {
+  callback?: boolean;
+  initial?: string;
+  preview: boolean;
+}) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -11,6 +19,7 @@ export function ContactForm({ initial, preview }: { initial?: string; preview: b
     event.preventDefault();
     if (pending) return;
     const body = Object.fromEntries(new FormData(event.currentTarget));
+    if (callback) body.message = 'Rappel demandé — ' + String(body.message);
     setPending(true);
     setError('');
     setSuccess('');
@@ -23,10 +32,13 @@ export function ContactForm({ initial, preview }: { initial?: string; preview: b
       });
       const result = await response.json();
       if (response.ok && (result.ok || result.simulation)) {
+        if (!result.simulation) document.dispatchEvent(new Event('okko-lead'));
         setSuccess(
           result.simulation
             ? 'Simulation réussie. Aucune donnée enregistrée, aucun e-mail envoyé.'
-            : 'Merci, votre demande est enregistrée. Lorenzo vous répondra par e-mail.',
+            : callback
+              ? 'Votre demande de rappel est enregistrée.'
+              : 'Merci, votre demande est enregistrée. Lorenzo vous répondra par e-mail.',
         );
       } else setError(result.error || 'Enregistrement impossible. Réessayez ou écrivez-nous directement.');
     } catch {
@@ -68,8 +80,15 @@ export function ContactForm({ initial, preview }: { initial?: string; preview: b
           <input type="email" name="email" autoComplete="email" spellCheck={false} required maxLength={200} />
         </label>
         <label>
-          Téléphone
-          <input type="tel" name="phone" autoComplete="tel" maxLength={40} />
+          Téléphone{callback ? ' *' : ''}
+          <input
+            required={callback}
+            minLength={callback ? 8 : undefined}
+            type="tel"
+            name="phone"
+            autoComplete="tel"
+            maxLength={40}
+          />
         </label>
       </div>
       <label hidden>
@@ -77,14 +96,18 @@ export function ContactForm({ initial, preview }: { initial?: string; preview: b
         <input autoComplete="off" tabIndex={-1} name="website" />
       </label>
       <label>
-        Votre projet *
+        {callback ? 'Votre besoin et vos disponibilités *' : 'Votre projet *'}
         <textarea
           name="message"
           rows={4}
           minLength={10}
-          maxLength={5000}
+          maxLength={callback ? 4960 : 5000}
           required
-          placeholder="Nous gérons nos devis sur papier et aimerions…"
+          placeholder={
+            callback
+              ? 'Un site pour mon garage. Disponible après 14 h.'
+              : 'Nous gérons nos devis sur papier et aimerions…'
+          }
         />
       </label>
       <p>
@@ -96,7 +119,13 @@ export function ContactForm({ initial, preview }: { initial?: string; preview: b
       {error && <p role="alert">{error}</p>}
       {!success && (
         <button className="action" disabled={pending}>
-          {pending ? 'Envoi en cours…' : preview ? 'Simuler l’envoi' : 'Envoyer ma demande'}
+          {pending
+            ? 'Envoi en cours…'
+            : preview
+              ? 'Simuler l’envoi'
+              : callback
+                ? 'Demander un rappel'
+                : 'Envoyer ma demande'}
         </button>
       )}
     </form>

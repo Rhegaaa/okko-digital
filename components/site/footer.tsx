@@ -20,6 +20,7 @@ export function SiteFooter({ ga }: { ga?: string }) {
               <Link prefetch={false} href="/" translate="no">
                 OKKO Digital
               </Link>
+              <a href={'tel:' + SITE.phone}>{SITE.phoneLabel}</a>
               <a href={'mailto:' + SITE.email}>{SITE.email}</a>
               <Link prefetch={false} href="/a-propos">
                 Savigny, Haute-Savoie
@@ -39,6 +40,8 @@ export function SiteFooter({ ga }: { ga?: string }) {
               <Link prefetch={false} href="/a-propos">
                 Le studio
               </Link>
+              <Link href="/services#tarifs">Tarifs</Link>
+              <Link href="/services#projets">Métiers et secteurs</Link>
               <Link prefetch={false} href="/guides">
                 Guides Google
               </Link>

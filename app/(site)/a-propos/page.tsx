@@ -14,6 +14,14 @@ export default function Studio() {
         <h2>Votre projet, étape par étape.</h2>
         <div>
           <section>
+            <h3>Du chantier au bureau</h3>
+            <p>
+              Avant de créer OKKO, j’ai obtenu mon CFC suisse d’installateur en chauffage. Quand je prépare un
+              outil de suivi, je pense au technicien qui termine sa tournée et à la personne qui doit
+              reprendre ses notes pour facturer.
+            </p>
+          </section>
+          <section>
             <h3>Un premier échange</h3>
             <p>
               Nous partons d’une difficulté concrète. Je me déplace dans le Genevois, autour de

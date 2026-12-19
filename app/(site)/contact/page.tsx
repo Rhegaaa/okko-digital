@@ -8,21 +8,37 @@ export const metadata = pageMeta({
   description:
     'Décrivez votre besoin à Lorenzo, à Savigny en Haute-Savoie. Un premier échange pour définir votre projet de site, de logiciel ou de visibilité et préparer un devis.',
 });
-export default async function Page({ searchParams }: { searchParams: Promise<{ projet?: string }> }) {
-  const { projet } = await searchParams;
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ projet?: string; rappel?: string }>;
+}) {
+  const { projet, rappel } = await searchParams;
+  const callback = rappel === 'oui';
   return (
     <div className="wrap split contact-page">
       <div>
-        <h1>Parlons de votre projet.</h1>
+        <h1>{callback ? 'Demander un rappel' : 'Parlons de votre projet.'}</h1>
         <p className="intro">
-          Dites-nous ce qui vous prend du temps ou ce que vos clients ne trouvent pas. Lorenzo vous répondra
-          pour préciser vos priorités et préparer un devis.
+          {callback
+            ? 'Indiquez votre numéro et le moment où vous êtes disponible. Lorenzo vous rappellera pour préciser votre besoin.'
+            : 'Décrivez votre besoin, votre commune et votre échéance. Lorenzo vous répondra pour préparer votre devis.'}
         </p>
-        <a className="under" href={'mailto:' + SITE.email}>
-          {SITE.email}
-        </a>
+        <div className="reach">
+          <a className="under" href={'tel:' + SITE.phone}>
+            {SITE.phoneLabel}
+          </a>
+          <a className="under" href={'mailto:' + SITE.email}>
+            {SITE.email}
+          </a>
+        </div>
       </div>
-      <ContactForm key={projet} initial={projet} preview={isolated} />
+      <ContactForm
+        callback={callback}
+        key={String(projet) + String(callback)}
+        initial={projet}
+        preview={isolated}
+      />
     </div>
   );
 }

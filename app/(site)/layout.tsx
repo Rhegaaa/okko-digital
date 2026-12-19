@@ -17,6 +17,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         name: 'OKKO Digital',
         url: SITE.url,
         email: SITE.email,
+        telephone: SITE.phone,
+        areaServed: ['Haute-Savoie', 'Genève'],
         slogan: SITE.tagline,
         logo: SITE.url + '/images/okko-encadre.png',
         founder: { '@type': 'Person', name: 'Lorenzo Catenaccio', jobTitle: 'Fondateur' },

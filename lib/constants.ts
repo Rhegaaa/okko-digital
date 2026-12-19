@@ -1,5 +1,7 @@
 export const SITE = {
   name: 'OKKO Digital',
+  phone: '+33781979176',
+  phoneLabel: '+33 7 81 97 91 76',
   tagline: 'Le numérique, à votre mesure.',
   url: 'https://okko-digital.fr',
   email: 'contact@okko-digital.fr',

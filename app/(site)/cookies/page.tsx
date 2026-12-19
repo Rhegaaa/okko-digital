@@ -26,7 +26,9 @@ export default function Page() {
         Lorsque Google Analytics est configuré, le site vous demande votre accord avant de charger le service.
         Google peut alors recevoir des informations de navigation, comme les pages consultées, votre appareil
         et des identifiants de navigateur. Les cookies _ga et _ga_* ont une durée demandée de 180 jours. Les
-        fonctions de personnalisation publicitaire sont désactivées. Avec ce même accord, le studio
+        fonctions de personnalisation publicitaire sont désactivées. Avec votre accord, nous mesurons aussi
+        les clics sur les liens d’appel, de messagerie et de rappel, ainsi que les confirmations de
+        formulaire. Ces événements ne transmettent pas les champs saisis. Avec ce même accord, le studio
         comptabilise par jour les clics vers le diagnostic depuis les guides et services Google ainsi que les
         demandes reçues. Ces compteurs internes ne contiennent ni votre nom ni votre adresse e-mail.
       </p>

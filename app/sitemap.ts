@@ -1,3 +1,4 @@
+import { markets } from '@/lib/markets';
 import { SITE } from '@/lib/constants';
 import { SERVICES } from '@/lib/services-data';
 import { SEO_PAGES } from '@/lib/seo-pages-data';
@@ -9,6 +10,7 @@ export default async function sitemap() {
     '/',
     '/services',
     '/guides',
+    ...markets.map((p) => '/' + p.slug),
     ...SEO_PAGES.map((page) => page.path),
     ...articles.map((row) => '/guides/' + row.slug),
     '/realisations',

@@ -1,3 +1,4 @@
+import { MarketLinks, ContactLinks } from '@/components/site/markets';
 import Link from 'next/link';
 import { ServiceExample } from './service-example';
 import type { ServiceData } from '@/lib/services-data';
@@ -14,6 +15,7 @@ export function ServicePage({ service: s, others }: { service: ServiceData; othe
           <Link className="action" href={'/contact?projet=' + s.serviceType}>
             {s.cta}
           </Link>
+          <ContactLinks type={s.serviceType} subject={s.name} />
         </div>
         <ServiceExample slug={s.slug} />
       </div>
@@ -40,6 +42,13 @@ export function ServicePage({ service: s, others }: { service: ServiceData; othe
           </div>
         </div>
       </div>
+      <section className="wrap related">
+        <h2>Selon votre activité</h2>
+        <MarketLinks service={s.slug} />
+        <Link className="under" href="/services#tarifs">
+          Tarifs du studio
+        </Link>
+      </section>
       <nav className="wrap others" aria-label="Autres expertises">
         {others.map((o) => (
           <Link className="under" key={o.slug} href={'/services/' + o.slug}>

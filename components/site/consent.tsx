@@ -47,7 +47,23 @@ export function Consent({ id }: { id: string }) {
       }
     }
     refresh();
+    function track(name: string) {
+      if (choice() !== 'yes' || !document.getElementById('okko-ga')) return;
+      const layer = (window as Window & { dataLayer?: unknown[] }).dataLayer;
+      function event(...args: unknown[]) {
+        // eslint-disable-next-line prefer-rest-params -- gtag uses the native Arguments object
+        if (args.length) layer?.push(arguments);
+      }
+      event('event', name);
+    }
+    function lead() {
+      track('generate_lead');
+    }
     function measure(event: MouseEvent) {
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (link?.protocol === 'tel:') track('phone_click');
+      if (link?.protocol === 'mailto:') track('email_click');
+      if (link?.pathname === '/contact' && link.search.includes('rappel=oui')) track('callback_click');
       if (
         choice() !== 'yes' ||
         !(event.target instanceof Element) ||
@@ -63,9 +79,11 @@ export function Consent({ id }: { id: string }) {
     }
     window.addEventListener('focus', refresh);
     document.addEventListener('click', measure);
+    document.addEventListener('okko-lead', lead);
     return () => {
       window.removeEventListener('focus', refresh);
       document.removeEventListener('click', measure);
+      document.removeEventListener('okko-lead', lead);
     };
   }, [id]);
   function decide(accepted: boolean) {

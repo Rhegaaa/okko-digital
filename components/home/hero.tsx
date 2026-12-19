@@ -1,3 +1,4 @@
+import { SITE } from '@/lib/constants';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -6,19 +7,30 @@ export function Hero() {
     <section className="hero">
       <div className="wrap">
         <h1>
-          Le numérique, <span>à votre mesure.</span>
+          Sites web et logiciels <span>en Haute-Savoie et à Genève.</span>
         </h1>
         <p>
-          Nous créons votre site internet et gérons votre fiche Google pour attirer des clients. Nous
-          développons vos logiciels sur mesure et intégrons l’IA pour automatiser vos tâches.
+          Je suis Lorenzo, fondateur d’OKKO Digital à Savigny. J’aide les artisans et les PME à recevoir des
+          demandes de devis, à se faire connaître sur Google et à automatiser leur suivi client.
         </p>
         <div className="actions">
           <Link prefetch={false} className="action" href="/contact">
-            Parler de mon projet
+            Demander un devis
           </Link>
-          <a className="under" href="#expertises">
-            Nos expertises
+          <a className="under" href={'tel:' + SITE.phone}>
+            {SITE.phoneLabel}
           </a>
+          <Link className="under" href="/services#tarifs">
+            Voir les tarifs
+          </Link>
+        </div>
+        <div className="hero-extras">
+          <Link className="under" href="/realisations#sites">
+            Essayer les démos
+          </Link>
+          <Link className="under" href="/contact?rappel=oui">
+            Être rappelé
+          </Link>
         </div>
       </div>
       <figure>

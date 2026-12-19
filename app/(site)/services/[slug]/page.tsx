@@ -36,6 +36,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Haute-Savoie' },
           { '@type': 'Country', name: 'France' },
+          { '@type': 'AdministrativeArea', name: 'Genève' },
         ],
       },
       {
