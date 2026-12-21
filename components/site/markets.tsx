@@ -35,18 +35,23 @@ export function ContactLinks({
 }
 
 export function MarketLinks({ service, exclude }: { service: string; exclude?: string }) {
+  const pages = markets.filter((p) => p.service === service && p.slug !== exclude);
+  if (!pages.length) return null;
   return (
-    <ul className="market-links">
-      {markets
-        .filter((p) => p.service === service && p.slug !== exclude)
-        .map((p) => (
+    <details className="market-index">
+      <summary>
+        {exclude ? 'Voir les sujets associés' : 'Explorer les projets'} ({pages.length})
+      </summary>
+      <ul className="market-links">
+        {pages.map((p) => (
           <li key={p.slug}>
             <Link prefetch={false} href={'/' + p.slug}>
               {p.title}
             </Link>
           </li>
         ))}
-    </ul>
+      </ul>
+    </details>
   );
 }
 export function Directory() {

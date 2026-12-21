@@ -1214,7 +1214,11 @@ body:has(.studio) {
 .groups,.sample {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem 6%;margin-top:3rem}
 .directory,.websamples {border-top:1px solid var(--line)}
 .websamples>p,.related>p {margin:1rem 0 2rem}
-.market-links{padding:0;margin:1.5em 0;list-style:none}
+.market-index{margin-top:1rem;border-block:1px solid var(--line)}
+.market-index>summary{cursor:pointer;min-height:48px;padding-block:.9rem;font-weight:550}
+.market-index>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.market-index>summary:hover{text-decoration:underline;text-underline-offset:.25em}
+.market-links{padding:0;margin:0;list-style:none}
 .market-links li{border-top:1px solid var(--line)}
 .market-links a {display:block;padding:.8em 0;text-decoration:underline;text-underline-offset:.25em;text-decoration-color:#8a8073}
 .market-links a:hover {text-decoration-color:var(--ink)}

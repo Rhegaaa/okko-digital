@@ -464,6 +464,282 @@ export const markets = [
       'Oui. Nous pouvons prévoir une zone modifiable sur l’accueil pour annoncer vos prochaines disponibilités. Les pages consacrées aux plantations, aux aménagements et à l’entretien conservent leurs adresses toute l’année.',
     area: 'Haute-Savoie',
   },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-avocat',
+    label: 'Avocats',
+    title: 'Création de site internet pour avocat',
+    description:
+      'Présentez les domaines d’intervention de votre cabinet, le premier rendez-vous et les modalités de contact. Site sur mesure pour avocats en Haute-Savoie.',
+    intro:
+      'Un particulier veut savoir si vous pouvez l’accompagner avant de raconter sa situation. OKKO conçoit le site de votre cabinet autour de cette première décision. Indiquez-nous vos domaines d’intervention et la façon dont vous prenez les rendez-vous.',
+    first: 'Partir des mots de vos clients',
+    firstText:
+      'À côté de « droit du travail », le lecteur peut retrouver des situations précises comme une rupture conventionnelle ou un litige sur les heures supplémentaires. Nous préparons la structure avec vous. Chaque texte passe par le cabinet pour validation avant publication.',
+    second: 'Préparer la première consultation',
+    secondText:
+      'Précisez le lieu, la possibilité de consulter à distance et les modalités de prise de rendez-vous. Pour un premier échange, un nom, un moyen de rappel et un thème général peuvent suffire. Les pièces du dossier restent hors du formulaire public.',
+    example: 'Deux avocats dans un même cabinet',
+    caseText:
+      'Un dirigeant cherche à faire relire un bail commercial. Depuis la rubrique consacrée aux locaux professionnels, il identifie l’avocate concernée, consulte ses modalités de rendez-vous et appelle directement le secrétariat.',
+    question: 'Peut-on garder notre outil de prise de rendez-vous ?',
+    answer:
+      'Oui, si votre solution fournit un lien de réservation. Nous vérifions avec vous la destination de chaque lien, notamment lorsque plusieurs collaborateurs tiennent des agendas distincts.',
+    area: 'Haute-Savoie',
+  },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-restaurant',
+    label: 'Restaurants',
+    title: 'Création de site internet pour restaurant',
+    description:
+      'Une carte lisible sur mobile, les horaires de cuisine et la réservation en direct. OKKO crée votre site de restaurant à Annecy et dans le Genevois.',
+    intro:
+      'Il est 13 h 30. Votre salle ferme à 15 h, mais prenez-vous encore des commandes ? Nous plaçons les horaires de service, la carte et la réservation à portée de pouce. Envoyez-nous votre carte actuelle pour préparer un devis.',
+    first: 'Une carte facile à changer avant le service',
+    firstText:
+      'Nous organisons les entrées, plats, desserts et formules en texte lisible sans zoom. Si votre ardoise change tous les jours, nous pouvons prévoir un espace où modifier le plat et le prix depuis le téléphone, avec une date de fin pour retirer l’offre.',
+    second: 'Une table pour deux ou un groupe de vingt ?',
+    secondText:
+      'Pour les petites tables, votre module habituel peut prendre la réservation. Pour un repas de groupe, une demande distincte précise la date, le nombre de convives et le budget par personne. L’équipe garde la main sur la confirmation.',
+    example: 'Un déjeuner d’entreprise à Valleiry',
+    caseText:
+      'Une assistante découvre la formule du midi. Elle voit que les groupes doivent contacter la salle, indique deux dates possibles et demande si la table peut être installée à l’écart.',
+    question: 'Je prends les réservations uniquement par téléphone. Est-ce possible ?',
+    answer:
+      'Oui. Le bouton compose votre numéro. Nous pouvons afficher les heures auxquelles vous préférez être appelé et préciser comment procéder quand le restaurant est fermé.',
+    area: 'Haute-Savoie',
+  },
+  {
+    service: 'sites-web',
+    slug: 'site-internet-architecte',
+    label: 'Architectes',
+    title: 'Création de site internet pour architecte',
+    description:
+      'Un portfolio d’architecture rapide à consulter sur mobile. Présentez votre démarche, vos missions et vos réalisations pour attirer les projets adaptés.',
+    intro:
+      'Un maître d’ouvrage aime l’une de vos réalisations. Peut-il savoir si vous prenez en charge une extension comme la sienne ? Nous construisons un portfolio où chaque projet explique aussi votre rôle. Trois dossiers représentatifs suffisent pour préparer notre premier échange.',
+    first: 'Choisir un classement utile',
+    firstText:
+      'Si votre agence travaille pour des particuliers, les entrées « construire », « agrandir » et « réhabiliter » orientent rapidement la visite. Pour la commande publique, un classement par programme et nature de mission peut mieux servir votre lecteur.',
+    second: 'Accorder une place au dessin',
+    secondText:
+      'Un plan lisible, une coupe et deux vues commentées peuvent expliquer le traitement de la lumière mieux qu’une longue galerie. Nous préparons les images pour différentes tailles d’écran et réservons un emplacement aux crédits et aux partenaires.',
+    example: 'Une maison sur une parcelle étroite',
+    caseText:
+      'Une famille retrouve dans un projet la contrainte de son terrain. La coupe montre comment le patio éclaire le séjour. Elle demande une mission de faisabilité en précisant la commune et la surface disponible.',
+    question: 'Les concours non construits ont-ils leur place ?',
+    answer:
+      'Oui. Une mention visible distingue les études, les concours et les réalisations livrées. Vous choisissez les documents publiables et validez les crédits de chaque visuel.',
+    area: 'France',
+  },
+  {
+    service: 'sites-web',
+    slug: 'site-internet-menuisier',
+    label: 'Menuisiers',
+    title: 'Création de site internet pour menuisier',
+    description:
+      'Montrez vos agencements sur mesure et préparez les demandes de devis avec les dimensions, le type de pose et les finitions souhaitées.',
+    intro:
+      'Votre client parle de placard. Vous devez savoir s’il veut aménager une niche, fermer un sous-escalier ou créer un dressing complet. OKKO construit votre site à partir des questions que vous posez déjà à l’atelier.',
+    first: 'Faire comprendre le sur-mesure',
+    firstText:
+      'Pour chaque meuble, nous associons une photo d’ensemble à un détail utile. Une porte ouverte montre la profondeur disponible, une vue en biais explique la découpe sous pente. Le texte précise le matériau, la finition et ce que vous avez fabriqué vous-même.',
+    second: 'Préparer le relevé de cotes',
+    secondText:
+      'Le client peut indiquer des dimensions approximatives, la commune et le type de mur s’il le connaît. Nous précisons à quel moment vous vous déplacez pour les mesures définitives. Les demandes de fourniture seule restent distinctes des projets avec pose.',
+    example: 'Une bibliothèque autour d’une porte',
+    caseText:
+      'Le visiteur découvre un exemple avec passage intégré. Il demande si la même solution convient à son salon, donne la largeur du mur et signale la présence d’un radiateur.',
+    question: 'Je fais aussi des fenêtres. Faut-il deux sites ?',
+    answer:
+      'Une même adresse peut présenter l’atelier et deux parcours. Pour la menuiserie extérieure, nous adaptons les questions au nombre d’ouvertures, au type de rénovation et aux conditions d’accès.',
+    area: 'Haute-Savoie',
+  },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-hotel',
+    label: 'Hôteliers',
+    title: 'Création de site internet pour hôtel',
+    description:
+      'Comparez les chambres, présentez les services et reliez votre site hôtelier à votre moteur de réservation pour faciliter les réservations directes.',
+    intro:
+      'Un voyageur hésite entre deux chambres. Il veut vérifier le couchage, le stationnement et le prix pour ses dates. Nous organisons le passage entre votre site et votre moteur de réservation. Pour un devis, indiquez-nous le nom de cet outil et le nombre de catégories de chambres.',
+    first: 'Rendre les chambres comparables',
+    firstText:
+      'Nous plaçons la capacité, les lits, la surface et les particularités dans le même ordre sur chaque fiche. Une photo du couchage d’appoint évite par exemple à une famille d’appeler pour comprendre la mention « quatre personnes ».',
+    second: 'Vérifier le parcours jusqu’au tarif',
+    secondText:
+      'Nous testons le passage vers votre moteur sur téléphone. Selon les possibilités de la solution, nous conservons la catégorie et les dates sélectionnées. Si la sélection doit être refaite, le visiteur en est averti avant de quitter la page.',
+    example: 'Une arrivée tardive à Annecy',
+    caseText:
+      'Un couple qui voyage en train vérifie l’heure limite d’arrivée et le trajet depuis la gare. Il consulte ensuite la disponibilité d’une chambre double et rejoint le moteur de l’hôtel.',
+    question: 'Le site remplace-t-il mon logiciel hôtelier ?',
+    answer:
+      'Votre logiciel conserve la gestion des disponibilités. Nous examinons les liens ou modules proposés par son éditeur et précisons les éventuels frais de connexion dans le devis.',
+    area: 'Haute-Savoie',
+  },
+  {
+    service: 'solutions-metier',
+    slug: 'logiciel-planning-chantier',
+    label: 'Planning BTP',
+    title: 'Logiciel de planning de chantier sur mesure',
+    description:
+      'Planifiez vos équipes, véhicules et livraisons sur plusieurs chantiers. OKKO développe un planning BTP adapté à vos contraintes de terrain.',
+    intro:
+      'Le camion est réservé pour deux chantiers lundi matin et le fournisseur vient de décaler la livraison. Qui faut-il déplacer ? Nous concevons un planning pour répartir les moyens disponibles avant le départ des équipes.',
+    first: 'Choisir ce qui bloque vraiment une affectation',
+    firstText:
+      'Nous partons d’une semaine type. Une nacelle déjà réservée peut rendre un créneau impossible. Une livraison à confirmer peut simplement déclencher un avertissement. Vous choisissez les conflits qui bloquent la validation et ceux que le conducteur de travaux peut arbitrer.',
+    second: 'Distinguer le brouillon de la semaine publiée',
+    secondText:
+      'Le responsable prépare ses changements sans envoyer chaque essai aux équipes. Une fois la semaine validée, chaque chef reçoit les horaires et les lieux qui le concernent. Une modification ultérieure peut appeler une confirmation de lecture.',
+    example: 'La pose des fenêtres est reportée',
+    caseText:
+      'Le responsable filtre les chantiers prêts à démarrer, vérifie la disponibilité du véhicule et déplace les deux poseurs. Le bureau voit quels rendez-vous clients restent à reprogrammer.',
+    question: 'Que faut-il pour chiffrer le planning ?',
+    answer:
+      'Un planning anonymisé, le nombre d’équipes et trois imprévus fréquents nous permettent de préparer une première proposition. Précisez aussi si vous devez conserver un agenda partagé.',
+    area: 'France et Suisse romande',
+  },
+  {
+    service: 'solutions-metier',
+    slug: 'logiciel-gestion-interventions',
+    label: 'Interventions',
+    title: 'Logiciel de gestion des interventions',
+    description:
+      'De l’appel client au bon d’intervention, centralisez les affectations, les pièces utilisées et les retours à prévoir pour vos techniciens.',
+    intro:
+      'Le technicien est reparti, mais il manque une pièce. Comment le bureau sait-il qu’un second passage reste à prévoir ? OKKO développe un outil de gestion des interventions autour des étapes que votre équipe doit pouvoir retrouver.',
+    first: 'Donner le contexte au technicien',
+    firstText:
+      'À la prise d’appel, le bureau identifie le site, l’équipement, le symptôme et la personne à joindre sur place. La fiche du jour peut reprendre le dernier passage et les consignes d’accès pertinentes pour éviter de redemander les mêmes renseignements.',
+    second: 'Séparer le travail terminé des dossiers en attente',
+    secondText:
+      'À la fin de la visite, le technicien choisit une suite. Une intervention terminée passe en vérification au bureau. Une pièce manquante crée une action avec un responsable et une date de contrôle. Le devis complémentaire suit son propre circuit.',
+    example: 'Un dépannage en deux passages',
+    caseText:
+      'Après le diagnostic d’une pompe, le technicien relève la référence. Le bureau voit la pièce à commander. À réception, il propose un créneau au client et rattache le deuxième bon au même dossier.',
+    question: 'Peut-on garder notre logiciel de facturation ?',
+    answer:
+      'Nous vérifions les possibilités d’export ou de connexion de votre outil. Pour estimer le travail, donnez-nous son nom, un modèle vierge de bon et le nombre de techniciens à équiper.',
+    area: 'France et Suisse romande',
+  },
+  {
+    service: 'solutions-metier',
+    slug: 'logiciel-gestion-location-materiel',
+    label: 'Location de matériel',
+    title: 'Logiciel de gestion de location de matériel',
+    description:
+      'Suivez les réservations, départs, retours partiels et immobilisations de votre matériel avec une application adaptée à votre parc de location.',
+    intro:
+      'Une machine revient au dépôt avec un accessoire manquant. Peut-on encore la promettre au prochain client ? Nous créons une vue des disponibilités qui tient compte de l’état réel du matériel et du temps de remise en service.',
+    first: 'Réserver un exemplaire ou une quantité',
+    firstText:
+      'Une mini-pelle possède son propre historique. Des barrières identiques peuvent se gérer par lot. Nous distinguons ces deux modes de réservation et définissons les accessoires qui doivent impérativement accompagner chaque départ.',
+    second: 'Gérer le retour au comptoir',
+    secondText:
+      'Le magasinier retrouve le bon de départ et pointe ce qui revient. Il peut isoler une machine à contrôler, enregistrer une quantité manquante et préciser qui doit décider de la remise en location. Le prochain départ concerné devient visible.',
+    example: 'Un retour partiel avant le week-end',
+    caseText:
+      'Une entreprise restitue huit barrières sur dix. Les huit redeviennent disponibles après contrôle. Les deux autres restent rattachées au contrat et le comptoir sait combien il peut en louer lundi.',
+    question: 'Peut-on importer le parc depuis Excel ?',
+    answer:
+      'Un extrait anonymisé permet d’évaluer les références en double et les numéros de série absents. Indiquez-nous aussi le nombre de dépôts et la façon dont vous gérez les transferts.',
+    area: 'France et Suisse romande',
+  },
+  {
+    service: 'automatisation',
+    slug: 'agence-n8n',
+    label: 'Intégration n8n',
+    title: 'Agence n8n pour automatiser vos tâches en PME',
+    description:
+      'OKKO conçoit des automatisations n8n entre vos formulaires, e-mails, agendas et logiciels métier, avec gestion des erreurs et reprise manuelle.',
+    intro:
+      'Vous recopiez chaque demande du site dans un tableau avant de prévenir un collègue ? Nous étudions ce trajet avec vous, vérifions les connexions disponibles et développons un premier scénario n8n que vous pouvez contrôler.',
+    first: 'Repérer le bon point de départ',
+    firstText:
+      'Décrivez le geste qui lance le travail, les champs à transmettre et la personne qui valide le résultat. Nous comparons les possibilités natives de vos outils avec un scénario n8n. Si une règle existante suffit, vous évitez une connexion supplémentaire à maintenir.',
+    second: 'Prévoir la panne avant le lancement',
+    secondText:
+      'Sur des données fictives, nous simulons un formulaire envoyé deux fois, une adresse absente et un logiciel indisponible. Nous définissons le destinataire des alertes et la façon de relancer uniquement l’étape qui a échoué.',
+    example: 'Une demande de devis reçue deux fois',
+    caseText:
+      'Le formulaire fournit un identifiant. Le scénario vérifie si le dossier existe avant de le créer. Si la notification échoue, le bureau peut la renvoyer en conservant la même fiche client.',
+    question: 'Comment obtenir une estimation ?',
+    answer:
+      'Envoyez les noms de vos outils, le volume mensuel et un exemple sans données personnelles. Le devis distingue la conception, les éventuels abonnements, l’hébergement et le suivi. Aucun mot de passe n’est nécessaire.',
+    area: 'France et Suisse romande',
+  },
+  {
+    service: 'automatisation',
+    slug: 'automatisation-factures-fournisseurs',
+    label: 'Factures fournisseurs',
+    title: 'Automatisation des factures fournisseurs',
+    description:
+      'Centralisez les factures fournisseurs reçues par e-mail, rapprochez-les des commandes et préparez leur validation avant export comptable.',
+    intro:
+      'Une facture arrive dans la boîte du patron, une autre chez le conducteur de travaux. En fin de mois, le bureau cherche encore à quel dossier les rattacher. Nous concevons un circuit où chaque facture a une destination et une personne chargée du contrôle.',
+    first: 'Du document reçu au chantier concerné',
+    firstText:
+      'La première étape rassemble les pièces dans un espace défini avec vous. Selon les formats, le traitement propose le fournisseur, le numéro de facture, le montant et la référence de commande. Une donnée incertaine reste à vérifier.',
+    second: 'Garder les exceptions sous les yeux',
+    secondText:
+      'Un numéro déjà rencontré chez le même fournisseur, un montant différent du bon ou une commande introuvable justifient un examen. Le responsable voit la pièce d’origine et la proposition de classement. Seuls les éléments validés partent vers l’export prévu.',
+    example: 'Une livraison pour deux chantiers',
+    caseText:
+      'Le fournisseur regroupe deux commandes sur une facture. Le système repère les deux références et demande au bureau de répartir les lignes. Le montant réparti est comparé au total avant validation.',
+    question: 'Le système déclenche-t-il les paiements ?',
+    answer:
+      'Le périmètre présenté s’arrête à la préparation des pièces. Pour un chiffrage, indiquez votre logiciel comptable, le nombre de factures mensuelles et les formats courants. Gardez les documents réels hors du formulaire.',
+    area: 'France et Suisse romande',
+  },
+  {
+    service: 'presence-locale',
+    slug: 'referencement-avocat',
+    label: 'Cabinets d’avocats',
+    title: 'Référencement naturel pour cabinet d’avocats',
+    description:
+      'Audit SEO de votre cabinet, pages par domaine d’intervention et suivi des prises de rendez-vous en Haute-Savoie et dans le Genevois.',
+    intro:
+      'Votre cabinet est déjà visible sur son nom. Qu’en est-il quand une personne recherche un avocat pour un problème précis ? OKKO examine les recherches qui mènent à vos pages et les étapes entre la première lecture et le contact avec le secrétariat.',
+    first: 'Identifier les recherches utiles au cabinet',
+    firstText:
+      'Nous choisissons avec vous deux domaines à développer. Lorsque les données sont disponibles, nous comparons les requêtes de Search Console aux pages affichées. Nous distinguons la recherche d’un modèle de lettre de celle d’un premier rendez-vous dans votre secteur.',
+    second: 'Réunir les contenus qui se répètent',
+    secondText:
+      'Une actualité ancienne et une page de compétence peuvent répondre à la même question. Nous examinons leurs visites et leurs liens avant de proposer une mise à jour ou un regroupement. Vous relisez le contenu juridique et validez les modifications.',
+    example: 'Un cabinet développe son activité en droit du travail',
+    caseText:
+      'Un article sur la rupture conventionnelle attire des lecteurs. La page indique désormais quels dossiers le cabinet accompagne, où se tient la première consultation et comment joindre la personne concernée.',
+    question: 'Comment savoir si le référencement attire les bons dossiers ?',
+    answer:
+      'Le secrétariat peut compter les nouvelles demandes par grand thème sans transmettre d’identité. Pour démarrer, envoyez simplement l’adresse du site et les domaines que vous souhaitez développer.',
+    area: 'Haute-Savoie',
+  },
+  {
+    service: 'presence-locale',
+    slug: 'referencement-local-artisan',
+    label: 'Artisans et zones desservies',
+    title: 'Référencement local pour artisans',
+    description:
+      'Développez votre visibilité sur les recherches de travaux dans votre secteur. OKKO relie vos réalisations, vos prestations et votre fiche Google.',
+    intro:
+      'Les demandes viennent de trop loin ou concernent surtout de petits dépannages ? Nous partons des chantiers que vous souhaitez accepter et des trajets que vous pouvez assurer pour choisir les recherches locales à travailler.',
+    first: 'Définir un secteur différent selon les travaux',
+    firstText:
+      'Un artisan peut accepter une rénovation à quarante kilomètres et réserver l’entretien aux communes proches. Nous traduisons cette distinction sur les pages de prestations et vérifions que les indications de votre fiche Google restent cohérentes avec votre organisation.',
+    second: 'Documenter les chantiers qui comptent',
+    secondText:
+      'Pour chaque projet retenu, nous demandons la commune, le problème de départ, une contrainte locale et la solution apportée. Nous relions cette réalisation à la prestation correspondante. Une photo autorisée et une explication précise donnent au client un exemple à comparer à ses propres travaux.',
+    example: 'Un menuisier entre Frangy et Saint-Julien',
+    caseText:
+      'Les visiteurs intéressés par un agencement complet découvrent un chantier à Frangy. Ceux qui recherchent un réglage de fenêtre voient tout de suite la zone plus courte prévue pour cette intervention.',
+    question: 'Faut-il créer une page pour chaque commune ?',
+    answer:
+      'Une page de secteur suffit lorsque l’offre est identique. Une page locale supplémentaire se justifie si elle apporte des réalisations ou des conditions d’intervention particulières. Donnez-nous vos trois derniers secteurs de chantier pour préparer le diagnostic.',
+    area: 'Haute-Savoie',
+  },
 ];
 export type Market = (typeof markets)[number];
 export const marketFor = (slug: string) => markets.find((page) => page.slug === slug);
