@@ -740,6 +740,190 @@ export const markets = [
       'Une page de secteur suffit lorsque l’offre est identique. Une page locale supplémentaire se justifie si elle apporte des réalisations ou des conditions d’intervention particulières. Donnez-nous vos trois derniers secteurs de chantier pour préparer le diagnostic.',
     area: 'Haute-Savoie',
   },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-fribourg',
+    label: 'Fribourg',
+    title: 'Création de site internet à Fribourg',
+    description:
+      'Site vitrine en français ou en français et allemand pour les PME de Fribourg. Définissez les contenus à traduire et demandez un devis en CHF.',
+    intro:
+      'Vos clients vous écrivent en français et en allemand, mais votre équipe ne répond pas dans les deux langues pour toutes les prestations ? OKKO organise votre site autour des demandes que vous pouvez réellement traiter. Pour un devis, indiquez vos langues de travail et les services concernés.',
+    first: 'Choisir les pages à traduire en premier',
+    firstText:
+      'Pour chaque prestation, relevez la langue des dernières demandes et celle des documents que vous remettez au client. Selon les résultats, une présentation en allemand avec un contact dédié peut suffire au départ. Si vous vendez dans les deux langues, nous prévoyons des parcours complets.',
+    second: 'Tester le changement de langue jusqu’au formulaire',
+    secondText:
+      'Un visiteur qui change de langue sur une prestation doit retrouver la même information. Nous vérifions les liens entre versions, les messages d’erreur et la confirmation de demande. Vous validez les termes techniques avec la personne qui répondra aux clients.',
+    example: 'Une entreprise de stores à Fribourg',
+    caseText:
+      'L’équipe assure les réparations en français et en allemand. Pour les projets de pergola, un seul conseiller prend les rendez-vous en allemand. La page concernée propose directement ses créneaux de rappel.',
+    question: 'Combien coûte la version bilingue ?',
+    answer:
+      'La base en français démarre à 1 690 CHF pour cinq pages maximum avec réalisations et formulaire. Le devis distingue l’intégration de la seconde langue, la traduction éventuelle et la relecture. Vous pouvez fournir vos textes validés.',
+    area: 'Fribourg',
+  },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-lausanne',
+    label: 'Lausanne',
+    title: 'Création de site internet à Lausanne',
+    description:
+      'OKKO crée votre site vitrine à Lausanne avec prise de rendez-vous, présentation de vos prestations et accès aux différents lieux de consultation.',
+    intro:
+      'Vous recevez à Lausanne certains jours et à distance le reste de la semaine ? Votre client doit pouvoir choisir le bon rendez-vous sans comparer trois calendriers. Nous organisons le site autour de vos prestations, de vos lieux d’accueil et de votre agenda actuel.',
+    first: 'Commencer par la demande du visiteur',
+    firstText:
+      'Un premier entretien peut durer une heure alors qu’un suivi tient en trente minutes. Chaque fiche présente la durée, le tarif en CHF si vous souhaitez l’afficher, le lieu et la préparation nécessaire. Le bouton ouvre le motif correspondant lorsque l’agenda le permet.',
+    second: 'Éviter les erreurs d’adresse',
+    secondText:
+      'Pour un bureau partagé, nous pouvons préciser le nom sur la sonnette, l’étage et l’accès depuis un arrêt de transports. Avant publication, nous comparons ces indications avec l’adresse affichée dans la confirmation de réservation.',
+    example: 'Une formatrice entre Lausanne et Renens',
+    caseText:
+      'Les entretiens individuels se tiennent près de la gare de Lausanne et les ateliers ont lieu à Renens. Le visiteur choisit une prestation, voit la bonne adresse puis rejoint le calendrier adapté.',
+    question: 'Faut-il changer mon agenda pour refaire le site ?',
+    answer:
+      'Nous vérifions d’abord ses liens de réservation. Envoyez son nom et deux exemples de rendez-vous. Le devis distingue le site, la configuration des liens et toute connexion spécifique nécessaire.',
+    area: 'Lausanne et Ouest lausannois',
+  },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-vevey',
+    label: 'Vevey',
+    title: 'Création de site internet à Vevey',
+    description:
+      'Présentez vos prestations pour événements sur la Riviera vaudoise. Recevez les dates, le lieu et le nombre de participants dès la demande de devis.',
+    intro:
+      '« Êtes-vous disponible en juin ? » Pour répondre, il vous manque souvent le lieu, les horaires et le nombre d’invités. OKKO crée à distance votre site pour Vevey et la Riviera vaudoise en partant des informations qui vous permettent de chiffrer un événement.',
+    first: 'Distinguer ce que comprend chaque formule',
+    firstText:
+      'Pour un traiteur, le visiteur doit pouvoir comparer livraison, installation et service sur place. Nous faisons apparaître les quantités minimales, les possibilités d’adaptation et les frais à confirmer selon le lieu. Une photo légendée donne une idée du format de réception.',
+    second: 'Recevoir une demande exploitable',
+    secondText:
+      'Le formulaire peut accepter une date exacte ou deux périodes possibles. Il demande la commune, le nombre approximatif de personnes et la prestation souhaitée. La confirmation précise que le créneau reste à valider par votre équipe.',
+    example: 'Un apéritif entre Vevey et Montreux',
+    caseText:
+      'Une entreprise hésite entre une réception dans ses locaux et une salle à La Tour-de-Peilz. Elle demande une offre pour 35 personnes avec installation. Le traiteur sait qu’il doit vérifier les accès avant de confirmer le transport.',
+    question: 'Peut-on retirer une offre saisonnière sans refaire le site ?',
+    answer:
+      'Oui. Nous pouvons prévoir un bloc modifiable pour les menus de fêtes et une date de retrait. Pour préparer le devis, joignez un lien vers votre carte ou décrivez vos deux formules les plus demandées.',
+    area: 'Riviera vaudoise',
+  },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-nyon',
+    label: 'Nyon',
+    title: 'Création de site internet à Nyon',
+    description:
+      'Un site pour les entreprises de services à domicile de La Côte. Précisez vos secteurs de déplacement et recueillez les demandes ponctuelles ou régulières.',
+    intro:
+      'Vous acceptez les contrats d’entretien sur toute La Côte mais réservez les petits dépannages aux alentours de Nyon ? Nous aidons vos visiteurs à savoir si vous intervenez chez eux avant de remplir une demande.',
+    first: 'Présenter vos limites de déplacement',
+    firstText:
+      'Une liste organisée par type de prestation permet de distinguer les communes couvertes chaque semaine, les déplacements sur rendez-vous et les cas à confirmer. Si le secteur change souvent, nous pouvons prévoir un tableau que vous mettez à jour vous-même.',
+    second: 'Séparer le premier passage du contrat régulier',
+    secondText:
+      'Le visiteur choisit une intervention ponctuelle ou un entretien récurrent. Dans le second cas, la fréquence et les jours possibles vous aident à intégrer la demande à une tournée. Le code postal suffit pour une première vérification du secteur.',
+    example: 'Une tournée de vitrines à Nyon et Gland',
+    caseText:
+      'Une boutique souhaite un passage chaque quinzaine avant l’ouverture. Elle indique la commune, la largeur approximative de la vitrine et les jours possibles. Le prestataire peut lui proposer le prochain passage dans la rue.',
+    question: 'Je ne reçois personne chez moi. Que montrer sur le site ?',
+    answer:
+      'Nous présentons les communes desservies et le fonctionnement des visites sans proposer d’itinéraire vers votre domicile. Pour chiffrer le site, envoyez les secteurs prioritaires et vos conditions de déplacement.',
+    area: 'Nyon et La Côte',
+  },
+  {
+    service: 'sites-web',
+    slug: 'agence-web-yverdon',
+    label: 'Yverdon-les-Bains',
+    title: 'Agence web pour les PME à Yverdon-les-Bains',
+    description:
+      'Site internet pour PME techniques du Nord vaudois. Présentez vos capacités de production, vos références et les informations utiles au chiffrage.',
+    intro:
+      'Un acheteur cherche un atelier capable de fabriquer sa pièce en petite série. Avant de vous transmettre un plan, il veut connaître vos procédés et vos délais de réponse. Depuis Savigny, OKKO accompagne les PME d’Yverdon-les-Bains dans la création de leur site professionnel.',
+    first: 'Transformer une liste de machines en critères de choix',
+    firstText:
+      'Un responsable des achats cherche d’abord une matière, une dimension ou une quantité. Nous classons les capacités de l’atelier par opération et présentons les limites que vous validez. Les références de machines restent disponibles pour le lecteur technique.',
+    second: 'Préparer une demande de prix sans exposer de plans',
+    secondText:
+      'Pour le premier contact, la famille de pièces, la quantité, la matière et l’échéance peuvent suffire. Le bureau technique reprend ensuite la main pour convenir du canal d’échange des plans confidentiels.',
+    example: 'Un atelier du Nord vaudois',
+    caseText:
+      'Un prospect hésite entre un prototype et une présérie. En consultant deux exemples de pièces, il identifie le procédé recherché et demande un échange sur le passage à cinquante unités.',
+    question: 'Nos réalisations sont confidentielles. Que publier ?',
+    answer:
+      'Nous pouvons travailler à partir d’échantillons fabriqués pour la présentation, de vues de l’atelier et de descriptions anonymisées. Une liste de vos procédés et de vos séries habituelles suffit pour commencer le devis.',
+    area: 'Yverdon-les-Bains et Nord vaudois',
+  },
+  {
+    service: 'presence-locale',
+    slug: 'agence-seo-geneve',
+    label: 'SEO à Genève',
+    title: 'Agence SEO pour les entreprises de Genève',
+    description:
+      'Audit du référencement de votre site à Genève. Identifiez les recherches utiles, les pages à corriger et les demandes issues de votre secteur.',
+    intro:
+      'Vous recevez des visites depuis la France voisine alors que vos interventions se limitent au canton de Genève ? Nous examinons les recherches qui amènent vos visiteurs et les indications géographiques qu’ils trouvent sur le site.',
+    first: 'Comprendre la provenance des demandes',
+    firstText:
+      'Dans Search Console, si vous nous donnez accès aux rapports, nous comparons les recherches en Suisse et en France. Le pays de recherche ne suffit pas à connaître le lieu du chantier. Nous confrontons ces données aux communes indiquées dans vos demandes de devis, sous forme de totaux anonymes.',
+    second: 'Corriger les pages qui entretiennent la confusion',
+    secondText:
+      'Nous vérifions les titres, les exemples de chantier, les zones annoncées et les conditions de déplacement. Une prestation disponible uniquement dans le canton doit être identifiable dès l’arrivée sur la page. Nous contrôlons aussi le lien qui conduit au devis.',
+    example: 'Une entreprise de rénovation à Genève',
+    caseText:
+      'Elle reçoit des demandes pour des travaux hors secteur. Sur sa page de rénovation de salles de bains, elle précise les communes couvertes, illustre un chantier aux Eaux-Vives et demande le lieu des travaux avant de proposer une visite.',
+    question: 'J’ai déjà une fiche Google. Que couvre cet audit ?',
+    answer:
+      'La fiche présente votre établissement. Ici, nous examinons les pages de votre propre site et les recherches qui y conduisent. Envoyez son adresse et deux exemples de prestations à développer pour obtenir une proposition en CHF.',
+    area: 'Canton de Genève',
+  },
+  {
+    service: 'presence-locale',
+    slug: 'agence-seo-lausanne',
+    label: 'SEO à Lausanne',
+    title: 'Agence SEO pour les PME de Lausanne',
+    description:
+      'Audit SEO et accompagnement à Lausanne. Repérez les pages qui obtiennent des clics et celles qui transforment ces visites en prises de contact.',
+    intro:
+      'Un article de votre site attire des lecteurs, tandis que votre page de prestation reçoit peu de demandes. Nous cherchons où le parcours s’interrompt et quelles corrections tester avant de commander de nouveaux textes.',
+    first: 'Comparer une recherche à la page qui apparaît',
+    firstText:
+      'À partir des données disponibles, nous distinguons les personnes qui cherchent une explication, un tarif ou un prestataire à Lausanne. Pour chaque recherche prioritaire, nous regardons la page affichée, le titre proposé et la prochaine action possible sur téléphone.',
+    second: 'Choisir un indicateur commercial',
+    secondText:
+      'Pour un organisme de formation, une inscription individuelle et une demande de formation en entreprise ont des valeurs différentes. Nous vous proposons un suivi séparé de ces deux actions, avec une date de référence et les limites des données disponibles.',
+    example: 'Une formation pour une équipe à Lausanne',
+    caseText:
+      'Un guide sur la prise de parole présente déjà plusieurs exercices. Un lien placé après l’exercice collectif mène vers une page qui explique le déroulement d’un atelier en entreprise, sa durée et les informations nécessaires au devis.',
+    question: 'Pouvez-vous travailler avec mon agence web actuelle ?',
+    answer:
+      'Oui. Nous pouvons livrer une liste de corrections classées par page, expliquer comment les vérifier et laisser votre agence les intégrer. Précisez qui gère le site et quelle action vous souhaitez mesurer.',
+    area: 'Lausanne et canton de Vaud',
+  },
+  {
+    service: 'presence-locale',
+    slug: 'agence-seo-fribourg',
+    label: 'SEO à Fribourg',
+    title: 'Référencement SEO à Fribourg en français et allemand',
+    description:
+      'Audit SEO de sites bilingues à Fribourg. Vérifiez quelle version apparaît sur Google et comment vos clients passent de la recherche au contact.',
+    intro:
+      'Des clients francophones arrivent sur vos pages en allemand ou l’inverse ? OKKO vérifie comment les deux versions de votre site sont organisées et si chacune permet de joindre la bonne équipe.',
+    first: 'Établir les correspondances entre les pages',
+    firstText:
+      'Pour chaque service, nous relevons les adresses disponibles et leur langue. Nous contrôlons les liens du sélecteur de langue, les adresses de référence et les indications de versions linguistiques destinées aux moteurs de recherche. Les traductions manquantes sont signalées séparément.',
+    second: 'Comparer le vocabulaire aux demandes reçues',
+    secondText:
+      'Votre équipe peut fournir les expressions que ses clients utilisent au téléphone dans chaque langue. Nous les confrontons aux requêtes disponibles et aux titres des pages. Vos collaborateurs valident les termes du métier avant toute modification.',
+    example: 'Une prestation disparaît en changeant de langue',
+    caseText:
+      'Sur le site d’une entreprise de maintenance, le bouton allemand renvoie systématiquement à l’accueil. Nous identifions la page équivalente et vérifions que le formulaire conserve le bon sujet après le changement de langue.',
+    question: 'Faut-il déjà avoir deux versions complètes ?',
+    answer:
+      'Non. Envoyez une paire de pages et le nom de votre outil de gestion de contenu. Nous pouvons commencer par une prestation prioritaire et séparer le diagnostic technique du budget de traduction.',
+    area: 'Canton de Fribourg',
+  },
 ];
 export type Market = (typeof markets)[number];
 export const marketFor = (slug: string) => markets.find((page) => page.slug === slug);
