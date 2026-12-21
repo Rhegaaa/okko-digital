@@ -326,6 +326,144 @@ export const markets = [
       'OKKO est un studio indépendant. Cette prestation commence par une étude technique. Aucun accès de production ni mot de passe ne doit être transmis via le formulaire.',
     area: 'Suisse romande',
   },
+  {
+    service: 'sites-web',
+    slug: 'creation-site-internet-annecy',
+    label: 'Annecy',
+    title: 'Création de site internet à Annecy',
+    description:
+      'Création de sites vitrines à Annecy pour artisans et entreprises de rénovation. Montrez vos chantiers et recevez des demandes de devis précises.',
+    intro:
+      'Vous cherchez un créateur de site à Annecy ? OKKO, studio indépendant basé à Savigny, prépare votre site autour de la demande que vous voulez recevoir. Pour chiffrer votre projet, indiquez votre activité, vos communes prioritaires et ce que vos clients doivent pouvoir faire en ligne.',
+    first: 'Une visite de chantier en trois photos',
+    firstText:
+      'Pour chaque réalisation, nous sélectionnons avec vous une vue de départ, un détail de mise en œuvre et une photo du résultat. Une légende explique la difficulté rencontrée, par exemple le passage des matériaux par un escalier étroit. Le lecteur voit comment vous travaillez, même si le chantier terminé cache une partie de votre savoir-faire.',
+    second: 'Un devis qui commence au bon endroit',
+    secondText:
+      'Depuis la réalisation, le visiteur peut décrire son projet. Pour un appartement, la commune, l’étage, la présence d’un ascenseur et la période souhaitée vous aident à préparer le premier échange. Nous gardons le téléphone accessible pour les clients qui préfèrent expliquer leur projet de vive voix.',
+    example: 'Un appartement à rénover à Annecy-le-Vieux',
+    caseText:
+      'Une cliente découvre une rénovation réalisée en logement occupé. Elle comprend que les pièces peuvent être traitées l’une après l’autre et demande une visite en précisant qu’elle restera sur place pendant les travaux.',
+    question: 'Quel budget prévoir pour un site vitrine à Annecy ?',
+    answer:
+      'OKKO propose un site de cinq pages maximum à partir de 1 190 €, avec présentation de vos réalisations et formulaire de contact. Pour un catalogue de chantiers filtrable, nous chiffrons séparément le classement et la reprise des photos.',
+    area: 'Annecy',
+  },
+  {
+    service: 'sites-web',
+    slug: 'site-internet-electricien',
+    label: 'Électriciens',
+    title: 'Création de site internet pour électricien',
+    description:
+      'Dépannage, rénovation électrique ou installation neuve en Haute-Savoie. Orientez chaque client vers un appel ou une demande de devis adaptée.',
+    intro:
+      'Un commerçant dont le rideau métallique ne fonctionne plus et un couple qui rénove une maison ne vous contactent pas pour les mêmes raisons. Dès l’accueil, votre site peut orienter le premier vers un appel et les seconds vers un devis.',
+    first: 'Réserver les appels aux bonnes interventions',
+    firstText:
+      'Vous définissez les communes desservies, les horaires de réponse et les types de panne pris en charge. Si vous ne faites aucun dépannage, nous le précisons dès l’accueil et donnons la priorité à vos projets d’installation.',
+    second: 'Préparer une visite de rénovation',
+    secondText:
+      'Le formulaire distingue maison, appartement et local professionnel. Le client indique les pièces concernées, si les lieux sont occupés et la date envisagée. Une réalisation explique ensuite comment vous organisez la visite et préparez le devis.',
+    example: 'Un commerce à réaménager à Annemasse',
+    caseText:
+      'La gérante d’une boutique cherche à déplacer son éclairage. Elle consulte un exemple d’aménagement, indique la date de fermeture prévue et demande à être rappelée avant de fixer le passage sur place.',
+    question: 'Je travaille surtout en sous-traitance. Que montrer ?',
+    answer:
+      'Décrivez votre lot, vos moyens et les étapes auxquelles vous intervenez. Nous pouvons présenter un chantier sans nommer le donneur d’ordre et utiliser uniquement les photos autorisées. Indiquez-nous les marchés que vous souhaitez décrocher pour définir les pages utiles.',
+    area: 'Haute-Savoie',
+  },
+  {
+    service: 'presence-locale',
+    slug: 'agence-seo-annecy',
+    label: 'SEO à Annecy',
+    title: 'Agence SEO à Annecy | Référencement local',
+    description:
+      'Audit SEO et référencement local à Annecy. OKKO examine vos pages, votre fiche Google et le parcours qui mène à un appel ou à un devis.',
+    intro:
+      'Vous apparaissez quand on tape votre nom, mais vos futurs clients cherchent « rénovation salle de bains Annecy ». Depuis Savigny, notre studio accompagne les entreprises du bassin annécien. Envoyez votre site et la prestation que vous aimeriez vendre davantage.',
+    first: 'Comprendre où les clients vous perdent',
+    firstText:
+      'Nous séparons les recherches sur votre nom des recherches de prestations dans Search Console si vous y avez accès. Pour chaque expression intéressante, nous identifions la page affichée. Si Google présente votre accueil pour une prestation précise, nous vérifions si une page dédiée existe et si le site permet de la trouver.',
+    second: 'Relier le référencement aux demandes',
+    secondText:
+      'Nous contrôlons le lien de votre fiche Google, les coordonnées et le formulaire sur téléphone. Le plan de travail distingue les pages à corriger, les contenus manquants et les obstacles à la prise de contact. Pour le suivi, nous comparons les clics avec les demandes reçues pour la prestation visée.',
+    example: 'Une entreprise de rénovation à Seynod',
+    caseText:
+      'Le site montre une galerie intitulée « Nos travaux ». Nous en tirons une page sur la transformation d’une baignoire en douche, avec les contraintes du logement, les étapes et un lien pour demander une visite à Annecy.',
+    question: 'Faut-il changer de site pour améliorer son référencement ?',
+    answer:
+      'Souvent, le premier travail consiste à reprendre une page existante. Pour préparer le diagnostic, indiquez le lien du site, celui de la fiche Google et deux exemples de chantiers que vous aimeriez retrouver dans votre carnet de commandes.',
+    area: 'Bassin annécien',
+  },
+  {
+    service: 'sites-web',
+    slug: 'prix-site-vitrine',
+    label: 'Tarifs',
+    title: 'Quel est le prix d’un site vitrine ?',
+    description:
+      'Site vitrine à partir de 1 190 € en France. Les pages incluses, les frais à vérifier et les options à chiffrer avant de signer.',
+    intro:
+      'Chez OKKO, un site vitrine professionnel en France démarre à 1 190 € pour cinq pages maximum, avec vos réalisations et un formulaire de contact. Pour obtenir un devis adapté, précisez votre métier, les contenus déjà prêts et les fonctions souhaitées.',
+    first: 'Comment utiliser vos cinq pages ?',
+    firstText:
+      'Pour une petite entreprise du bâtiment, nous pouvons consacrer une page à l’accueil, deux à vos activités principales, une aux chantiers et une au contact. Si une seule activité représente la majorité de vos demandes, une page sur le déroulement des travaux peut remplacer la deuxième page de prestation.',
+    second: 'Comparer le coût dès la première année',
+    secondText:
+      'Additionnez la création, la reprise des contenus, les abonnements éventuels et douze mois de frais récurrents. Demandez ensuite ce que coûtera la deuxième année. Vérifiez qui renouvelle le domaine, héberge le site, effectue les mises à jour et facture les modifications ponctuelles.',
+    example: 'Un institut qui utilise déjà un agenda',
+    caseText:
+      'L’institut veut afficher ses tarifs et envoyer les visiteurs sur son agenda existant. Un lien de réservation peut suffire. Développer une gestion des créneaux avec acompte sur le site demanderait un devis distinct.',
+    question: 'Que fournir si je n’ai ni textes ni photos ?',
+    answer:
+      'Décrivez une prestation courante et les questions que l’on vous pose avant de commander. Nous identifions les textes à rédiger et les images à prévoir pour que le devis précise qui fournit chaque élément.',
+    area: 'France',
+  },
+  {
+    service: 'sites-web',
+    slug: 'site-internet-couvreur',
+    label: 'Couvreurs',
+    title: 'Création de site internet pour couvreur',
+    description:
+      'Présentez vos travaux de toiture, vos secteurs et vos disponibilités. Un site de couvreur qui distingue les fuites urgentes des projets de réfection.',
+    intro:
+      'Vous souhaitez davantage de réfections complètes et vous recevez surtout des appels pour des tuiles déplacées ? Indiquez-nous les travaux à privilégier et votre rayon de déplacement. Nous organisons le site autour de ces chantiers.',
+    first: 'Donner à voir ce que la toiture terminée cache',
+    firstText:
+      'Sur une réfection, trois vues prises pendant les travaux peuvent expliquer le choix d’un écran sous toiture, la reprise des abergements ou le remplacement des gouttières. Nous légendons vos photos avec vos mots et précisons les lots que votre équipe réalise.',
+    second: 'Distinguer une infiltration d’un projet planifié',
+    secondText:
+      'Si vous assurez les dépannages, nous affichons les horaires d’appel et les communes desservies. Pour une réfection, la demande commence par le type de bâtiment, la commune, le matériau actuel et le délai envisagé. Le propriétaire peut répondre même s’il ignore la surface du toit.',
+    example: 'Un toit mitoyen à reprendre',
+    caseText:
+      'Un propriétaire repère une maison de village comparable à la sienne. L’exemple décrit l’accès depuis une rue étroite. Dans sa demande, il signale la cour commune et propose deux créneaux de visite.',
+    question: 'Puis-je montrer mes chantiers sans dévoiler les adresses ?',
+    answer:
+      'Oui. Une commune et un contexte de chantier suffisent souvent. Nous sélectionnons avec vous des cadrages autorisés qui évitent les plaques, les visages et les numéros de rue.',
+    area: 'Haute-Savoie',
+  },
+  {
+    service: 'sites-web',
+    slug: 'site-internet-paysagiste',
+    label: 'Paysagistes',
+    title: 'Création de site internet pour paysagiste',
+    description:
+      'Un site de paysagiste pour présenter vos jardins, distinguer création et entretien et préparer une première visite avec vos futurs clients.',
+    intro:
+      'Vous souhaitez remplir vos tournées d’entretien ou signer davantage de créations de jardins ? Ces deux clients ne cherchent pas les mêmes informations. Dites-nous quelle activité développer et dans quelles communes.',
+    first: 'Montrer comment le jardin évolue',
+    firstText:
+      'Pour un projet de création, nous rapprochons une vue du terrain initial, une photo à la livraison et une autre après une saison. La légende décrit la demande de départ, les choix de végétaux et l’entretien prévu. Le visiteur peut se projeter dans un jardin qui ressemble au sien.',
+    second: 'Organiser les demandes selon vos tournées',
+    secondText:
+      'Pour un contrat d’entretien, le formulaire demande la commune, la surface approximative et la fréquence souhaitée. Pour un aménagement, nous privilégions l’usage du terrain, les contraintes d’accès et la période de réalisation. Vous disposez ainsi des éléments utiles pour proposer une visite.',
+    example: 'Un jardin en pente dans le Genevois',
+    caseText:
+      'Un couple souhaite créer un coin repas sur un terrain en dénivelé. Après avoir vu une terrasse intégrée à la pente, il précise que le jardin est accessible uniquement par un portillon latéral.',
+    question: 'Peut-on mettre une prestation en avant selon la saison ?',
+    answer:
+      'Oui. Nous pouvons prévoir une zone modifiable sur l’accueil pour annoncer vos prochaines disponibilités. Les pages consacrées aux plantations, aux aménagements et à l’entretien conservent leurs adresses toute l’année.',
+    area: 'Haute-Savoie',
+  },
 ];
 export type Market = (typeof markets)[number];
 export const marketFor = (slug: string) => markets.find((page) => page.slug === slug);
